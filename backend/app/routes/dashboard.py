@@ -20,8 +20,8 @@ router = APIRouter(
     tags=["Dashboard"],
 )
 
-@limiter.limit("120/minute")
 @router.get("")
+@limiter.limit("120/minute")
 def dashboard(
     request:Request,
     period: str = "month",
@@ -32,8 +32,8 @@ def dashboard(
         period,
     )
 
-@limiter.limit("120/minute")
 @router.get("/kpi")
+@limiter.limit("120/minute")
 def overview_kpi(
     request:Request,
     period: str = "month",
@@ -44,8 +44,8 @@ def overview_kpi(
         period,
     )
 
-@limiter.limit("120/minute")
 @router.get("/transactions")
+@limiter.limit("120/minute")
 def dashboard_transactions(
     request:Request,
     current_user: User = Depends(get_current_user),

@@ -20,8 +20,8 @@ router = APIRouter(
     tags=["Analytics"],
 )
 
-@limiter.limit("120/minute")
 @router.get("")
+@limiter.limit("120/minute")
 def analytics(
     request:Request,
     period: str = "month",
@@ -34,8 +34,8 @@ def analytics(
         period,
     )
 
-@limiter.limit("120/minute")
 @router.get("/merchants")
+@limiter.limit("120/minute")
 def merchant_intelligence(
     request:Request,
     period: str = "month",
@@ -48,8 +48,8 @@ def merchant_intelligence(
         period,
     )
 
-@limiter.limit("120/minute")
 @router.get("/ai-classification")
+@limiter.limit("120/minute")
 def ai_classification(
     request:Request,
     period: str = "month",

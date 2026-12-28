@@ -1,3 +1,4 @@
+from app.schemas.bounds import validate_range
 from datetime import datetime
 
 from fastapi import APIRouter
@@ -24,7 +25,7 @@ router = APIRouter(
 )
 
 
-@router.get("/export-transactions")
+@router.get("/export-transactions", dependencies=[Depends(validate_range)])
 @limiter.limit("10/minute")
 def export_transactions(
     request: Request,

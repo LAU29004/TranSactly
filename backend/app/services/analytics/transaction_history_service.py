@@ -2,6 +2,7 @@ from datetime import datetime
 
 from app.db.session import SessionLocal
 from app.models.transaction import Transaction
+from app.services.financial.engine import owned
 
 
 def get_recent_transactions(
@@ -18,11 +19,7 @@ def get_recent_transactions(
 
     try:
 
-        query = db.query(
-            Transaction
-        ).filter(
-        Transaction.user_id == user_id
-    )
+        query = owned(user_id)
         if start_date:
 
             query = query.filter(
@@ -41,18 +38,9 @@ def get_recent_transactions(
                 )
             )
 
-        transactions = (
-
-            query
-
-            .order_by(
-                Transaction.transaction_date.desc()
-            )
-
-            .limit(limit)
-
-            .all()
-        )
+        transactions = db.scalars(
+            query.order_by(Transaction.transaction_date.desc(), Transaction.id.desc()).limit(limit)
+        ).all()
 
         return {
 

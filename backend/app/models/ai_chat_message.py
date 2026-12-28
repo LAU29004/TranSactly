@@ -12,7 +12,7 @@ from sqlalchemy.orm import (
     mapped_column,
 )
 
-from app.db.base import Base
+from app.models.ai_chat_session import LegacyBase as Base
 
 
 class AIChatMessage(Base):

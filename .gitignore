@@ -14,6 +14,10 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.env.mailer
+scripts/budgets.json
+scripts/.mail-state.json
+scripts/previews/
 
 # -----------------------------
 # Node / React / Next
@@ -45,6 +49,7 @@ ios/Pods/
 
 # -----------------------------
 # Logs
+backend/logs/
 # -----------------------------
 *.log
 npm-debug.log*

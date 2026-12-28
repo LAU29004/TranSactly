@@ -133,7 +133,7 @@ def generate_chat_response(
                         (
                             float(c[1])
                             / total_spending
-                        ) * 100,
+                        ) * 100 if total_spending else 0,
                         1,
                     ),
 
@@ -238,7 +238,7 @@ def generate_chat_response(
                         (
                             float(c[1])
                             / total_spending
-                        ) * 100,
+                        ) * 100 if total_spending else 0,
                         1,
                     ),
 
@@ -572,7 +572,7 @@ def generate_chat_response(
                             anomaly.merchant,
 
                             "description":
-                            anomaly.message,
+                            anomaly.category,
 
                             "amount":
                             int(

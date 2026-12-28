@@ -1,3 +1,6 @@
+from fastapi import Query
+from app.config.settings import settings
+from app.schemas.bounds import validate_range
 from fastapi import APIRouter
 
 from app.services.home.home_service import (
@@ -19,14 +22,14 @@ router = APIRouter(
 )
 
 
-@router.get("/home")
+@router.get("/home", dependencies=[Depends(validate_range)])
 @limiter.limit("30/minute")
 def get_home(
     request:Request,
     start_date: str | None = None,
     end_date: str | None = None,
-    page: int = 1,
-    limit: int = 10,
+    page: int = Query(1, ge=1, le=settings.MAX_PAGE),
+    limit: int = Query(10, ge=1, le=settings.MAX_PAGE_SIZE),
     current_user: User = Depends(get_current_user),
 ):
 

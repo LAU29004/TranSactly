@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import styles from "./login.module.css";
 import { GoogleLogin } from "@react-oauth/google";
-import { useRouter } from "next/navigation";
+import { apiRoot } from "@/services/Api.client";
 import axios from "axios";
 import Image from "next/image";
 
@@ -12,14 +12,13 @@ export default function LoginPage() {
     const token = localStorage.getItem("auth_token");
 
     if (token) {
-      router.replace("/dashboard");
+      window.location.replace("/dashboard");
     }
   }, []);
-  const router = useRouter();
   const handleGoogleSuccess = async (credentialResponse: any) => {
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/api/v1/auth/google`,
+        apiRoot() + "/auth/google",
         {
           id_token: credentialResponse.credential,
         },
@@ -34,9 +33,9 @@ export default function LoginPage() {
       setDone(true);
 
       if (response.data.is_new_user) {
-        router.push("/dashboard?new=true");
+        window.location.replace("/dashboard?new=true");
       } else {
-        router.push("/dashboard");
+        window.location.replace("/dashboard");
       }
     } catch (err: any) {
     }

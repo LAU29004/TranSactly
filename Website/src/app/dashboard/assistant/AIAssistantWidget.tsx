@@ -225,11 +225,11 @@ export default function AIAssistantWidget({
                   fontSize: 10,
                   fontWeight: 800,
                   background:
-                    msg.role === "user" ? "rgba(245,168,0,0.18)" : "#F5A800",
-                  color: msg.role === "user" ? "#F5A800" : "#1A1033",
+                    msg.role === "user" ? "rgba(212,175,55,0.18)" : "#D4AF37",
+                  color: msg.role === "user" ? "#D4AF37" : "#0A0E17",
                   border:
                     msg.role === "user"
-                      ? "1.5px solid rgba(245,168,0,0.3)"
+                      ? "1.5px solid rgba(212,175,55,0.3)"
                       : "none",
                 }}
               >
@@ -238,7 +238,7 @@ export default function AIAssistantWidget({
               <span
                 style={{
                   fontSize: 10,
-                  color: "rgba(245,168,0,0.35)",
+                  color: "rgba(212,175,55,0.35)",
                   fontFamily: "'Outfit',sans-serif",
                 }}
               >
@@ -255,12 +255,12 @@ export default function AIAssistantWidget({
                 fontFamily: "'Outfit',sans-serif",
                 background:
                   msg.role === "user"
-                    ? "rgba(245,168,0,0.14)"
+                    ? "rgba(212,175,55,0.14)"
                     : "rgba(255,252,240,0.04)",
                 border:
                   msg.role === "user"
-                    ? "1.5px solid rgba(245,168,0,0.28)"
-                    : "1.5px solid rgba(245,168,0,0.1)",
+                    ? "1.5px solid rgba(212,175,55,0.28)"
+                    : "1.5px solid rgba(212,175,55,0.1)",
                 color:
                   msg.role === "user" ? "#FFFCF0" : "rgba(255,252,240,0.55)",
                 borderTopRightRadius: msg.role === "user" ? 3 : 10,
@@ -291,8 +291,8 @@ export default function AIAssistantWidget({
                 justifyContent: "center",
                 fontSize: 10,
                 fontWeight: 800,
-                background: "#F5A800",
-                color: "#1A1033",
+                background: "#D4AF37",
+                color: "#0A0E17",
               }}
             >
               ✦
@@ -304,7 +304,7 @@ export default function AIAssistantWidget({
                 padding: "10px 14px",
                 borderRadius: 10,
                 background: "rgba(255,252,240,0.04)",
-                border: "1.5px solid rgba(245,168,0,0.1)",
+                border: "1.5px solid rgba(212,175,55,0.1)",
                 borderTopLeftRadius: 3,
               }}
             >
@@ -327,7 +327,7 @@ export default function AIAssistantWidget({
             padding: "12px",
             borderRadius: 12,
             background: "rgba(255,252,240,0.03)",
-            border: "1px solid rgba(245,168,0,0.08)",
+            border: "1px solid rgba(212,175,55,0.08)",
           }}
         >
           <div
@@ -335,7 +335,7 @@ export default function AIAssistantWidget({
               fontSize: 10,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "rgba(245,168,0,0.4)",
+              color: "rgba(212,175,55,0.4)",
               marginBottom: 10,
               fontWeight: 700,
             }}
@@ -363,8 +363,8 @@ export default function AIAssistantWidget({
                 onClick={() => handleAsk(question)}
                 style={{
                   flexShrink: 0,
-                  background: "rgba(245,168,0,0.08)",
-                  border: "1px solid rgba(245,168,0,0.12)",
+                  background: "rgba(212,175,55,0.08)",
+                  border: "1px solid rgba(212,175,55,0.12)",
                   borderRadius: 999,
                   padding: "7px 12px",
                   color: "rgba(255,252,240,0.65)",
@@ -375,12 +375,12 @@ export default function AIAssistantWidget({
                   transition: "all .2s ease",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(245,168,0,0.14)";
-                  e.currentTarget.style.borderColor = "rgba(245,168,0,0.28)";
+                  e.currentTarget.style.background = "rgba(212,175,55,0.14)";
+                  e.currentTarget.style.borderColor = "rgba(212,175,55,0.28)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(245,168,0,0.08)";
-                  e.currentTarget.style.borderColor = "rgba(245,168,0,0.12)";
+                  e.currentTarget.style.background = "rgba(212,175,55,0.08)";
+                  e.currentTarget.style.borderColor = "rgba(212,175,55,0.12)";
                 }}
               >
                 {question}
@@ -398,8 +398,8 @@ export default function AIAssistantWidget({
             placeholder="Ask about your spending, income, or savings…"
             style={{
               flex: 1,
-              background: "rgba(245,168,0,0.06)",
-              border: "1.5px solid rgba(245,168,0,0.22)",
+              background: "rgba(212,175,55,0.06)",
+              border: "1.5px solid rgba(212,175,55,0.22)",
               borderRadius: 8,
               color: "#FFFCF0",
               fontSize: 12.5,
@@ -408,10 +408,10 @@ export default function AIAssistantWidget({
               outline: "none",
             }}
             onFocus={(e) => {
-              e.currentTarget.style.borderColor = "rgba(245,168,0,0.5)";
+              e.currentTarget.style.borderColor = "rgba(212,175,55,0.5)";
             }}
             onBlur={(e) => {
-              e.currentTarget.style.borderColor = "rgba(245,168,0,0.22)";
+              e.currentTarget.style.borderColor = "rgba(212,175,55,0.22)";
             }}
           />
           <button
@@ -423,10 +423,10 @@ export default function AIAssistantWidget({
               gap: 6,
               background:
                 !input.trim() || isThinking
-                  ? "rgba(245,168,0,0.15)"
-                  : "#F5A800",
+                  ? "rgba(212,175,55,0.15)"
+                  : "#D4AF37",
               color:
-                !input.trim() || isThinking ? "rgba(26,16,51,0.4)" : "#1A1033",
+                !input.trim() || isThinking ? "rgba(26,16,51,0.4)" : "#0A0E17",
               border: "none",
               borderRadius: 8,
               padding: "0 18px",
@@ -435,7 +435,7 @@ export default function AIAssistantWidget({
               fontFamily: "'Outfit',sans-serif",
               cursor: !input.trim() || isThinking ? "default" : "pointer",
               boxShadow:
-                !input.trim() || isThinking ? "none" : "2px 2px 0 #0E0920",
+                !input.trim() || isThinking ? "none" : "2px 2px 0 #0A0E17",
               whiteSpace: "nowrap",
             }}
           >

@@ -6,6 +6,7 @@ from app.services.intelligence.merchant_priors import MERCHANT_PRIORS
 from app.services.llm.groq_llm_service import classify_merchant
 from app.services.intelligence.merchant_intelligence import MERCHANT_INTELLIGENCE
 from app.services.llm.groq_embedding_service import classify_text_via_groq
+from app.services.llm.groq_service import live_enabled
 
 logger = logging.getLogger(__name__)
 
@@ -109,10 +110,16 @@ def categorize_transaction(db: Session, user_id: int, message: str, merchant: st
     # --------------------------------------------------
     # SEMANTIC AI (Groq Llama 3.3 Direct Classification)
     # --------------------------------------------------
+    if not live_enabled():
+        category = {"shopping": "Shopping", "travel": "Travel", "bill": "Bills",
+                    "subscription": "Subscriptions", "food": "Food", "transfer": "Transfer",
+                    "healthcare": "Healthcare", "education": "Education"}.get(intent, "Others")
+        return {"category": category, "confidence": 0.7 if category != "Others" else 0.3,
+                "source": "local_intent" if category != "Others" else "local_fallback"}
     categories_list = list(CATEGORY_CONTEXTS.keys())
     
-    # Analyze the vendor name if known, otherwise fallback to the full SMS message
-    target_text = merchant if merchant != "Unknown" else message
+    # Keep unknown-merchant SMS text local. Send only the extracted intent.
+    target_text = merchant if merchant != "Unknown" else intent
     
     # Let Llama 3.3 determine the category match natively
     best_category = classify_text_via_groq(target_text, categories_list)
@@ -135,6 +142,6 @@ def categorize_transaction(db: Session, user_id: int, message: str, merchant: st
                 save_merchant_memory(db=db, user_id=user_id, merchant=merchant, category=gemini_category, confidence=gemini_confidence)
                 return {"category": gemini_category, "confidence": round(gemini_confidence, 3), "source": "gemini_memory"}
         except Exception:
-            logger.exception("Transaction failed")
+            logger.error("Transaction failed")
 
     return {"category": best_category, "confidence": round(confidence, 3), "source": "semantic_ai"}

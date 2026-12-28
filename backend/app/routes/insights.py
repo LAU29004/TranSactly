@@ -1,3 +1,4 @@
+from app.schemas.bounds import validate_range
 from fastapi import APIRouter
 from fastapi import Depends
 
@@ -19,7 +20,7 @@ router = APIRouter(
 )
 
 
-@router.get("/insights")
+@router.get("/insights", dependencies=[Depends(validate_range)])
 @limiter.limit("60/minute")
 def get_insights(
     request:Request,

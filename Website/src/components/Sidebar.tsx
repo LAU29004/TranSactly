@@ -153,8 +153,8 @@ export default function Sidebar({
       style={{
         width: 224,
         minWidth: 224,
-        background: "#1A1033",
-        borderRight: "3px solid #0E0920",
+        background: "#0B101B",
+        borderRight: "1px solid #1E293B",
         display: "flex",
         flexDirection: "column",
         padding: "20px 0",
@@ -164,7 +164,7 @@ export default function Sidebar({
       <div
         style={{
           padding: "0 18px 20px",
-          borderBottom: "2px solid rgba(245,168,0,0.12)",
+          borderBottom: "1px solid #1E293B",
           marginBottom: 16,
         }}
       >
@@ -178,7 +178,7 @@ export default function Sidebar({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              boxShadow: "3px 3px 0 #0E0920",
+              boxShadow: "none",
             }}
           >
     <Image
@@ -199,12 +199,12 @@ export default function Sidebar({
                 letterSpacing: "-0.03em",
               }}
             >
-              cent<span style={{ color: "#F5A800" }}>fluence</span>
+              Tran<span style={{ color: "#D4AF37" }}>Sactly</span>
             </div>
             <div
               style={{
                 fontSize: 9,
-                color: "rgba(245,168,0,0.4)",
+                color: "#94A3B8",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 marginTop: 1,
@@ -223,7 +223,7 @@ export default function Sidebar({
             fontSize: 9,
             letterSpacing: "0.14em",
             textTransform: "uppercase",
-            color: "rgba(245,168,0,0.35)",
+            color: "#64748B",
             padding: "0 10px 6px",
             fontWeight: 700,
           }}
@@ -249,12 +249,12 @@ export default function Sidebar({
                 fontFamily: "'Outfit',sans-serif",
                 textAlign: "left",
                 fontWeight: active ? 700 : 400,
-                color: active ? "#F5A800" : "rgba(255,252,240,0.35)",
-                background: active ? "rgba(245,168,0,0.12)" : "transparent",
+                color: active ? "#D4AF37" : "#94A3B8",
+                background: active ? "rgba(212, 175, 55, 0.10)" : "transparent",
                 border: active
-                  ? "1.5px solid rgba(245,168,0,0.28)"
-                  : "1.5px solid transparent",
-                boxShadow: active ? "2px 2px 0 #0E0920" : "none",
+                  ? "1px solid rgba(212, 175, 55, 0.25)"
+                  : "1px solid transparent",
+                boxShadow: "none",
                 transition: "all 0.15s",
               }}
             >
@@ -270,7 +270,7 @@ export default function Sidebar({
         style={{
           marginTop: "auto",
           padding: "14px 8px 0",
-          borderTop: "2px solid rgba(245,168,0,0.08)",
+          borderTop: "1px solid #1E293B",
         }}
       >
         <div
@@ -280,9 +280,9 @@ export default function Sidebar({
             gap: 10,
             padding: "10px 12px",
             borderRadius: 10,
-            background: "rgba(245,168,0,0.06)",
-            border: "1.5px solid rgba(245,168,0,0.18)",
-            boxShadow: "2px 2px 0 #0E0920",
+            background: "#111724",
+            border: "1px solid #1E293B",
+            boxShadow: "none",
             marginBottom: 10,
           }}
         >
@@ -300,7 +300,7 @@ export default function Sidebar({
         height: 32,
         borderRadius: 8,
         objectFit: "cover",
-        border: "2px solid #0E0920",
+        border: "1px solid #1E293B",
       }}
     />
   ) : (
@@ -316,7 +316,7 @@ export default function Sidebar({
         fontSize: 11,
         fontWeight: 800,
         color: "#1A1033",
-        border: "2px solid #0E0920",
+        border: "1px solid #1E293B",
       }}
     >
       {initials}
@@ -334,7 +334,7 @@ export default function Sidebar({
             >
               {loadingUser ? "Loading..." : user?.name}
             </div>
-            <div style={{ fontSize: 10, color: "#F5A800", opacity: 0.55 }}>
+            <div style={{ fontSize: 10, color: "#94A3B8", opacity: 0.8 }}>
               {user?.email}
             </div>
           </div>
@@ -353,9 +353,9 @@ export default function Sidebar({
             fontSize: 13,
             fontFamily: "'Outfit',sans-serif",
             fontWeight: 600,
-            background: "rgba(255,80,80,0.07)",
-            border: "1.5px solid rgba(255,80,80,0.2)",
-            color: "rgba(255,120,120,0.75)",
+            background: "rgba(244,63,94,0.08)",
+            border: "1px solid rgba(244,63,94,0.20)",
+            color: "#F43F5E",
             transition: "all 0.18s",
           }}
           onMouseEnter={(e) => {

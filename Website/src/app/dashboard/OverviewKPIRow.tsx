@@ -29,13 +29,13 @@ export default function OverviewKPIRow({
             <div key={i} className={styles['stat-card']} style={{ minHeight: 90 }}>
               <div style={{
                 height: 10, borderRadius: 5, width: '55%',
-                background: 'rgba(245,168,0,0.1)',
+                background: 'rgba(212,175,55,0.1)',
                 marginBottom: 14,
                 animation: 'skeleton-shimmer 1.4s ease-in-out infinite',
               }} />
               <div style={{
                 height: 24, borderRadius: 6, width: '70%',
-                background: 'rgba(245,168,0,0.08)',
+                background: 'rgba(212,175,55,0.08)',
               }} />
             </div>
           ))}
@@ -63,7 +63,7 @@ export default function OverviewKPIRow({
           </div>
           <div style={{
             fontSize: 9.5, letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: 'rgba(245,168,0,0.45)', fontWeight: 700, marginBottom: 10,
+            color: 'rgba(212,175,55,0.45)', fontWeight: 700, marginBottom: 10,
           }}>
             {card.label}
           </div>
@@ -74,7 +74,7 @@ export default function OverviewKPIRow({
             {card.value}
           </div>
           <div style={{
-            fontSize: 11, color: 'rgba(255,252,240,0.35)', marginTop: 8,
+            fontSize: 11, color: '#64748B', marginTop: 8,
             display: 'flex', alignItems: 'center', gap: 6,
           }}>
             {card.subType === 'up'   && <span className={styles['pill-up']}>  {card.sub.split(' ')[0]}</span>}

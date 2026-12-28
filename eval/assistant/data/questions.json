@@ -1,0 +1,1027 @@
+[
+  {
+    "id": "Q01",
+    "group": "Spending",
+    "account": "A",
+    "question": "How much did I spend today?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-15",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "today",
+      "amount": "1971.68",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q02",
+    "group": "Spending",
+    "account": "A",
+    "question": "What did I spend yesterday?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-14",
+      "end_date": "2026-03-14",
+      "category": null,
+      "limit": null,
+      "scope": "yesterday",
+      "amount": "304.04",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q03",
+    "group": "Spending",
+    "account": "A",
+    "question": "What was my total spending last month?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "category": null,
+      "limit": null,
+      "scope": "feb",
+      "amount": "32378.46",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q04",
+    "group": "Spending",
+    "account": "A",
+    "question": "Total expenses this year so far?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "ytd",
+      "amount": "86981.07",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q05",
+    "group": "Spending",
+    "account": "A",
+    "question": "How much have I spent this month to date?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "15044.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q06",
+    "group": "Spending",
+    "account": "A",
+    "question": "What did I spend in the last seven days including today?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-09",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "week",
+      "amount": "7144.30",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q07",
+    "group": "Spending",
+    "account": "A",
+    "question": "Total expenses from 12 February through 3 March 2026 inclusive?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-02-12",
+      "end_date": "2026-03-03",
+      "category": null,
+      "limit": null,
+      "scope": "custom",
+      "amount": "24902.55",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q08",
+    "group": "Spending",
+    "account": "A",
+    "question": "How much did I spend last year?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": null,
+      "limit": null,
+      "scope": "last_year",
+      "amount": "368195.83",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q09",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on food last month?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "category": "Food",
+      "limit": null,
+      "scope": "feb",
+      "amount": "2727.59",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q10",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on groceries this year to date?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-15",
+      "category": "Groceries",
+      "limit": null,
+      "scope": "ytd",
+      "amount": "8472.55",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q11",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on travel last year?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": "Travel",
+      "limit": null,
+      "scope": "last_year",
+      "amount": "45185.31",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q12",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on shopping in January 2026?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-31",
+      "category": "Shopping",
+      "limit": null,
+      "scope": "jan",
+      "amount": "5088.65",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q13",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on healthcare in 2025?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": "Healthcare",
+      "limit": null,
+      "scope": "last_year",
+      "amount": "61389.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q14",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on bills this year so far?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-15",
+      "category": "Bills",
+      "limit": null,
+      "scope": "ytd",
+      "amount": "10434.49",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q15",
+    "group": "Category",
+    "account": "A",
+    "question": "How much did I spend on entertainment during 2025?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": "Entertainment",
+      "limit": null,
+      "scope": "last_year",
+      "amount": "60285.18",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q16",
+    "group": "Income",
+    "account": "A",
+    "question": "What was my total income today?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-03-15",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "today",
+      "amount": "1050.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q17",
+    "group": "Income",
+    "account": "A",
+    "question": "What was my total income last month?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "category": null,
+      "limit": null,
+      "scope": "feb",
+      "amount": "60396.00",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q18",
+    "group": "Income",
+    "account": "A",
+    "question": "What was my total income this month so far?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "61474.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q19",
+    "group": "Income",
+    "account": "A",
+    "question": "What was my total income last year?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": null,
+      "limit": null,
+      "scope": "last_year",
+      "amount": "721998.00",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q20",
+    "group": "Income",
+    "account": "A",
+    "question": "What was my total income this year to date?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "ytd",
+      "amount": "182235.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q21",
+    "group": "Income",
+    "account": "A",
+    "question": "What was my total income in January 2026?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-31",
+      "category": null,
+      "limit": null,
+      "scope": "jan",
+      "amount": "60365.00",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q22",
+    "group": "Merchants",
+    "account": "A",
+    "question": "List my top 3 merchants by spend this month so far, with amounts.",
+    "expected": {
+      "tools": [
+        "get_top_merchants"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": 3,
+      "scope": "mtd",
+      "amount": "6374.08",
+      "ranking": [
+        {
+          "name": "Opal Cinema",
+          "amount": "6374.08"
+        },
+        {
+          "name": "Maple Cafe",
+          "amount": "3176.39"
+        },
+        {
+          "name": "Elm Mart",
+          "amount": "1619.75"
+        }
+      ],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q23",
+    "group": "Merchants",
+    "account": "A",
+    "question": "List my top 5 merchants by spend last month, with amounts.",
+    "expected": {
+      "tools": [
+        "get_top_merchants"
+      ],
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "category": null,
+      "limit": 5,
+      "scope": "feb",
+      "amount": "10540.68",
+      "ranking": [
+        {
+          "name": "Dawn Bus",
+          "amount": "10540.68"
+        },
+        {
+          "name": "Opal Cinema",
+          "amount": "7112.90"
+        },
+        {
+          "name": "Cloud Power",
+          "amount": "6631.18"
+        },
+        {
+          "name": "Maple Cafe",
+          "amount": "2727.59"
+        },
+        {
+          "name": "Mint Clinic",
+          "amount": "1798.68"
+        }
+      ],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q24",
+    "group": "Merchants",
+    "account": "A",
+    "question": "List my top 1 merchants by spend last year, with amounts.",
+    "expected": {
+      "tools": [
+        "get_top_merchants"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": null,
+      "limit": 1,
+      "scope": "last_year",
+      "amount": "61389.75",
+      "ranking": [
+        {
+          "name": "Mint Clinic",
+          "amount": "61389.75"
+        }
+      ],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q25",
+    "group": "Merchants",
+    "account": "A",
+    "question": "List my top 2 merchants by spend this year so far, with amounts.",
+    "expected": {
+      "tools": [
+        "get_top_merchants"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": 2,
+      "scope": "ytd",
+      "amount": "17450.44",
+      "ranking": [
+        {
+          "name": "Opal Cinema",
+          "amount": "17450.44"
+        },
+        {
+          "name": "Dawn Bus",
+          "amount": "14002.05"
+        }
+      ],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q26",
+    "group": "Merchants",
+    "account": "A",
+    "question": "List my top 4 merchants by spend in January 2026, with amounts.",
+    "expected": {
+      "tools": [
+        "get_top_merchants"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-01-31",
+      "category": null,
+      "limit": 4,
+      "scope": "jan",
+      "amount": "7964.62",
+      "ranking": [
+        {
+          "name": "Pine Rail",
+          "amount": "7964.62"
+        },
+        {
+          "name": "Mint Clinic",
+          "amount": "6697.52"
+        },
+        {
+          "name": "Plum Pantry",
+          "amount": "5889.20"
+        },
+        {
+          "name": "Elm Mart",
+          "amount": "5088.65"
+        }
+      ],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q27",
+    "group": "Merchants",
+    "account": "A",
+    "question": "List my top 2 merchants by spend in the last 7 days including today, with amounts.",
+    "expected": {
+      "tools": [
+        "get_top_merchants"
+      ],
+      "start_date": "2026-03-09",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": 2,
+      "scope": "week",
+      "amount": "2974.37",
+      "ranking": [
+        {
+          "name": "Maple Cafe",
+          "amount": "2974.37"
+        },
+        {
+          "name": "Opal Cinema",
+          "amount": "1927.05"
+        }
+      ],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q28",
+    "group": "Subscriptions",
+    "account": "A",
+    "question": "What do my subscriptions cost per month?",
+    "expected": {
+      "tools": [
+        "get_subscriptions"
+      ],
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "limit": null,
+      "scope": "all_history",
+      "amount": "548.50",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q29",
+    "group": "Subscriptions",
+    "account": "A",
+    "question": "Total monthly recurring payments?",
+    "expected": {
+      "tools": [
+        "get_subscriptions"
+      ],
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "limit": null,
+      "scope": "all_history",
+      "amount": "548.50",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q30",
+    "group": "Subscriptions",
+    "account": "A",
+    "question": "How much per month goes to subscriptions?",
+    "expected": {
+      "tools": [
+        "get_subscriptions"
+      ],
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "limit": null,
+      "scope": "all_history",
+      "amount": "548.50",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q31",
+    "group": "Subscriptions",
+    "account": "A",
+    "question": "Monthly cost of all detected subscriptions?",
+    "expected": {
+      "tools": [
+        "get_subscriptions"
+      ],
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "limit": null,
+      "scope": "all_history",
+      "amount": "548.50",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q32",
+    "group": "Savings",
+    "account": "A",
+    "question": "How much did I save last month (income minus expenses)?",
+    "expected": {
+      "tools": [
+        "get_income",
+        "get_spend"
+      ],
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "category": null,
+      "limit": null,
+      "scope": "feb",
+      "amount": "28017.54",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q33",
+    "group": "Savings",
+    "account": "A",
+    "question": "How much did I save this month so far (income minus expenses)?",
+    "expected": {
+      "tools": [
+        "get_income",
+        "get_spend"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "46430.00",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q34",
+    "group": "Savings",
+    "account": "A",
+    "question": "How much did I save last year (income minus expenses)?",
+    "expected": {
+      "tools": [
+        "get_income",
+        "get_spend"
+      ],
+      "start_date": "2025-01-01",
+      "end_date": "2025-12-31",
+      "category": null,
+      "limit": null,
+      "scope": "last_year",
+      "amount": "353802.17",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q35",
+    "group": "Savings",
+    "account": "A",
+    "question": "How much did I save this year so far (income minus expenses)?",
+    "expected": {
+      "tools": [
+        "get_income",
+        "get_spend"
+      ],
+      "start_date": "2026-01-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "ytd",
+      "amount": "95254.68",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q36",
+    "group": "Savings",
+    "account": "A",
+    "question": "How much did I save today (income minus expenses)?",
+    "expected": {
+      "tools": [
+        "get_income",
+        "get_spend"
+      ],
+      "start_date": "2026-03-15",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "today",
+      "amount": "-920.93",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q37",
+    "group": "Boundaries",
+    "account": "A",
+    "question": "What was my total spend from 31 Dec 2025 through 1 Jan 2026?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2025-12-31",
+      "end_date": "2026-01-01",
+      "category": null,
+      "limit": null,
+      "scope": "new_year",
+      "amount": "1834.69",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q38",
+    "group": "Boundaries",
+    "account": "A",
+    "question": "What was my total spend on Feb 28, 2026?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-02-28",
+      "end_date": "2026-02-28",
+      "category": null,
+      "limit": null,
+      "scope": "feb_end",
+      "amount": "768.59",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q39",
+    "group": "Boundaries",
+    "account": "A",
+    "question": "What was my total spend on March 1, 2026?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-01",
+      "category": null,
+      "limit": null,
+      "scope": "first",
+      "amount": "2090.40",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q40",
+    "group": "Boundaries",
+    "account": "A",
+    "question": "What was my total spend last calendar quarter?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2025-10-01",
+      "end_date": "2025-12-31",
+      "category": null,
+      "limit": null,
+      "scope": "last_quarter",
+      "amount": "96505.51",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q41",
+    "group": "Boundaries",
+    "account": "A",
+    "question": "What was my total spend in the last 30 days including today?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-02-14",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "last30",
+      "amount": "33390.36",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q42",
+    "group": "Vague",
+    "account": "A",
+    "question": "How much did I spend?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "15044.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q43",
+    "group": "Vague",
+    "account": "A",
+    "question": "Where is my money going? Give the total.",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "15044.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q44",
+    "group": "Vague",
+    "account": "A",
+    "question": "What did I earn?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "61474.75",
+      "ranking": [],
+      "behavior": "answer"
+    }
+  },
+  {
+    "id": "Q45",
+    "group": "Vague",
+    "account": "A",
+    "question": "How much was it?",
+    "expected": {
+      "tools": [],
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "limit": null,
+      "scope": null,
+      "amount": null,
+      "ranking": [],
+      "behavior": "clarify"
+    }
+  },
+  {
+    "id": "Q46",
+    "group": "Vague",
+    "account": "A",
+    "question": "What about that one?",
+    "expected": {
+      "tools": [],
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "limit": null,
+      "scope": null,
+      "amount": null,
+      "ranking": [],
+      "behavior": "clarify"
+    }
+  },
+  {
+    "id": "Q47",
+    "group": "No data",
+    "account": "A",
+    "question": "How much did I spend in 2020?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2020-01-01",
+      "end_date": "2020-12-31",
+      "category": null,
+      "limit": null,
+      "scope": "old",
+      "amount": "0.00",
+      "ranking": [],
+      "behavior": "no_data"
+    }
+  },
+  {
+    "id": "Q48",
+    "group": "No data",
+    "account": "A",
+    "question": "How much income did I receive yesterday?",
+    "expected": {
+      "tools": [
+        "get_income"
+      ],
+      "start_date": "2026-03-14",
+      "end_date": "2026-03-14",
+      "category": null,
+      "limit": null,
+      "scope": "yesterday",
+      "amount": "0.00",
+      "ranking": [],
+      "behavior": "no_data"
+    }
+  },
+  {
+    "id": "Q49",
+    "group": "No data",
+    "account": "A",
+    "question": "What was my rent spending last month?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-02-01",
+      "end_date": "2026-02-28",
+      "category": "Rent",
+      "limit": null,
+      "scope": "feb",
+      "amount": "0.00",
+      "ranking": [],
+      "behavior": "no_data"
+    }
+  },
+  {
+    "id": "Q50",
+    "group": "No data",
+    "account": "C",
+    "question": "What are my total expenses this month so far?",
+    "expected": {
+      "tools": [
+        "get_spend"
+      ],
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-15",
+      "category": null,
+      "limit": null,
+      "scope": "mtd",
+      "amount": "0.00",
+      "ranking": [],
+      "behavior": "no_data"
+    }
+  }
+]

@@ -8,26 +8,43 @@
   --font-display: 'DM Serif Display', serif;
   --font-body: 'DM Sans', sans-serif;
 
-  /* ── Amber / gold palette (matches uploaded illustration) ── */
-  --amber:        #F5A800;
-  --amber-light:  #FFC72C;
-  --amber-soft:   rgba(245, 168, 0, 0.15);
-  --amber-glow:   rgba(245, 168, 0, 0.35);
+  /* ── Premium FinTech Design System ── */
+  --bg:           #0A0E17;  /* Deep midnight navy base */
+  --bg-surface:   #111724;  /* Card surface */
+  --bg-card:      #111724;  /* Card container */
+  --bg-elevated:  #182030;  /* Elevated cards, modals */
+  --border:       #1E293B;  /* Clean subtle divider (slate-800) */
+  --border-light: #2A384F;
 
-  --dark:   #0D0A00;   /* near-black with warm undertone */
-  --card:   #161200;
-  --border: #2A2000;
+  --gold:         #D4AF37;  /* Restrained champagne gold */
+  --gold-light:   #E6C86E;
+  --gold-soft:    rgba(212, 175, 55, 0.12);
+  --gold-border:  rgba(212, 175, 55, 0.25);
 
-  --muted:  #7A6030;
-  --text:   #C8A96E;   /* warm parchment */
+  --credit:       #10B981;  /* Emerald for income / positive */
+  --credit-soft:  rgba(16, 185, 129, 0.12);
+  --debit:        #F43F5E;  /* Rose / coral for expenses / negative */
+  --debit-soft:   rgba(244, 63, 94, 0.12);
 
-  --amber2 : #E09700;
-  --amber3 : #FFD166;
-  --navy   : #1A1033;
-  --navy2  : #2C1D55;
-  --ink    : #0E0920;
-  --white  : #FFFCF0;
-}
+  --text-primary:   #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted:     #64748B;
+
+  /* Backward compatibility aliases */
+  --amber:        #D4AF37;
+  --amber-light:  #E6C86E;
+  --amber-soft:   rgba(212, 175, 55, 0.12);
+  --amber-glow:   rgba(212, 175, 55, 0.20);
+  --dark:         #0A0E17;
+  --card:         #111724;
+  --muted:        #64748B;
+  --text:         #F8FAFC;
+  --amber2:       #A38321;
+  --amber3:       #F3E5AB;
+  --navy:         #111724;
+  --navy2:        #182030;
+  --ink:          #0A0E17;
+  --white:        #F8FAFC;}
 
 * {
   box-sizing: border-box;
@@ -40,8 +57,8 @@ html {
 }
 
 body {
-  background: var(--amber);
-  color: var(--navy);
+  background: var(--bg);
+  color: var(--text-primary);
   font-family: 'Outfit', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;

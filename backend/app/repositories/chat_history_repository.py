@@ -8,6 +8,8 @@ def create_chat_message(
     user_id,
     role,
     content,
+    *,
+    commit=True,
 ):
     message = AIChatMessage(
         user_id=user_id,
@@ -16,7 +18,8 @@ def create_chat_message(
     )
 
     db.add(message)
-    db.commit()
+    if commit:
+        db.commit()
 
     return message
 

@@ -9,11 +9,10 @@ from app.services.auth.dependencies import (
 
 from app.schemas.ai_schema import (
     AIChatRequest,
+    AIChatResponse,
 )
 
-from app.services.ai.ai_service import (
-    ask_ai,
-)
+from app.services.assistant.assistant_service import answer
 from fastapi import Request
 from app.middleware.rate_limiter import limiter
 
@@ -22,7 +21,7 @@ router = APIRouter(
     tags=["AI"],
 )
 
-@router.post("/chat")
+@router.post("/chat", response_model=AIChatResponse, response_model_exclude_unset=True)
 @limiter.limit("20/minute")
 def ai_chat(
       request: Request,
@@ -31,7 +30,4 @@ def ai_chat(
         get_current_user
     ),
 ):
-    return ask_ai(
-        current_user.id,
-        payload.message,
-    )
+    return answer(current_user, payload.message, mobile=False)

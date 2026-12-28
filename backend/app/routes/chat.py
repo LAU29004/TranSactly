@@ -4,9 +4,8 @@ from app.schemas.chat_schema import (
     ChatRequest,
 )
 
-from app.services.chat.chat_engine import (
-    generate_chat_response,
-)
+from app.services.assistant.assistant_service import answer
+from app.schemas.ai_schema import AIChatResponse
 
 from app.models.user import User
 
@@ -39,7 +38,7 @@ def get_db():
         db.close()
 
 
-@router.post("/chat-insights")
+@router.post("/chat-insights", response_model=AIChatResponse, response_model_exclude_unset=True)
 @limiter.limit("20/minute")
 def chat_insights(
     payload: ChatRequest,
@@ -48,13 +47,7 @@ def chat_insights(
         get_current_user
     ),
 ):
-    response = (
-        generate_chat_response(
-            payload.query,
-            current_user.id,
-        )
-    )
-    return response
+    return answer(current_user, payload.query, mobile=True)
 
 
 @router.get("/chat-history")

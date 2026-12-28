@@ -42,9 +42,9 @@ const sameDay = (a: Date | null, b: Date | null) =>
 // ─── STYLE CONSTANTS ─────────────────────────────────────────────────────────
 const calNavStyle: React.CSSProperties = {
   background: "none",
-  border: "1.5px solid rgba(245,168,0,0.25)",
+  border: "1.5px solid rgba(212,175,55,0.25)",
   borderRadius: 6,
-  color: "#F5A800",
+  color: "#D4AF37",
   fontSize: 16,
   width: 28,
   height: 28,
@@ -75,9 +75,9 @@ function YearSelector({
         left: "50%",
         transform: "translateX(-50%)",
         background: "#2C1D55",
-        border: "1.5px solid rgba(245,168,0,0.35)",
+        border: "1.5px solid rgba(212,175,55,0.35)",
         borderRadius: 10,
-        boxShadow: "6px 6px 0 #0E0920",
+        boxShadow: "6px 6px 0 #0A0E17",
         zIndex: 200,
         padding: 8,
         minWidth: 120,
@@ -100,13 +100,13 @@ function YearSelector({
               onClose();
             }}
             style={{
-              background: y === year ? "rgba(245,168,0,0.2)" : "none",
+              background: y === year ? "rgba(212,175,55,0.2)" : "none",
               border:
                 y === year
-                  ? "1px solid rgba(245,168,0,0.5)"
+                  ? "1px solid rgba(212,175,55,0.5)"
                   : "1px solid transparent",
               borderRadius: 6,
-              color: y === year ? "#F5A800" : "rgba(255,252,240,0.7)",
+              color: y === year ? "#D4AF37" : "rgba(255,252,240,0.7)",
               fontSize: 12,
               fontFamily: "'Outfit',sans-serif",
               fontWeight: y === year ? 700 : 400,
@@ -159,9 +159,9 @@ function MonthYearPicker({
         left: "50%",
         transform: "translateX(-50%)",
         background: "#2C1D55",
-        border: "2px solid rgba(245,168,0,0.3)",
+        border: "2px solid rgba(212,175,55,0.3)",
         borderRadius: 12,
-        boxShadow: "6px 6px 0 #0E0920",
+        boxShadow: "6px 6px 0 #0A0E17",
         zIndex: 300,
         padding: 14,
         minWidth: 240,
@@ -183,8 +183,8 @@ function MonthYearPicker({
           value={pickerYear}
           onChange={(e) => setPickerYear(Number(e.target.value))}
           style={{
-            background: "rgba(245,168,0,0.1)",
-            border: "1px solid rgba(245,168,0,0.3)",
+            background: "rgba(212,175,55,0.1)",
+            border: "1px solid rgba(212,175,55,0.3)",
             borderRadius: 6,
             color: "#FFFCF0",
             fontSize: 13,
@@ -196,7 +196,7 @@ function MonthYearPicker({
           }}
         >
           {years.map((y) => (
-            <option key={y} value={y} style={{ background: "#1A1033" }}>
+            <option key={y} value={y} style={{ background: "#111724" }}>
               {y}
             </option>
           ))}
@@ -230,12 +230,12 @@ function MonthYearPicker({
                 fontSize: 12,
                 fontWeight: active ? 700 : 400,
                 background: active
-                  ? "rgba(245,168,0,0.22)"
+                  ? "rgba(212,175,55,0.22)"
                   : "rgba(255,255,255,0.03)",
                 border: active
-                  ? "1.5px solid rgba(245,168,0,0.55)"
+                  ? "1.5px solid rgba(212,175,55,0.55)"
                   : "1.5px solid transparent",
-                color: active ? "#F5A800" : "rgba(255,252,240,0.6)",
+                color: active ? "#D4AF37" : "rgba(255,252,240,0.6)",
               }}
             >
               {m}
@@ -304,10 +304,10 @@ function Calendar({
     <div
       style={{
         background: "#2C1D55",
-        border: "2px solid rgba(245,168,0,0.3)",
+        border: "2px solid rgba(212,175,55,0.3)",
         borderRadius: 12,
         padding: 16,
-        boxShadow: "6px 6px 0 #0E0920",
+        boxShadow: "6px 6px 0 #0A0E17",
         minWidth: 280,
       }}
     >
@@ -354,7 +354,7 @@ function Calendar({
                 setShowMonthYearPicker(false);
               }}
               style={{
-                color: "#F5A800",
+                color: "#D4AF37",
                 textDecoration: "underline dotted",
                 textUnderlineOffset: 3,
                 cursor: "pointer",
@@ -362,7 +362,7 @@ function Calendar({
             >
               {calYear}
             </span>
-            <span style={{ color: "rgba(245,168,0,0.5)", fontSize: 10 }}>
+            <span style={{ color: "rgba(212,175,55,0.5)", fontSize: 10 }}>
               ▾
             </span>
           </button>
@@ -398,7 +398,7 @@ function Calendar({
       <div
         style={{
           fontSize: 10.5,
-          color: "rgba(245,168,0,0.4)",
+          color: "rgba(212,175,55,0.4)",
           marginBottom: 8,
           fontFamily: "'Outfit',sans-serif",
         }}
@@ -420,7 +420,7 @@ function Calendar({
             style={{
               fontSize: 9.5,
               textAlign: "center",
-              color: "rgba(245,168,0,0.4)",
+              color: "rgba(212,175,55,0.4)",
               fontWeight: 700,
               letterSpacing: "0.06em",
               padding: "4px 0",
@@ -453,8 +453,8 @@ function Calendar({
           let outline = "none";
 
           if (isStart || isEnd) {
-            bg = "#F5A800";
-            color = "#1A1033";
+            bg = "#D4AF37";
+            color = "#111724";
             fw = 700;
           } else if (inRange) {
             // Differentiate confirmed range vs hover preview
@@ -464,17 +464,17 @@ function Calendar({
               ((d > dateFrom && d < dateTo) || (d < dateFrom && d > dateTo))
             );
             bg = isConfirmedRange
-              ? "rgba(245,168,0,0.14)"
-              : "rgba(245,168,0,0.07)";
+              ? "rgba(212,175,55,0.14)"
+              : "rgba(212,175,55,0.07)";
             color = "#FFD166";
             radius = "0";
           } else if (isHovered && dateFrom && !dateTo) {
-            bg = "rgba(245,168,0,0.1)";
-            color = "#F5A800";
+            bg = "rgba(212,175,55,0.1)";
+            color = "#D4AF37";
           }
 
           if (isToday && !isStart && !isEnd) {
-            outline = "1.5px solid rgba(245,168,0,0.45)";
+            outline = "1.5px solid rgba(212,175,55,0.45)";
           }
 
           if (isStart && isEnd) radius = "6px";
@@ -516,7 +516,7 @@ function Calendar({
           gap: 6,
           marginTop: 12,
           paddingTop: 12,
-          borderTop: "1px solid rgba(245,168,0,0.12)",
+          borderTop: "1px solid rgba(212,175,55,0.12)",
           flexWrap: "wrap",
         }}
       >
@@ -527,8 +527,8 @@ function Calendar({
             style={{
               fontSize: 11,
               fontFamily: "'Outfit',sans-serif",
-              background: "rgba(245,168,0,0.08)",
-              border: "1px solid rgba(245,168,0,0.2)",
+              background: "rgba(212,175,55,0.08)",
+              border: "1px solid rgba(212,175,55,0.2)",
               borderRadius: 6,
               color: "rgba(255,252,240,0.5)",
               padding: "5px 10px",
@@ -617,9 +617,9 @@ function CalendarPicker({
         onClick={() => setOpen((o) => !o)}
         style={{
           background: hasRange
-            ? "rgba(245,168,0,0.14)"
-            : "rgba(245,168,0,0.08)",
-          border: `1.5px solid ${hasRange ? "rgba(245,168,0,0.55)" : "rgba(245,168,0,0.28)"}`,
+            ? "rgba(212,175,55,0.14)"
+            : "rgba(212,175,55,0.08)",
+          border: `1.5px solid ${hasRange ? "rgba(212,175,55,0.55)" : "rgba(212,175,55,0.28)"}`,
           borderRadius: 8,
           color: "#FFFCF0",
           fontSize: 12,
@@ -683,7 +683,7 @@ function SearchBar({
           fontSize: 9.5,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
-          color: "rgba(245,168,0,0.5)",
+          color: "rgba(212,175,55,0.5)",
           fontWeight: 700,
         }}
       >
@@ -697,7 +697,7 @@ function SearchBar({
           height="13"
           viewBox="0 0 16 16"
           fill="none"
-          stroke="rgba(245,168,0,0.45)"
+          stroke="rgba(212,175,55,0.45)"
           strokeWidth="1.5"
           style={{
             position: "absolute",
@@ -715,8 +715,8 @@ function SearchBar({
           onChange={(e) => onChange(e.target.value)}
           placeholder="Merchant, category, type…"
           style={{
-            background: "rgba(245,168,0,0.08)",
-            border: `1.5px solid ${value ? "rgba(245,168,0,0.55)" : "rgba(245,168,0,0.28)"}`,
+            background: "rgba(212,175,55,0.08)",
+            border: `1.5px solid ${value ? "rgba(212,175,55,0.55)" : "rgba(212,175,55,0.28)"}`,
             borderRadius: 8,
             color: "#FFFCF0",
             fontSize: 12,
@@ -734,7 +734,7 @@ function SearchBar({
               right: 8,
               background: "none",
               border: "none",
-              color: "rgba(245,168,0,0.5)",
+              color: "rgba(212,175,55,0.5)",
               cursor: "pointer",
               fontSize: 14,
               lineHeight: 1,
@@ -756,12 +756,12 @@ const filterLabelStyle: React.CSSProperties = {
   fontSize: 9.5,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
-  color: "rgba(245,168,0,0.5)",
+  color: "rgba(212,175,55,0.5)",
   fontWeight: 700,
 };
 const selectStyle: React.CSSProperties = {
-  background: "rgba(245,168,0,0.08)",
-  border: "1.5px solid rgba(245,168,0,0.28)",
+  background: "rgba(212,175,55,0.08)",
+  border: "1.5px solid rgba(212,175,55,0.28)",
   borderRadius: 8,
   color: "#FFFCF0",
   fontSize: 12,
@@ -773,7 +773,7 @@ const selectStyle: React.CSSProperties = {
 };
 const dividerStyle: React.CSSProperties = {
   width: 1,
-  background: "rgba(245,168,0,0.15)",
+  background: "rgba(212,175,55,0.15)",
   alignSelf: "stretch",
 };
 
@@ -807,12 +807,12 @@ function FilterBar({
   return (
     <div
       style={{
-        background: "#1A1033",
-        border: "2px solid rgba(245,168,0,0.22)",
+        background: "#111724",
+        border: "2px solid rgba(212,175,55,0.22)",
         borderRadius: 14,
         padding: "18px 20px",
         marginBottom: 18,
-        boxShadow: "4px 4px 0 #0E0920",
+        boxShadow: "4px 4px 0 #0A0E17",
       }}
     >
       <div
@@ -841,7 +841,7 @@ function FilterBar({
               <option
                 key={c}
                 value={c}
-                style={{ background: "#1A1033", color: "#FFFCF0" }}
+                style={{ background: "#111724", color: "#FFFCF0" }}
               >
                 {c}
               </option>
@@ -868,12 +868,12 @@ function FilterBar({
                     fontSize: 12,
                     fontWeight: active ? 700 : 400,
                     border: active
-                      ? "1.5px solid rgba(245,168,0,0.55)"
-                      : "1.5px solid rgba(245,168,0,0.18)",
+                      ? "1.5px solid rgba(212,175,55,0.55)"
+                      : "1.5px solid rgba(212,175,55,0.18)",
                     background: active
-                      ? "rgba(245,168,0,0.2)"
-                      : "rgba(245,168,0,0.05)",
-                    color: active ? "#F5A800" : "rgba(255,252,240,0.4)",
+                      ? "rgba(212,175,55,0.2)"
+                      : "rgba(212,175,55,0.05)",
+                    color: active ? "#D4AF37" : "rgba(255,252,240,0.4)",
                   }}
                 >
                   {label}
@@ -907,7 +907,7 @@ function FilterBar({
           <span
             style={{
               fontSize: 11,
-              color: "rgba(245,168,0,0.5)",
+              color: "rgba(212,175,55,0.5)",
               whiteSpace: "nowrap",
             }}
           >
@@ -968,7 +968,7 @@ function Pagination({
         gap: 12,
         marginTop: 18,
         paddingTop: 14,
-        borderTop: "1px solid rgba(245,168,0,0.1)",
+        borderTop: "1px solid rgba(212,175,55,0.1)",
       }}
     >
       <button
@@ -981,9 +981,9 @@ function Pagination({
           fontFamily: "'Outfit',sans-serif",
           fontSize: 12,
           fontWeight: 600,
-          background: "rgba(245,168,0,0.07)",
-          border: "1.5px solid rgba(245,168,0,0.22)",
-          color: page === 1 ? "rgba(245,168,0,0.25)" : "#F5A800",
+          background: "rgba(212,175,55,0.07)",
+          border: "1.5px solid rgba(212,175,55,0.22)",
+          color: page === 1 ? "rgba(212,175,55,0.25)" : "#D4AF37",
           opacity: page === 1 ? 0.5 : 1,
         }}
       >
@@ -997,7 +997,7 @@ function Pagination({
           color: "rgba(255,252,240,0.5)",
         }}
       >
-        Page <span style={{ color: "#F5A800", fontWeight: 700 }}>{page}</span>{" "}
+        Page <span style={{ color: "#D4AF37", fontWeight: 700 }}>{page}</span>{" "}
         of{" "}
         <span style={{ color: "#FFFCF0", fontWeight: 600 }}>{totalPages}</span>
       </span>
@@ -1012,9 +1012,9 @@ function Pagination({
           fontFamily: "'Outfit',sans-serif",
           fontSize: 12,
           fontWeight: 600,
-          background: "rgba(245,168,0,0.07)",
-          border: "1.5px solid rgba(245,168,0,0.22)",
-          color: page === totalPages ? "rgba(245,168,0,0.25)" : "#F5A800",
+          background: "rgba(212,175,55,0.07)",
+          border: "1.5px solid rgba(212,175,55,0.22)",
+          color: page === totalPages ? "rgba(212,175,55,0.25)" : "#D4AF37",
           opacity: page === totalPages ? 0.5 : 1,
         }}
       >
@@ -1029,8 +1029,8 @@ function TxCard({ tx }: { tx: Transaction }) {
   return (
     <div
       style={{
-        background: "rgba(245,168,0,0.04)",
-        border: "1.5px solid rgba(245,168,0,0.14)",
+        background: "rgba(212,175,55,0.04)",
+        border: "1.5px solid rgba(212,175,55,0.14)",
         borderRadius: 10,
         padding: "12px 14px",
         display: "flex",
@@ -1051,8 +1051,8 @@ function TxCard({ tx }: { tx: Transaction }) {
               width: 34,
               height: 34,
               borderRadius: 8,
-              background: "rgba(245,168,0,0.1)",
-              border: "1.5px solid rgba(245,168,0,0.18)",
+              background: "rgba(212,175,55,0.1)",
+              border: "1.5px solid rgba(212,175,55,0.18)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -1071,7 +1071,7 @@ function TxCard({ tx }: { tx: Transaction }) {
             <div
               style={{
                 fontSize: 10,
-                color: "rgba(245,168,0,0.38)",
+                color: "rgba(212,175,55,0.38)",
                 marginTop: 1,
               }}
             >
@@ -1098,7 +1098,7 @@ function TxCard({ tx }: { tx: Transaction }) {
               background:
                 tx.type === "credit"
                   ? "rgba(80,220,120,0.12)"
-                  : "rgba(245,168,0,0.1)",
+                  : "rgba(212,175,55,0.1)",
               color: tx.type === "credit" ? "#6EE7A0" : "var(--amber3)",
             }}
           >
@@ -1106,11 +1106,11 @@ function TxCard({ tx }: { tx: Transaction }) {
           </span>
         </div>
       </div>
-      <div style={{ fontSize: 11, color: "rgba(245,168,0,0.45)" }}>
+      <div style={{ fontSize: 11, color: "rgba(212,175,55,0.45)" }}>
         <span
           style={{
-            background: "rgba(245,168,0,0.08)",
-            border: "1px solid rgba(245,168,0,0.15)",
+            background: "rgba(212,175,55,0.08)",
+            border: "1px solid rgba(212,175,55,0.15)",
             borderRadius: 5,
             padding: "2px 8px",
           }}
@@ -1429,7 +1429,7 @@ function exportTransactionsPDF(
                 style={{
                   fontSize: 11,
                   fontWeight: 400,
-                  color: "rgba(245,168,0,0.4)",
+                  color: "rgba(212,175,55,0.4)",
                   marginLeft: 10,
                   fontFamily: "'Outfit',sans-serif",
                 }}
@@ -1457,7 +1457,7 @@ function exportTransactionsPDF(
                 <path d="M8 2v9M4 8l4 4 4-4M2 14h12" />
               </svg>
               Export As
-              <span style={{ fontSize: 10, color: "rgba(245,168,0,0.6)" }}>
+              <span style={{ fontSize: 10, color: "rgba(212,175,55,0.6)" }}>
                 ▾
               </span>
             </button>
@@ -1470,9 +1470,9 @@ function exportTransactionsPDF(
                   right: 0,
                   zIndex: 150,
                   background: "#2C1D55",
-                  border: "1.5px solid rgba(245,168,0,0.3)",
+                  border: "1.5px solid rgba(212,175,55,0.3)",
                   borderRadius: 10,
-                  boxShadow: "4px 4px 0 #0E0920",
+                  boxShadow: "4px 4px 0 #0A0E17",
                   padding: "6px 0",
                   minWidth: 130,
                   display: "flex",
@@ -1486,8 +1486,8 @@ function exportTransactionsPDF(
                   }}
                   style={dropdownItemStyle}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "rgba(245,168,0,0.1)";
-                    e.currentTarget.style.color = "#F5A800";
+                    e.currentTarget.style.background = "rgba(212,175,55,0.1)";
+                    e.currentTarget.style.color = "#D4AF37";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "none";
@@ -1503,8 +1503,8 @@ function exportTransactionsPDF(
                   }}
                   style={dropdownItemStyle}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "rgba(245,168,0,0.1)";
-                    e.currentTarget.style.color = "#F5A800";
+                    e.currentTarget.style.background = "rgba(212,175,55,0.1)";
+                    e.currentTarget.style.color = "#D4AF37";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "none";
@@ -1520,8 +1520,8 @@ function exportTransactionsPDF(
                   }}
                   style={dropdownItemStyle}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "rgba(245,168,0,0.1)";
-                    e.currentTarget.style.color = "#F5A800";
+                    e.currentTarget.style.background = "rgba(212,175,55,0.1)";
+                    e.currentTarget.style.color = "#D4AF37";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "none";
@@ -1561,7 +1561,7 @@ function exportTransactionsPDF(
                 fontSize: 12,
                 color: "var(--amber)",
                 background: "none",
-                border: "1px solid rgba(245,168,0,0.3)",
+                border: "1px solid rgba(212,175,55,0.3)",
                 borderRadius: 7,
                 padding: "6px 14px",
                 cursor: "pointer",
@@ -1606,8 +1606,8 @@ function exportTransactionsPDF(
                             width: 32,
                             height: 32,
                             borderRadius: 8,
-                            background: "rgba(245,168,0,0.1)",
-                            border: "1.5px solid rgba(245,168,0,0.18)",
+                            background: "rgba(212,175,55,0.1)",
+                            border: "1.5px solid rgba(212,175,55,0.18)",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -1624,7 +1624,7 @@ function exportTransactionsPDF(
                     <td>
                       <span className={styles["tx-cat"]}>{tx.category}</span>
                     </td>
-                    <td style={{ fontSize: 11, color: "rgba(245,168,0,0.38)" }}>
+                    <td style={{ fontSize: 11, color: "rgba(212,175,55,0.38)" }}>
                       {tx.date}
                     </td>
                     <td style={{ textAlign: "right" }}>
@@ -1651,7 +1651,7 @@ function exportTransactionsPDF(
                           background:
                             tx.type === "credit"
                               ? "rgba(80,220,120,0.12)"
-                              : "rgba(245,168,0,0.1)",
+                              : "rgba(212,175,55,0.1)",
                           color:
                             tx.type === "credit" ? "#6EE7A0" : "var(--amber3)",
                         }}
@@ -1681,7 +1681,7 @@ function exportTransactionsPDF(
             style={{
               marginTop: 16,
               paddingTop: 14,
-              borderTop: "1px solid rgba(245,168,0,0.1)",
+              borderTop: "1px solid rgba(212,175,55,0.1)",
               display: "flex",
               justifyContent: "flex-end",
               gap: 24,
@@ -1703,7 +1703,7 @@ function exportTransactionsPDF(
                 .reduce((s, t) => s + t.amount, 0);
               return (
                 <>
-                  <span style={{ color: "rgba(245,168,0,0.4)" }}>
+                  <span style={{ color: "rgba(212,175,55,0.4)" }}>
                     Net:{" "}
                     <span
                       style={{
@@ -1715,7 +1715,7 @@ function exportTransactionsPDF(
                       {net >= 0 ? "+" : ""}₹{Math.abs(net).toFixed(2)}
                     </span>
                   </span>
-                  <span style={{ color: "rgba(245,168,0,0.4)" }}>
+                  <span style={{ color: "rgba(212,175,55,0.4)" }}>
                     Total out:{" "}
                     <span
                       style={{
@@ -1726,7 +1726,7 @@ function exportTransactionsPDF(
                       ₹{out.toFixed(2)}
                     </span>
                   </span>
-                  <span style={{ color: "rgba(245,168,0,0.4)" }}>
+                  <span style={{ color: "rgba(212,175,55,0.4)" }}>
                     Total in:{" "}
                     <span style={{ fontWeight: 700, color: "var(--amber3)" }}>
                       +₹{ins.toFixed(2)}

@@ -1,29 +1,29 @@
+from app.services.assistant.untrusted_data import classification_messages
+from app.services.llm.groq_service import complete, live_enabled
 import logging
-from groq import Groq
-from app.config.settings import settings
 
 logger = logging.getLogger(__name__)
 
-# Initialize Groq client (reads GROQ_API_KEY from environment)
-client = Groq()
 
 def classify_text_via_groq(text: str, contextual_options: list) -> str:
     """
     Uses Llama 3.3 to directly match text to a specific category option.
     Replaces mathematical embedding similarity checks.
     """
+    if not live_enabled():
+        from app.services.intelligence.decision_engine import classify_by_keyword
+        category = classify_by_keyword(text)
+        return category if category in contextual_options else "Others"
     try:
-        options_str = ", ".join(contextual_options)
-        
-        prompt = (
-            f"Analyze the following financial transaction detail: '{text}'.\n"
-            f"Select the most appropriate category from this exact list: [{options_str}].\n"
-            f"Respond with ONLY the exact category name from the list. Do not include explanation, thinking, or markdown."
-        )
-
-        completion = client.chat.completions.create(
+        from app.services.intelligence.decision_engine import CATEGORY_CONTEXTS
+        allowed = [name for name in CATEGORY_CONTEXTS if name in contextual_options]
+        if not allowed:
+            return "Others"
+        task = ("Classify the transaction label. Return one category name only: "
+                + ", ".join(allowed) + ". Fallback: Others.")
+        completion = complete(
             model="llama-3.3-70b-versatile",
-            messages=[{"role": "user", "content": prompt}],
+            messages=classification_messages(task, text),
             temperature=0.0,  # Forces deterministic matching
             max_tokens=15
         )
@@ -31,11 +31,11 @@ def classify_text_via_groq(text: str, contextual_options: list) -> str:
         result = completion.choices[0].message.content.strip()
         
         # Validate that the model returned an allowed option
-        for option in contextual_options:
+        for option in allowed:
             if result.lower() == option.lower():
                 return option
                 
         return "Others"
     except Exception as e:
-        logger.error(f"Groq classification failure: {e}")
+        logger.error("Provider request failed")
         return "Others"

@@ -76,11 +76,11 @@ function PeriodChips({
               fontWeight: 700,
               transition: "all 0.18s",
               border: active
-                ? "4.5px solid rgba(245,168,0,0.7)"
-                : "1.5px solid rgba(245,168,0,0.22)",
-              background: active ? "#F5A800" : "rgba(245,168,0,0.07)",
-              color: active ? "#1A1033" : "rgb(0,0,0)",
-              boxShadow: active ? "2px 2px 0 #0E0920" : "none",
+                ? "1px solid rgba(212,175,55,0.4)"
+                : "1px solid #1E293B",
+              background: active ? "rgba(212,175,55,0.15)" : "#111724",
+              color: active ? "#D4AF37" : "#94A3B8",
+              boxShadow: active ? "none" : "none",
             }}
           >
             {PERIOD_LABELS[p]}
@@ -153,9 +153,9 @@ const INSIGHT_ACcent: Record<
   { fg: string; bg: string; border: string }
 > = {
   spending: {
-    fg: "#F5A800",
-    bg: "rgba(245,168,0,0.12)",
-    border: "rgba(245,168,0,0.28)",
+    fg: "#D4AF37",
+    bg: "rgba(212,175,55,0.12)",
+    border: "rgba(212,175,55,0.28)",
   },
   subscription: {
     fg: "#FFD166",
@@ -216,7 +216,7 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         display: "flex",
         flexDirection: "column",
         gap: 10,
-        background: "rgba(245,168,0,0.03)",
+        background: "rgba(212,175,55,0.03)",
         border: `1.5px solid ${accent.border}`,
         borderRadius: 12,
         padding: "14px 16px",
@@ -281,15 +281,15 @@ const modalLabelStyle: React.CSSProperties = {
   fontSize: 9.5,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
-  color: "rgba(245,168,0,0.5)",
+  color: "rgba(212,175,55,0.5)",
   fontWeight: 700,
   display: "block",
   marginBottom: 7,
 };
 const modalInputStyle: React.CSSProperties = {
   width: "100%",
-  background: "rgba(245,168,0,0.06)",
-  border: "1.5px solid rgba(245,168,0,0.22)",
+  background: "rgba(212,175,55,0.06)",
+  border: "1px solid #1E293B",
   borderRadius: 9,
   color: "#FFFCF0",
   fontSize: 13,
@@ -333,9 +333,9 @@ function GoalCard({
             height: 26,
             borderRadius: 7,
             cursor: "pointer",
-            background: "rgba(245,168,0,0.08)",
-            border: "1.5px solid rgba(245,168,0,0.2)",
-            color: "rgba(245,168,0,0.55)",
+            background: "rgba(212,175,55,0.08)",
+            border: "1.5px solid rgba(212,175,55,0.2)",
+            color: "rgba(212,175,55,0.55)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -396,8 +396,8 @@ function GoalCard({
               width: 30,
               height: 30,
               borderRadius: 8,
-              background: "rgba(245,168,0,0.1)",
-              border: "1.5px solid rgba(245,168,0,0.2)",
+              background: "rgba(212,175,55,0.1)",
+              border: "1.5px solid rgba(212,175,55,0.2)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -423,7 +423,7 @@ function GoalCard({
         <div
           style={{
             fontSize: 11,
-            color: "rgba(245,168,0,0.45)",
+            color: "rgba(212,175,55,0.45)",
             paddingLeft: 40,
           }}
         >
@@ -444,7 +444,7 @@ function GoalCard({
               fontSize: 9.5,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "rgba(245,168,0,0.45)",
+              color: "rgba(212,175,55,0.45)",
               fontWeight: 700,
               marginBottom: 6,
             }}
@@ -469,7 +469,7 @@ function GoalCard({
               fontSize: 9.5,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "rgba(245,168,0,0.45)",
+              color: "rgba(212,175,55,0.45)",
               fontWeight: 700,
               marginBottom: 6,
             }}
@@ -494,8 +494,8 @@ function GoalCard({
           style={{
             height: 12,
             borderRadius: 7,
-            background: "rgba(245,168,0,0.08)",
-            border: "1px solid rgba(245,168,0,0.15)",
+            background: "rgba(212,175,55,0.08)",
+            border: "1px solid rgba(212,175,55,0.15)",
             overflow: "hidden",
             position: "relative",
           }}
@@ -507,7 +507,7 @@ function GoalCard({
               borderRadius: 6,
               background: complete
                 ? "linear-gradient(to right, #4CAF7D, #6EE7A0)"
-                : "linear-gradient(to right, #E09700, #F5A800)",
+                : "linear-gradient(to right, #E09700, #D4AF37)",
               transition: "width 0.4s ease",
             }}
           />
@@ -543,7 +543,7 @@ function GoalCard({
             lineHeight: 1.6,
             color: "rgba(255,252,240,0.4)",
             paddingTop: 12,
-            borderTop: "1px solid rgba(245,168,0,0.08)",
+            borderTop: "1px solid rgba(212,175,55,0.08)",
           }}
         >
           {goal.note}
@@ -611,12 +611,12 @@ function GoalFormModal({
     >
       <div
         style={{
-          background: "#1A1033",
-          border: "2px solid rgba(245,168,0,0.3)",
+          background: "#111724",
+          border: "2px solid rgba(212,175,55,0.3)",
           borderRadius: 18,
           padding: "28px 30px",
           width: 480,
-          boxShadow: "8px 8px 0 #0E0920",
+          boxShadow: "8px 8px 0 #0A0E17",
           display: "flex",
           flexDirection: "column",
           gap: 20,
@@ -643,8 +643,8 @@ function GoalFormModal({
           <button
             onClick={onClose}
             style={{
-              background: "rgba(245,168,0,0.08)",
-              border: "1.5px solid rgba(245,168,0,0.2)",
+              background: "rgba(212,175,55,0.08)",
+              border: "1.5px solid rgba(212,175,55,0.2)",
               borderRadius: 8,
               width: 30,
               height: 30,
@@ -676,12 +676,12 @@ function GoalFormModal({
                   cursor: "pointer",
                   border:
                     icon === ic
-                      ? "2px solid #F5A800"
-                      : "1.5px solid rgba(245,168,0,0.18)",
+                      ? "2px solid #D4AF37"
+                      : "1.5px solid rgba(212,175,55,0.18)",
                   background:
                     icon === ic
-                      ? "rgba(245,168,0,0.18)"
-                      : "rgba(245,168,0,0.06)",
+                      ? "rgba(212,175,55,0.18)"
+                      : "rgba(212,175,55,0.06)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -746,8 +746,8 @@ function GoalFormModal({
         </div>
         <div
           style={{
-            background: "rgba(245,168,0,0.04)",
-            border: "1px solid rgba(245,168,0,0.12)",
+            background: "rgba(212,175,55,0.04)",
+            border: "1px solid rgba(212,175,55,0.12)",
             borderRadius: 10,
             padding: "12px 14px",
           }}
@@ -757,7 +757,7 @@ function GoalFormModal({
               fontSize: 9.5,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "rgba(245,168,0,0.4)",
+              color: "rgba(212,175,55,0.4)",
               fontWeight: 700,
               marginBottom: 8,
             }}
@@ -768,7 +768,7 @@ function GoalFormModal({
             style={{
               height: 8,
               borderRadius: 5,
-              background: "rgba(245,168,0,0.08)",
+              background: "rgba(212,175,55,0.08)",
               overflow: "hidden",
             }}
           >
@@ -780,13 +780,13 @@ function GoalFormModal({
                 background:
                   pct >= 100
                     ? "linear-gradient(to right,#4CAF7D,#6EE7A0)"
-                    : "linear-gradient(to right,#E09700,#F5A800)",
+                    : "linear-gradient(to right,#E09700,#D4AF37)",
                 transition: "width 0.3s ease",
               }}
             />
           </div>
           <div
-            style={{ fontSize: 11, color: "rgba(245,168,0,0.5)", marginTop: 6 }}
+            style={{ fontSize: 11, color: "rgba(212,175,55,0.5)", marginTop: 6 }}
           >
             {pct}% complete · ${fmtMoney(Math.max(0, t - c))} remaining
           </div>
@@ -808,8 +808,8 @@ function GoalFormModal({
               fontFamily: "'Outfit',sans-serif",
               fontSize: 13,
               fontWeight: 600,
-              background: "rgba(245,168,0,0.07)",
-              border: "1.5px solid rgba(245,168,0,0.2)",
+              background: "rgba(212,175,55,0.07)",
+              border: "1.5px solid rgba(212,175,55,0.2)",
               color: "rgba(255,252,240,0.45)",
             }}
           >
@@ -825,10 +825,10 @@ function GoalFormModal({
               fontFamily: "'Outfit',sans-serif",
               fontSize: 13,
               fontWeight: 700,
-              background: canSave ? "#F5A800" : "rgba(245,168,0,0.2)",
-              border: "2px solid #0E0920",
-              color: canSave ? "#1A1033" : "rgba(255,252,240,0.25)",
-              boxShadow: canSave ? "3px 3px 0 #0E0920" : "none",
+              background: canSave ? "#D4AF37" : "rgba(212,175,55,0.2)",
+              border: "2px solid #0A0E17",
+              color: canSave ? "#111724" : "rgba(255,252,240,0.25)",
+              boxShadow: canSave ? "3px 3px 0 #0A0E17" : "none",
             }}
           >
             Save
@@ -850,7 +850,7 @@ function LoggedOut({ onBack }: { onBack: () => void }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "#F5A800",
+        background: "#D4AF37",
         gap: 16,
       }}
     >
@@ -859,7 +859,7 @@ function LoggedOut({ onBack }: { onBack: () => void }) {
           fontFamily: "'Syne',sans-serif",
           fontSize: 22,
           fontWeight: 800,
-          color: "#1A1033",
+          color: "#111724",
           letterSpacing: "-0.03em",
         }}
       >
@@ -872,16 +872,16 @@ function LoggedOut({ onBack }: { onBack: () => void }) {
         onClick={onBack}
         style={{
           marginTop: 8,
-          background: "#1A1033",
-          color: "#F5A800",
+          background: "#111724",
+          color: "#D4AF37",
           fontFamily: "'Outfit',sans-serif",
           fontSize: 13,
           fontWeight: 700,
           padding: "10px 24px",
           borderRadius: 8,
-          border: "2px solid #0E0920",
+          border: "2px solid #0A0E17",
           cursor: "pointer",
-          boxShadow: "3px 3px 0 #0E0920",
+          boxShadow: "3px 3px 0 #0A0E17",
         }}
       >
         ← Back to login
@@ -964,7 +964,7 @@ function DashboardPage() {
 
   if (loggedOut) {
     return (
-      <div style={{ display: "flex", height: "100vh", background: "#F5A800" }}>
+      <div style={{ display: "flex", height: "100vh", background: "#D4AF37" }}>
         <LoggedOut onBack={() => setLoggedOut(false)} />
       </div>
     );
@@ -978,7 +978,7 @@ function DashboardPage() {
         onNavigate={handleNavigate}
         onLogout={() => {
           auth.logout();
-          router.push("/");
+          window.location.replace("/");
         }}
       />
 
@@ -1138,13 +1138,13 @@ function DashboardPage() {
         >
           <div
             style={{
-              background: "#1A1033", // Matching backend profile/modal setup container color
-              border: "2px solid rgba(245,168,0,0.3)",
+              background: "#111724", // Matching backend profile/modal setup container color
+              border: "2px solid rgba(212,175,55,0.3)",
               borderRadius: 18,
               padding: "32px",
               width: "420px",
               maxWidth: "90%",
-              boxShadow: "8px 8px 0 #0E0920",
+              boxShadow: "8px 8px 0 #0A0E17",
               textAlign: "center",
               position: "relative",
               display: "flex",
@@ -1160,8 +1160,8 @@ function DashboardPage() {
                 position: "absolute",
                 top: 14,
                 right: 14,
-                background: "rgba(245,168,0,0.08)",
-                border: "1.5px solid rgba(245,168,0,0.2)",
+                background: "rgba(212,175,55,0.08)",
+                border: "1.5px solid rgba(212,175,55,0.2)",
                 borderRadius: 8,
                 width: 30,
                 height: 30,
@@ -1215,8 +1215,8 @@ function DashboardPage() {
 
             <div
               style={{
-                background: "rgba(245,168,0,0.05)",
-                border: "1.5px solid rgba(245,168,0,0.2)",
+                background: "rgba(212,175,55,0.05)",
+                border: "1.5px solid rgba(212,175,55,0.2)",
                 borderRadius: 12,
                 padding: "16px",
                 marginTop: 8,
@@ -1253,11 +1253,11 @@ function DashboardPage() {
                 fontFamily: "'Outfit',sans-serif",
                 fontSize: 13,
                 fontWeight: 700,
-                background: "#F5A800",
-                border: "2px solid #0E0920",
-                color: "#1A1033",
+                background: "#D4AF37",
+                border: "2px solid #0A0E17",
+                color: "#111724",
                 cursor: "pointer",
-                boxShadow: "3px 3px 0 #0E0920",
+                boxShadow: "3px 3px 0 #0A0E17",
                 transition: "transform 0.1s ease",
               }}
             >

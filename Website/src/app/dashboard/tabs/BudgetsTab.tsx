@@ -24,15 +24,15 @@ const labelStyle: React.CSSProperties = {
   fontSize: 9.5,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
-  color: "rgba(245,168,0,0.5)",
+  color: "rgba(212,175,55,0.5)",
   fontWeight: 700,
   display: "block",
   marginBottom: 7,
 };
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  background: "rgba(245,168,0,0.06)",
-  border: "1.5px solid rgba(245,168,0,0.22)",
+  background: "rgba(212,175,55,0.06)",
+  border: "1.5px solid rgba(212,175,55,0.22)",
   borderRadius: 9,
   color: "#FFFCF0",
   fontSize: 13,
@@ -49,10 +49,10 @@ const primaryBtn: React.CSSProperties = {
   fontFamily: "'Outfit',sans-serif",
   fontSize: 13,
   fontWeight: 700,
-  background: "#F5A800",
-  border: "2px solid #0E0920",
-  color: "#1A1033",
-  boxShadow: "3px 3px 0 #0E0920",
+  background: "#D4AF37",
+  border: "2px solid #0A0E17",
+  color: "#111724",
+  boxShadow: "3px 3px 0 #0A0E17",
 };
 const ghostBtn: React.CSSProperties = {
   padding: "10px 20px",
@@ -61,13 +61,13 @@ const ghostBtn: React.CSSProperties = {
   fontFamily: "'Outfit',sans-serif",
   fontSize: 13,
   fontWeight: 600,
-  background: "rgba(245,168,0,0.07)",
-  border: "1.5px solid rgba(245,168,0,0.2)",
+  background: "rgba(212,175,55,0.07)",
+  border: "1.5px solid rgba(212,175,55,0.2)",
   color: "rgba(255,252,240,0.6)",
 };
 
 const barColor = (pct: number) =>
-  pct >= 100 ? "#F87171" : pct >= 80 ? "#F5A800" : "#6EE7A0";
+  pct >= 100 ? "#F87171" : pct >= 80 ? "#D4AF37" : "#6EE7A0";
 
 // ─── Create modal ────────────────────────────────────────────────────────────
 
@@ -142,14 +142,14 @@ function BudgetFormModal({
     >
       <div
         style={{
-          background: "#1A1033",
-          border: "2px solid rgba(245,168,0,0.3)",
+          background: "#111724",
+          border: "2px solid rgba(212,175,55,0.3)",
           borderRadius: 18,
           padding: "28px 30px",
           width: 500,
           maxHeight: "90vh",
           overflowY: "auto",
-          boxShadow: "8px 8px 0 #0E0920",
+          boxShadow: "8px 8px 0 #0A0E17",
           display: "flex",
           flexDirection: "column",
           gap: 18,
@@ -213,7 +213,7 @@ function BudgetFormModal({
                     <option
                       key={c}
                       value={c}
-                      style={{ background: "#1A1033", color: "#FFFCF0" }}
+                      style={{ background: "#111724", color: "#FFFCF0" }}
                     >
                       {c}
                     </option>
@@ -264,7 +264,7 @@ function BudgetFormModal({
             style={{
               marginTop: 12,
               fontSize: 13,
-              color: "#F5A800",
+              color: "#D4AF37",
               fontWeight: 700,
             }}
           >
@@ -367,7 +367,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <button
         onClick={onBack}
-        style={{ ...ghostBtn, alignSelf: "flex-start", color: "#1A1033" }}
+        style={{ ...ghostBtn, alignSelf: "flex-start", color: "#111724" }}
       >
         ← Back to budgets
       </button>
@@ -389,7 +389,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
       {failed && (
         <div style={{ color: "#B91C1C" }}>Could not load this budget.</div>
       )}
-      {!s && !failed && <div style={{ color: "#1A1033" }}>Loading…</div>}
+      {!s && !failed && <div style={{ color: "#111724" }}>Loading…</div>}
 
       {s && (
         <>
@@ -407,7 +407,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
             <div
               style={{
                 fontSize: 12,
-                color: "rgba(245,168,0,0.5)",
+                color: "rgba(212,175,55,0.5)",
                 margin: "4px 0 14px",
               }}
             >
@@ -423,7 +423,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                       marginBottom: 8,
                       fontSize: 12,
                       fontWeight: 700,
-                      color: c.percentUsed >= 100 ? "#F87171" : "#F5A800",
+                      color: c.percentUsed >= 100 ? "#F87171" : "#D4AF37",
                     }}
                   >
                     {c.percentUsed >= 100
@@ -454,8 +454,8 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
               style={{
                 height: 12,
                 borderRadius: 7,
-                background: "rgba(245,168,0,0.08)",
-                border: "1px solid rgba(245,168,0,0.15)",
+                background: "rgba(212,175,55,0.08)",
+                border: "1px solid rgba(212,175,55,0.15)",
                 overflow: "hidden",
               }}
             >
@@ -494,7 +494,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                   style={{
                     height: 8,
                     borderRadius: 5,
-                    background: "rgba(245,168,0,0.08)",
+                    background: "rgba(212,175,55,0.08)",
                     overflow: "hidden",
                   }}
                 >
@@ -548,9 +548,6 @@ export default function BudgetsTab() {
       )
       .finally(() => setLoading(false));
 
-      useEffect(() => {
-  console.log("TOKEN:", localStorage.getItem("auth_token"));
-}, []);
   useEffect(() => {
     load();
   }, []);
@@ -568,15 +565,6 @@ export default function BudgetsTab() {
         >
           + New budget
         </button>
-        <button
-  onClick={() => {
-    navigator.clipboard.writeText(localStorage.getItem("auth_token") ?? "");
-    alert("Token copied");
-  }}
-  style={{ ...ghostBtn, marginLeft: 8, color: "#1A1033" }}
->
-  Copy token
-</button>
         {loadError && (
           <div style={{ color: "#B91C1C", fontSize: 12, marginTop: 8 }}>
             {loadError}
@@ -584,9 +572,9 @@ export default function BudgetsTab() {
         )}
       </div>
 
-      {loading && <div style={{ color: "#1A1033" }}>Loading…</div>}
+      {loading && <div style={{ color: "#111724" }}>Loading…</div>}
       {!loading && budgets.length === 0 && (
-        <div style={{ color: "#1A1033" }}>
+        <div style={{ color: "#111724" }}>
           No budgets yet. Create one to start tracking.
         </div>
       )}
@@ -618,7 +606,7 @@ export default function BudgetsTab() {
             <div
               style={{
                 fontSize: 11,
-                color: "rgba(245,168,0,0.5)",
+                color: "rgba(212,175,55,0.5)",
                 margin: "4px 0 12px",
               }}
             >
@@ -651,7 +639,7 @@ export default function BudgetsTab() {
                       ? "#F87171"
                       : b.status === "completed"
                         ? "#6EE7A0"
-                        : "#F5A800",
+                        : "#D4AF37",
                 }}
               >
                 {b.status}

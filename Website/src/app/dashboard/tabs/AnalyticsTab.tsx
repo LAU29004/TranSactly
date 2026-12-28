@@ -14,7 +14,7 @@ import { useState } from "react";
 // These are kept here only as a fallback; the API response's `color` field is used.
 
 const CATEGORY_PIE_COLORS = [
-  "#F5A800",
+  "#D4AF37",
   "#FFD166",
   "#E09700",
   "#8B6CD6",
@@ -82,9 +82,9 @@ const INSIGHT_ACcent: Record<
   { fg: string; bg: string; border: string }
 > = {
   spending: {
-    fg: "#F5A800",
-    bg: "rgba(245,168,0,0.12)",
-    border: "rgba(245,168,0,0.28)",
+    fg: "#D4AF37",
+    bg: "rgba(212,175,55,0.12)",
+    border: "rgba(212,175,55,0.28)",
   },
   subscription: {
     fg: "#FFD166",
@@ -188,7 +188,7 @@ function CategoryPieChart({
                   key={i}
                   d={seg.path}
                   fill={seg.color}
-                  stroke="#1A1033"
+                  stroke="#111724"
                   strokeWidth="1.5"
                   cursor="pointer"
                   onMouseEnter={() => setHoveredIndex(i)}
@@ -203,7 +203,7 @@ function CategoryPieChart({
                 />
               );
             })}
-            <circle cx={cx} cy={cy} r={42} fill="#1A1033" />
+            <circle cx={cx} cy={cy} r={42} fill="#111724" />
           </svg>
 
           {/* ─── DYNAMIC centRAL HTML LABEL ─── */}
@@ -278,7 +278,7 @@ function CategoryPieChart({
                   <div
                     style={{
                       fontSize: 8,
-                      color: "rgba(245,168,0,0.45)",
+                      color: "rgba(212,175,55,0.45)",
                       letterSpacing: "0.08em",
                       marginTop: 3,
                       textTransform: "uppercase",
@@ -321,8 +321,8 @@ function CategoryPieChart({
                   borderRadius: "6px",
                   cursor: "pointer",
                   transition: "all 0.15s ease",
-                  background: isSelected ? "rgba(245,168,0,0.08)" : "transparent",
-                  border: isSelected ? "1px solid rgba(245,168,0,0.25)" : "1px solid transparent",
+                  background: isSelected ? "rgba(212,175,55,0.08)" : "transparent",
+                  border: isSelected ? "1px solid rgba(212,175,55,0.25)" : "1px solid transparent",
                   opacity: isAnySelected && !isSelected ? 0.35 : 1,
                 }}
               >
@@ -347,7 +347,7 @@ function CategoryPieChart({
                   {seg.label}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 10.5, color: "rgba(245,168,0,0.4)" }}>
+                  <span style={{ fontSize: 10.5, color: "rgba(212,175,55,0.4)" }}>
                     {((seg.value / total) * 100).toFixed(0)}%
                   </span>
                   <span style={{ color: "var(--white)", fontWeight: 600 }}>
@@ -428,8 +428,8 @@ function MonthlyTrendLineChart({
         >
           <defs>
             <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F5A800" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#F5A800" stopOpacity="0" />
+              <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[0, 0.25, 0.5, 0.75, 1].map((t, i) => (
@@ -439,7 +439,7 @@ function MonthlyTrendLineChart({
               y1={padTop + innerH * t}
               x2={width - padX}
               y2={padTop + innerH * t}
-              stroke="rgba(245,168,0,0.08)"
+              stroke="rgba(212,175,55,0.08)"
               strokeWidth="1"
             />
           ))}
@@ -447,7 +447,7 @@ function MonthlyTrendLineChart({
           <path
             d={linePath}
             fill="none"
-            stroke="#F5A800"
+            stroke="#D4AF37"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -467,8 +467,8 @@ function MonthlyTrendLineChart({
                   cx={p.x}
                   cy={p.y}
                   r={isHovered ? "6" : "4"}
-                  fill={isHovered ? "#F5A800" : "#1A1033"}
-                  stroke="#F5A800"
+                  fill={isHovered ? "#D4AF37" : "#111724"}
+                  stroke="#D4AF37"
                   strokeWidth="2.5"
                   style={{ transition: "all 0.12s ease" }}
                 />
@@ -479,7 +479,7 @@ function MonthlyTrendLineChart({
                   fontFamily="'Outfit',sans-serif"
                   fontSize={isHovered ? "11" : "10"}
                   fontWeight="700"
-                  fill={isHovered ? "#F5A800" : "#FFD166"}
+                  fill={isHovered ? "#D4AF37" : "#FFD166"}
                   style={{ 
                     transition: "all 0.12s ease",
                     opacity: isHovered ? 1 : 0.75 
@@ -493,7 +493,7 @@ function MonthlyTrendLineChart({
                   textAnchor="middle"
                   fontFamily="'Outfit',sans-serif"
                   fontSize="10.5"
-                  fill={isHovered ? "rgba(245,168,0,0.8)" : "rgba(245,168,0,0.4)"}
+                  fill={isHovered ? "rgba(212,175,55,0.8)" : "rgba(212,175,55,0.4)"}
                   fontWeight={isHovered ? 600 : 400}
                 >
                   {p.label}
@@ -556,7 +556,7 @@ function IncomeExpenseBarChart({
           alignItems: "flex-end",
           gap: 18,
           paddingBottom: 28,
-          borderBottom: "2px solid rgba(245,168,0,0.1)",
+          borderBottom: "2px solid rgba(212,175,55,0.1)",
         }}
       >
         {data.map((d, i) => (
@@ -608,7 +608,7 @@ function IncomeExpenseBarChart({
                   borderRadius: "4px 4px 0 0",
                   minHeight: 4,
                   background:
-                    "linear-gradient(to top, rgba(245,168,0,0.3), #F5A800)",
+                    "linear-gradient(to top, rgba(212,175,55,0.3), #D4AF37)",
                 }}
               />
               <div
@@ -619,14 +619,14 @@ function IncomeExpenseBarChart({
                   minHeight: 4,
                   background:
                     "linear-gradient(to top, rgba(44,29,85,0.5), rgba(44,29,85,0.95))",
-                  border: "1px solid rgba(245,168,0,0.15)",
+                  border: "1px solid rgba(212,175,55,0.15)",
                 }}
               />
             </div>
             <div
               style={{
                 fontSize: 10.5,
-                color: "rgba(245,168,0,0.4)",
+                color: "rgba(212,175,55,0.4)",
                 letterSpacing: "0.06em",
               }}
             >
@@ -730,7 +730,7 @@ function TopMerchantsBarChart({
               style={{
                 height: 10,
                 borderRadius: 6,
-                background: "rgba(245,168,0,0.08)",
+                background: "rgba(212,175,55,0.08)",
                 overflow: "hidden",
               }}
             >
@@ -741,8 +741,8 @@ function TopMerchantsBarChart({
                   borderRadius: 6,
                   background:
                     i === 0
-                      ? "linear-gradient(to right, #E09700, #F5A800)"
-                      : "linear-gradient(to right, rgba(245,168,0,0.35), rgba(245,168,0,0.6))",
+                      ? "linear-gradient(to right, #E09700, #D4AF37)"
+                      : "linear-gradient(to right, rgba(212,175,55,0.35), rgba(212,175,55,0.6))",
                 }}
               />
             </div>
@@ -795,7 +795,7 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         display: "flex",
         flexDirection: "column",
         gap: 10,
-        background: "rgba(245,168,0,0.03)",
+        background: "rgba(212,175,55,0.03)",
         border: `1.5px solid ${accent.border}`,
         borderRadius: 12,
         padding: "14px 16px",
@@ -874,7 +874,7 @@ function AIInsightsPanel({ insights }: { insights: AIInsight[] }) {
         <span
           style={{
             fontSize: 11,
-            color: "rgba(245,168,0,0.4)",
+            color: "rgba(212,175,55,0.4)",
             fontFamily: "'Outfit',sans-serif",
           }}
         >
@@ -901,7 +901,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
         <span style={{ color: "rgba(255,100,100,0.8)", fontSize: 11 }}>↓</span>
       );
     return (
-      <span style={{ color: "rgba(245,168,0,0.35)", fontSize: 11 }}>→</span>
+      <span style={{ color: "rgba(212,175,55,0.35)", fontSize: 11 }}>→</span>
     );
   };
 
@@ -910,11 +910,11 @@ function AIClassificationMonitor({ data }: { data: any }) {
       ? "#6EE7A0"
       : dir === "down"
         ? "rgba(255,100,100,0.8)"
-        : "rgba(245,168,0,0.35)";
+        : "rgba(212,175,55,0.35)";
 
   // Color palette cycling for bars
   const barColors = [
-    { fill: "var(--amber)", bg: "rgba(245,168,0,0.08)" },
+    { fill: "var(--amber)", bg: "rgba(212,175,55,0.08)" },
     { fill: "rgba(110,231,160,0.85)", bg: "rgba(110,231,160,0.08)" },
     { fill: "rgba(148,130,255,0.85)", bg: "rgba(148,130,255,0.08)" },
     { fill: "rgba(96,200,255,0.85)", bg: "rgba(96,200,255,0.08)" },
@@ -969,7 +969,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
           fontSize: 11,
           letterSpacing: "0.1em",
           textTransform: "uppercase",
-          color: "rgba(245,168,0,0.45)",
+          color: "rgba(212,175,55,0.45)",
           fontFamily: "'Outfit',sans-serif",
           fontWeight: 700,
           marginBottom: 24,
@@ -982,7 +982,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
       <div
         style={{
           height: 1,
-          background: "rgba(245,168,0,0.1)",
+          background: "rgba(212,175,55,0.1)",
           marginBottom: 20,
         }}
       />
@@ -1082,7 +1082,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
         style={{
           marginTop: 22,
           paddingTop: 14,
-          borderTop: "1px solid rgba(245,168,0,0.1)",
+          borderTop: "1px solid rgba(212,175,55,0.1)",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -1093,7 +1093,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
             fontSize: 10.5,
             letterSpacing: "0.1em",
             textTransform: "uppercase",
-            color: "rgba(245,168,0,0.35)",
+            color: "rgba(212,175,55,0.35)",
             fontFamily: "'Outfit',sans-serif",
             fontWeight: 700,
           }}
@@ -1104,7 +1104,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
           style={{
             fontSize: 11,
             fontFamily: "'Outfit',sans-serif",
-            color: "rgba(245,168,0,0.45)",
+            color: "rgba(212,175,55,0.45)",
           }}
         >
           Top:{" "}
@@ -1140,8 +1140,8 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
   > = {
     semantic_ai: {
       label: "Semantic AI",
-      color: "#F5A800",
-      bg: "rgba(245,168,0,0.12)",
+      color: "#D4AF37",
+      bg: "rgba(212,175,55,0.12)",
     },
     person_rule: {
       label: "Person Rule",
@@ -1172,12 +1172,12 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
     };
 
   const confColor = (c: number) =>
-    c >= 90 ? "#6EE7A0" : c >= 60 ? "#F5A800" : "rgba(255,100,100,0.8)";
+    c >= 90 ? "#6EE7A0" : c >= 60 ? "#D4AF37" : "rgba(255,100,100,0.8)";
   const confBarColor = (c: number) =>
     c >= 90
       ? "rgba(110,231,160,0.75)"
       : c >= 60
-        ? "rgba(245,168,0,0.8)"
+        ? "rgba(212,175,55,0.8)"
         : "rgba(255,100,100,0.7)";
 
   const handleFilter = (fn: () => void) => {
@@ -1217,7 +1217,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
 
   const pillStyle = (
     active: boolean,
-    color = "#F5A800",
+    color = "#D4AF37",
   ): React.CSSProperties => ({
     padding: "4px 11px",
     borderRadius: 20,
@@ -1226,8 +1226,8 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
     fontSize: 11,
     fontFamily: "'Outfit',sans-serif",
     fontWeight: active ? 700 : 400,
-    border: `1.5px solid ${active ? color : "rgba(245,168,0,0.18)"}`,
-    background: active ? `${color}22` : "rgba(245,168,0,0.04)",
+    border: `1.5px solid ${active ? color : "rgba(212,175,55,0.18)"}`,
+    background: active ? `${color}22` : "rgba(212,175,55,0.04)",
     color: active ? color : "rgba(255,252,240,0.38)",
   });
 
@@ -1235,7 +1235,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
     fontSize: 9.5,
     letterSpacing: "0.12em",
     textTransform: "uppercase",
-    color: "rgba(245,168,0,0.4)",
+    color: "rgba(212,175,55,0.4)",
     fontWeight: 700,
     fontFamily: "'Outfit',sans-serif",
   };
@@ -1262,7 +1262,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
           <div
             style={{
               fontSize: 11,
-              color: "rgba(245,168,0,0.38)",
+              color: "rgba(212,175,55,0.38)",
               fontFamily: "'Outfit',sans-serif",
             }}
           >
@@ -1287,8 +1287,8 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               key={k.label}
               style={{
                 textAlign: "center",
-                background: "rgba(245,168,0,0.05)",
-                border: "1px solid rgba(245,168,0,0.12)",
+                background: "rgba(212,175,55,0.05)",
+                border: "1px solid rgba(212,175,55,0.12)",
                 borderRadius: 8,
                 padding: "5px 10px",
               }}
@@ -1306,7 +1306,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               <div
                 style={{
                   fontSize: 9.5,
-                  color: "rgba(245,168,0,0.38)",
+                  color: "rgba(212,175,55,0.38)",
                   fontFamily: "'Outfit',sans-serif",
                   marginTop: 2,
                 }}
@@ -1325,7 +1325,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
           height="13"
           viewBox="0 0 16 16"
           fill="none"
-          stroke="rgba(245,168,0,0.4)"
+          stroke="rgba(212,175,55,0.4)"
           strokeWidth="1.5"
           style={{
             position: "absolute",
@@ -1346,8 +1346,8 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
           style={{
             width: "100%",
             boxSizing: "border-box",
-            background: "rgba(245,168,0,0.07)",
-            border: `1.5px solid ${search ? "rgba(245,168,0,0.5)" : "rgba(245,168,0,0.2)"}`,
+            background: "rgba(212,175,55,0.07)",
+            border: `1.5px solid ${search ? "rgba(212,175,55,0.5)" : "rgba(212,175,55,0.2)"}`,
             borderRadius: 8,
             color: "#FFFCF0",
             fontSize: 12,
@@ -1366,7 +1366,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               transform: "translateY(-50%)",
               background: "none",
               border: "none",
-              color: "rgba(245,168,0,0.5)",
+              color: "rgba(212,175,55,0.5)",
               cursor: "pointer",
               fontSize: 16,
               lineHeight: 1,
@@ -1476,9 +1476,9 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                   padding: "9px 8px",
                   borderRadius: 7,
                   alignItems: "center",
-                  borderBottom: "1px solid rgba(245,168,0,0.07)",
+                  borderBottom: "1px solid rgba(212,175,55,0.07)",
                   background:
-                    i % 2 === 0 ? "transparent" : "rgba(245,168,0,0.02)",
+                    i % 2 === 0 ? "transparent" : "rgba(212,175,55,0.02)",
                 }}
               >
                 {/* Merchant */}
@@ -1496,14 +1496,14 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                       height: 26,
                       borderRadius: 6,
                       flexShrink: 0,
-                      background: "rgba(245,168,0,0.1)",
-                      border: "1px solid rgba(245,168,0,0.15)",
+                      background: "rgba(212,175,55,0.1)",
+                      border: "1px solid rgba(212,175,55,0.15)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                       fontSize: 11,
                       fontWeight: 700,
-                      color: "#F5A800",
+                      color: "#D4AF37",
                     }}
                   >
                     {m.merchant.charAt(0).toUpperCase()}
@@ -1569,7 +1569,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                     style={{
                       height: 3,
                       borderRadius: 999,
-                      background: "rgba(245,168,0,0.08)",
+                      background: "rgba(212,175,55,0.08)",
                     }}
                   >
                     <div
@@ -1597,18 +1597,18 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
             justifyContent: "space-between",
             marginTop: 14,
             paddingTop: 12,
-            borderTop: "1px solid rgba(245,168,0,0.1)",
+            borderTop: "1px solid rgba(212,175,55,0.1)",
           }}
         >
           <span
             style={{
               fontSize: 11,
-              color: "rgba(245,168,0,0.38)",
+              color: "rgba(212,175,55,0.38)",
               fontFamily: "'Outfit',sans-serif",
             }}
           >
             {filtered.length} results · page{" "}
-            <span style={{ color: "#F5A800", fontWeight: 700 }}>
+            <span style={{ color: "#D4AF37", fontWeight: 700 }}>
               {safePage}
             </span>{" "}
             of {totalPages}
@@ -1638,9 +1638,9 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                   fontFamily: "'Outfit',sans-serif",
                   fontSize: 12,
                   fontWeight: 600,
-                  background: "rgba(245,168,0,0.07)",
-                  border: "1.5px solid rgba(245,168,0,0.22)",
-                  color: btn.disabled ? "rgba(245,168,0,0.2)" : "#F5A800",
+                  background: "rgba(212,175,55,0.07)",
+                  border: "1.5px solid rgba(212,175,55,0.22)",
+                  color: btn.disabled ? "rgba(212,175,55,0.2)" : "#D4AF37",
                   opacity: btn.disabled ? 0.5 : 1,
                   cursor: btn.disabled ? "not-allowed" : "pointer",
                 }}
@@ -1707,7 +1707,7 @@ export default function AnalyticsTab({
                 fontSize: 9.5,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "rgba(245,168,0,0.45)",
+                color: "rgba(212,175,55,0.45)",
                 fontWeight: 700,
                 marginBottom: 10,
               }}

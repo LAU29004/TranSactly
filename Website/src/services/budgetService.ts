@@ -1,17 +1,18 @@
+import { accountId, onSessionEnd } from '../utils/auth'
 import { dashboardService } from './dashboardService'
 import {
   Budget, BudgetStatus, BudgetSummary, BudgetsResponse,
   CategoryPieItem, CreateBudgetPayload, Transaction,
 } from '../types/Api.types'
 
-const STORE_KEY = 'centfluence_budgets'
+const budgetKey = () => 'centfluence_budgets:' + accountId()
 const PALETTE = ['#F5A800', '#6EE7A0', '#F87171', '#60A5FA', '#C084FC', '#FB923C', '#2DD4BF', '#FACC15', '#F472B6', '#A3E635']
 
 // ─── storage ─────────────────────────────────────────────────────────────────
 const read = (): Budget[] => {
-  try { return JSON.parse(localStorage.getItem(STORE_KEY) ?? '[]') } catch { return [] }
+  try { return JSON.parse(localStorage.getItem(budgetKey()) ?? '[]') } catch { return [] }
 }
-const write = (b: Budget[]) => localStorage.setItem(STORE_KEY, JSON.stringify(b))
+const write = (b: Budget[]) => localStorage.setItem(budgetKey(), JSON.stringify(b))
 
 // ─── calculations ────────────────────────────────────────────────────────────
 const startOf = (d: string) => new Date(`${d}T00:00:00`)
@@ -46,7 +47,9 @@ const distinctCategories = (txs: Transaction[]) =>
 
 let txCache: { at: number; p: Promise<Transaction[]> } | null = null
 
+onSessionEnd(() => { txCache = null })
 const getTx = (): Promise<Transaction[]> => {
+  accountId()
   if (txCache && Date.now() - txCache.at < 60_000) return txCache.p
   const p = dashboardService.getTransactions().catch(async () => {
     await new Promise((r) => setTimeout(r, 800))          // one retry

@@ -104,6 +104,10 @@ def get_user_subscriptions(
                 + timedelta(days=30)
             )
 
+            # ORM DateTime may return a naive timestamp. Use the existing UTC clock.
+            if next_renewal.tzinfo is None:
+                next_renewal = next_renewal.replace(tzinfo=timezone.utc)
+
             days_remaining = (
                 next_renewal
                 - datetime.now(timezone.utc)

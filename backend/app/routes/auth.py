@@ -22,9 +22,7 @@ from app.services.auth.jwt_service import (
     create_refresh_token
 )
 
-from jose import jwt
-from jose import JWTError
-from app.config.settings import settings
+from app.services.auth.dependencies import authenticated_user
 from fastapi import Request
 from app.middleware.rate_limiter import limiter
 from app.schemas.auth_schema import (
@@ -63,7 +61,7 @@ def google_login(
             )
 
         except Exception:
-            logger.exception("Google authentication failed")
+            logger.error("Google authentication failed")
 
             raise HTTPException(
 
@@ -141,42 +139,5 @@ def refresh_token(
      request: Request,
 ):
 
-    token = payload.refresh_token
-
-    try:
-
-        decoded = jwt.decode(
-            token,
-            settings.JWT_SECRET,
-            algorithms=[
-                settings.JWT_ALGORITHM
-            ],
-        )
-
-        if decoded.get(
-            "type"
-        ) != "refresh":
-
-            raise HTTPException(
-                status_code=401,
-                detail="Invalid token",
-            )
-
-        access_token = (
-            create_access_token(
-                int(decoded["sub"])
-            )
-        )
-
-        return {
-            "access_token":
-            access_token
-        }
-
-    except JWTError:
-
-        raise HTTPException(
-            status_code=401,
-            detail="Invalid refresh token",
-        )
-
+    user = authenticated_user(payload.refresh_token, "refresh")
+    return {"access_token": create_access_token(user.id)}

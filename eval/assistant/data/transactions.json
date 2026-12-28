@@ -1,0 +1,4012 @@
+[
+  {
+    "account": "A",
+    "local": "2025-01-01T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 61869,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6000000,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-03T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 16612,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-04T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 147694,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-05T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 131893,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-07T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 120526,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-08T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 76658,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-09T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 49080,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-11T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 20163,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-12T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 52623,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-01-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-13T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 125481,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-15T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 107748,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-16T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 119074,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-17T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 149352,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-19T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 87207,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-20T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 181889,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-21T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 85016,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-23T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 179972,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-24T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 52125,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-25T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 54207,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-27T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 183831,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-28T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 26280,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-29T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 68944,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-01-31T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 44813,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-01T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 193100,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6003100,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-02T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 39966,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-04T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 122984,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-05T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 45333,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-06T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 56453,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-08T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 149238,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-09T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 194777,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-10T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 197581,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-12T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 113342,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-02-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-13T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 40935,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-14T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 131851,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-16T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 245857,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-17T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 145030,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-18T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 173517,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-20T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 123587,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-21T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 168888,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-22T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 143873,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-24T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 114115,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-25T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 114977,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-26T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 210925,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-02-28T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 78405,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-01T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 76706,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6005900,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-02T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 141252,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-04T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 212900,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-05T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 118487,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-06T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 270638,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-08T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 51162,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-09T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 60987,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-10T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 87376,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-12T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 36806,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-03-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-13T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 203578,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-14T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 135313,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-16T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 63558,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-17T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 181849,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-18T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 157378,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-20T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 86420,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-21T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 5201,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-22T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 265951,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-24T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 269671,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-25T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 159971,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-26T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 83631,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-28T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 88198,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-29T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 173451,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-03-30T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 13711,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-01T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 193806,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6009000,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-02T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 129041,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-03T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 129786,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-05T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 48407,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-06T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 39787,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-07T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 70814,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-09T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 90074,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-10T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 225346,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-11T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 108961,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-04-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-13T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 212686,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-14T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 233190,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-15T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 66941,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-17T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 121306,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-18T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 180754,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-19T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 124146,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-21T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 7270,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-22T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 34366,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-23T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 38837,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-25T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 176739,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-26T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 273065,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-27T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 149502,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-29T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 115821,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-04-30T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 251315,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-01T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 251474,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6012000,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-03T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 103329,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-04T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 54319,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-05T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 189253,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-07T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 219035,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-08T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 31901,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-09T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 35278,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-11T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 181392,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-12T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 133867,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-05-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-13T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 103224,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-15T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 76995,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-16T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 99700,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-17T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 246050,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-19T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 43023,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-20T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 54832,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-21T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 11237,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-23T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 127430,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-24T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 216578,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-25T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 255870,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-27T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 213760,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-28T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 89817,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-29T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 4630,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-05-31T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 142542,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-01T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 153052,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6015100,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-02T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 258655,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-04T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 103061,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-05T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 117637,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-06T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 35459,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-08T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 33471,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-09T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 253474,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-10T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 33321,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-12T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 100925,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-06-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-13T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 39131,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-14T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 215194,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-16T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 132587,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-17T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 46482,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-18T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 277588,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-20T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 140216,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-21T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 168222,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-22T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 142758,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-24T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 72117,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-25T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 243217,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-26T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 41533,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-28T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 243773,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-29T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 41909,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-06-30T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 268729,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6018100,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-02T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 72945,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-03T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 39566,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-04T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 197238,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-06T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 86204,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-07T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 162106,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-08T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 160460,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-10T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 73907,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-11T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 64017,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-12T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 84999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-07-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-14T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 151221,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-15T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 183268,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-16T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 141903,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-18T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 135159,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-19T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 51890,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-20T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 148560,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-22T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 5358,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-23T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 72087,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-24T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 88215,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-26T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 227731,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-27T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 62154,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-28T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 81647,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-30T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 197075,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-07-31T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 228832,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-01T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 25430,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6021200,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-03T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 194682,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-04T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 191095,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-05T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 134325,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-07T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 188929,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-08T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 84530,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-09T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 88697,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-11T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 219661,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-12T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 97536,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-08-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-13T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 219356,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-15T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 143383,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-16T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 60173,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-17T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 23802,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-19T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 120119,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-20T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 244831,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-21T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 163507,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-23T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 120376,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-24T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 104755,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-25T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 175603,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-27T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 39896,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-28T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 187601,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-29T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 177117,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-08-31T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 63972,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-01T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 97120,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6024300,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-02T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 23557,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-04T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 231336,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-05T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 167957,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-06T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 271632,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-08T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 205453,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-09T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 137047,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-10T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 232119,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-12T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 276087,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-09-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-13T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 194456,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-14T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 40186,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-16T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 168082,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-17T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 160955,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-18T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 217615,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-20T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 214473,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-21T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 70235,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-22T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 223934,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-24T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 94740,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-25T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 216400,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-26T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 162817,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-28T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 113696,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-29T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 172451,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-09-30T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 235123,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6027300,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-02T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 115541,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-03T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 92467,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-04T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 152285,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-06T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 52461,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-07T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 166249,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-08T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 107901,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-10T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 16305,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-11T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 131868,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-12T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 41682,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-10-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-14T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 220786,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-15T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 204815,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-16T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 213033,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-18T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 80869,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-19T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 59382,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-20T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 118235,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-22T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 275059,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-23T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 29828,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-24T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 67126,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-26T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 73408,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-27T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 169855,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-28T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 268149,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-30T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 237287,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-10-31T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 252366,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-01T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 139391,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6030400,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-03T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 148891,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-04T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 128933,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-05T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 234119,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-07T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 153303,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-08T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 145956,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-09T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 171119,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-11T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 76047,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-12T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 124747,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-11-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-13T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 83613,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-15T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 37174,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-16T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 217199,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-17T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 247778,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-19T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 36145,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-20T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 223776,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-21T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 13740,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-23T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 253574,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-24T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 187922,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-25T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 207965,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-27T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 119125,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-28T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 118540,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-11-29T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 232003,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-01T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 18717,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6033400,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-02T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 179728,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-03T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 90030,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-05T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 70413,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-06T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 210080,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-07T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 47512,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-09T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 74645,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-10T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 98778,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-11T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 139896,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2025-12-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-13T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 175127,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-14T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 241893,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-15T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 180447,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-17T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 149386,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-18T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 135762,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-19T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 250076,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-21T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 30807,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-22T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 121056,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-23T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 24606,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-25T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 133147,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-26T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 14184,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-27T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 128566,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-29T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 251782,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-30T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 117776,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-31T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 137845,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6036500,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-02T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 91469,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-03T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 89360,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-04T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 60174,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-06T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 167055,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-07T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 211461,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-08T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 43344,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-10T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 56925,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-11T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 66967,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-12T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 185534,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2026-01-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-14T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 197785,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-15T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 268769,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-16T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 10133,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-18T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 260506,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-19T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 230791,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-20T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 244535,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-22T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 231820,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-23T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 277045,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-24T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 256991,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-26T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 231866,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-27T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 172480,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-28T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 48936,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-30T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 239850,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-31T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 247141,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-01T12:00:00",
+    "merchant": "Mint Clinic",
+    "category": "Healthcare",
+    "paise": 179868,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6039600,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-03T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 262658,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-04T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 98836,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-05T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 114711,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-07T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 138951,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-08T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 150121,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-09T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 8822,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-11T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 48385,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-12T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 216585,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2026-02-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-13T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 129498,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-15T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 260831,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-16T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 12540,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-17T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 157764,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-19T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 215522,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-20T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 164040,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-21T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 251624,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-23T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 226586,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-24T12:00:00",
+    "merchant": "Dawn Bus",
+    "category": "Transport",
+    "paise": 187950,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-25T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 145538,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-27T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 135307,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-28T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 66758,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-01T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 168938,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-01T12:00:00",
+    "merchant": "Sun Payroll",
+    "category": "Income",
+    "paise": 6042400,
+    "intent": "salary",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-01T12:00:00",
+    "merchant": "Cloud Music",
+    "category": "Subscriptions",
+    "paise": 19900,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-03T12:00:00",
+    "merchant": "Plum Pantry",
+    "category": "Groceries",
+    "paise": 100571,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-04T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 116947,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-05T12:00:00",
+    "merchant": "Cloud Power",
+    "category": "Bills",
+    "paise": 148465,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-07T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 56204,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-08T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 158818,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-09T12:00:00",
+    "merchant": "Opal Cinema",
+    "category": "Entertainment",
+    "paise": 192705,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-09T12:00:00",
+    "merchant": "Paper Films",
+    "category": "Subscriptions",
+    "paise": 34950,
+    "intent": "subscription",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-11T12:00:00",
+    "merchant": "Elm Mart",
+    "category": "Shopping",
+    "paise": 161975,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-12T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 69865,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "B",
+    "local": "2026-03-12T12:00:00",
+    "merchant": "Other Cafe",
+    "category": "Food",
+    "paise": 9999999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-13T12:00:00",
+    "merchant": "Pine Rail",
+    "category": "Travel",
+    "paise": 27363,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 156663,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2025-12-31T23:59:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 15725,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-01-01T00:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 9999,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-02-28T23:59:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 10101,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-01T00:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 20202,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-14T23:59:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 30404,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T00:00:00",
+    "merchant": "Maple Cafe",
+    "category": "Food",
+    "paise": 40505,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Excluded",
+    "category": "Food",
+    "paise": 890000,
+    "intent": "refund",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Excluded",
+    "category": "Food",
+    "paise": 890000,
+    "intent": "transfer",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Excluded",
+    "category": "Food",
+    "paise": 890000,
+    "intent": "reversal",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Unresolved",
+    "category": "Other",
+    "paise": 999000,
+    "intent": "generic",
+    "direction": "debit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Oak Studio",
+    "category": "Income",
+    "paise": 105075,
+    "intent": "generic",
+    "direction": "credit",
+    "source": "confirmed"
+  },
+  {
+    "account": "A",
+    "local": "2026-03-15T12:00:00",
+    "merchant": "Unverified",
+    "category": "Income",
+    "paise": 300000,
+    "intent": "generic",
+    "direction": "credit",
+    "source": "inferred"
+  }
+]

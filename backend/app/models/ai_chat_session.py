@@ -11,10 +11,15 @@ from sqlalchemy.orm import (
     mapped_column,
 )
 
-from app.db.base import Base
+from sqlalchemy.orm import DeclarativeBase
 
 
-class AIChatSession(Base):
+class LegacyBase(DeclarativeBase):
+    """Unregistered session schema, separate from live metadata."""
+
+
+
+class AIChatSession(LegacyBase):
     __tablename__ = "ai_chat_sessions"
 
     id = mapped_column(

@@ -57,6 +57,7 @@ def build_financial_snapshot(    db,
 
     transaction_count = (
         db.query(Transaction)
+        .filter(Transaction.user_id == user_id)
         .count()
     )
 
@@ -236,6 +237,7 @@ def build_financial_context(    db,
 
     recent_transactions =  (
     db.query(Transaction)
+    .filter(Transaction.user_id == user_id)
     .filter(
         Transaction.category != "Transfer"
     )
@@ -321,15 +323,10 @@ TOP MERCHANT
     context += "\n\nCATEGORY PERcentAGES\n"
 
     for category, amount in categories:
-        percent = round(
-        (float(amount) / total_expenses) * 100,
-        1,
-    )
+        if total_expenses:
+            percent = round(float(amount) / total_expenses * 100, 1)
+            context += f"\n{category}: {percent}%"
 
-    context += (
-        f"\n{category}: "
-        f"{percent}%"
-    )
     # ----------------------------------------
     # Merchants
     # ----------------------------------------

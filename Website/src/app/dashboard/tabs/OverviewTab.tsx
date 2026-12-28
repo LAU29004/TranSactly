@@ -16,16 +16,16 @@ import { SuggestedQuestion } from "../../../types/Api.types";
 // ─── STATIC LOOKUP TABLES (non-data — styling only) ──────────────────────────
 
 const DONUT_COLORS = [
-  "#F5A800", // Original Gold/Amber (Primary)
-  "#4D2DB7", // Original Deep Purple (Primary)
-  "#FFD166", // Original Light Pastel Yellow/Gold
-  "#44317A", // New Medium Royal Purple
-  "#E09700", // Original Dark Amber/Ochre
-  "#1A1033", // New Ultra-Deep Shadow Purple
-  "#FFE099", // New Soft Cream/Champagne Gold
-  "#614A9F", // New Vibrant Amethyst Purple
-  "#B87C00", // New Deep Bronze/Brown-Gold
-  "#7D64C4"  // New Light Lavender/Pastel Purple
+  "#D4AF37", // Champagne Gold
+  "#38BDF8", // Sky Blue
+  "#818CF8", // Indigo
+  "#F43F5E", // Rose
+  "#F59E0B", // Amber
+  "#2DD4BF", // Teal
+  "#A78BFA", // Violet
+  "#94A3B8", // Slate
+  "#E2E8F0", // Off-White
+  "#CBD5E1"  // Soft Slate
 ];
 
 const PERIOD_LABELS: Record<Period, string> = {
@@ -61,11 +61,11 @@ function PeriodChips({
               fontWeight: 700,
               transition: "all 0.18s",
               border: active
-                ? "4.5px solid rgba(245,168,0,0.7)"
-                : "1.5px solid rgba(245,168,0,0.22)",
-              background: active ? "#F5A800" : "rgba(245,168,0,0.07)",
-              color: active ? "#1A1033" : "rgb(0,0,0)",
-              boxShadow: active ? "2px 2px 0 #0E0920" : "none",
+                ? "1px solid rgba(212,175,55,0.4)"
+                : "1px solid #1E293B",
+              background: active ? "rgba(212,175,55,0.15)" : "#111724",
+              color: active ? "#D4AF37" : "#94A3B8",
+              boxShadow: active ? "none" : "none",
             }}
           >
             {PERIOD_LABELS[p]}
@@ -138,9 +138,9 @@ const INSIGHT_ACcent: Record<
   { fg: string; bg: string; border: string }
 > = {
   spending: {
-    fg: "#F5A800",
-    bg: "rgba(245,168,0,0.12)",
-    border: "rgba(245,168,0,0.28)",
+    fg: "#D4AF37",
+    bg: "rgba(212,175,55,0.12)",
+    border: "rgba(212,175,55,0.28)",
   },
   subscription: {
     fg: "#FFD166",
@@ -201,7 +201,7 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         display: "flex",
         flexDirection: "column",
         gap: 10,
-        background: "rgba(245,168,0,0.03)",
+        background: "rgba(212,175,55,0.03)",
         border: `1.5px solid ${accent.border}`,
         borderRadius: 12,
         padding: "14px 16px",
@@ -280,7 +280,7 @@ function AIInsightsPanel({ insights }: { insights: AIInsight[] }) {
         <span
           style={{
             fontSize: 11,
-            color: "rgba(245,168,0,0.4)",
+            color: "rgba(212,175,55,0.4)",
             fontFamily: "'Outfit',sans-serif",
           }}
         >
@@ -404,7 +404,7 @@ export default function OverviewTab({
                     fontSize: 9.5,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
-                    color: "rgba(245,168,0,0.45)",
+                    color: "rgba(212,175,55,0.45)",
                     fontWeight: 700,
                     marginBottom: 10,
                   }}
@@ -584,7 +584,7 @@ export default function OverviewTab({
                         <div
                           style={{
                             fontSize: 9,
-                            color: "rgba(245,168,0,0.4)",
+                            color: "rgba(212,175,55,0.4)",
                             letterSpacing: "0.08em",
                             marginTop: 3,
                             textTransform: "uppercase",
@@ -621,10 +621,10 @@ export default function OverviewTab({
                         cursor: "pointer",
                         transition: "all 0.15s ease",
                         background: isSelected
-                          ? "rgba(245,168,0,0.08)"
+                          ? "rgba(212,175,55,0.08)"
                           : "transparent",
                         border: isSelected
-                          ? "1px solid rgba(245,168,0,0.25)"
+                          ? "1px solid rgba(212,175,55,0.25)"
                           : "1px solid transparent",
                         opacity: isAnySelected && !isSelected ? 0.35 : 1,
                       }}
@@ -680,9 +680,9 @@ export default function OverviewTab({
                     fontSize: 10,
                     fontFamily: "'Outfit',sans-serif",
                     fontWeight: 600,
-                    color: "rgba(245,168,0,0.5)",
-                    background: "rgba(245,168,0,0.08)",
-                    border: "1px solid rgba(245,168,0,0.18)",
+                    color: "rgba(212,175,55,0.5)",
+                    background: "rgba(212,175,55,0.08)",
+                    border: "1px solid rgba(212,175,55,0.18)",
                     borderRadius: 20,
                     padding: "3px 10px",
                     letterSpacing: "0.06em",
@@ -700,9 +700,9 @@ export default function OverviewTab({
                     alignItems: "center",
                     justifyContent: "center",
                     gap: 8,
-                    border: "1px dashed rgba(245,168,0,0.15)",
+                    border: "1px dashed rgba(212,175,55,0.15)",
                     borderRadius: 12,
-                    background: "rgba(245,168,0,0.01)",
+                    background: "rgba(212,175,55,0.01)",
                   }}
                 >
                   <svg
@@ -710,7 +710,7 @@ export default function OverviewTab({
                     height="24"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="rgba(245,168,0,0.3)"
+                    stroke="rgba(212,175,55,0.3)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -738,7 +738,7 @@ export default function OverviewTab({
                       alignItems: "flex-end",
                       gap: 14,
                       paddingBottom: 28,
-                      borderBottom: "2px solid rgba(245,168,0,0.1)",
+                      borderBottom: "2px solid rgba(212,175,55,0.1)",
                       position: "relative",
                     }}
                   >
@@ -812,7 +812,7 @@ export default function OverviewTab({
                         <div
                           style={{
                             fontSize: 10.5,
-                            color: "rgba(245,168,0,0.4)",
+                            color: "rgba(212,175,55,0.4)",
                             letterSpacing: "0.06em",
                           }}
                         >
@@ -940,8 +940,8 @@ export default function OverviewTab({
                                 width: 30,
                                 height: 30,
                                 borderRadius: 7,
-                                background: "rgba(245,168,0,0.1)",
-                                border: "1.5px solid rgba(245,168,0,0.18)",
+                                background: "rgba(212,175,55,0.1)",
+                                border: "1.5px solid rgba(212,175,55,0.18)",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
@@ -965,7 +965,7 @@ export default function OverviewTab({
                         <td
                           style={{
                             fontSize: 11,
-                            color: "rgba(245,168,0,0.38)",
+                            color: "rgba(212,175,55,0.38)",
                           }}
                         >
                           {tx.date}

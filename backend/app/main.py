@@ -77,7 +77,28 @@ from app.middleware.security_headers import (
 )
 from app.config.settings import settings
 
+from fastapi.exceptions import RequestValidationError
+from app.middleware.request_logging import RequestLogging
+from app.utils import telemetry
+from fastapi.responses import JSONResponse
+
 app = FastAPI()
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc):
+    for issue in exc.errors():
+        code = {"string_too_long": "INPUT_TOO_LONG", "too_long": "INPUT_TOO_LONG",
+                "string_too_short": "EMPTY_INPUT", "missing": "EMPTY_INPUT",
+                "string_pattern_mismatch": "EMPTY_INPUT"}.get(issue["type"], "INVALID_REQUEST")
+        telemetry.invalid(code, "request")
+    # Never echo rejected credentials, SMS or prompts.
+    return JSONResponse(status_code=422, content={"detail": [
+        {"loc": error["loc"], "type": error["type"], "msg": "Invalid input"}
+        for error in exc.errors()
+    ]})
+
+
 app.add_middleware(
     SecurityHeadersMiddleware
 )
@@ -99,6 +120,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["X-Request-ID"],
 )
 
 app.add_exception_handler(
@@ -109,6 +131,7 @@ app.add_exception_handler(
 app.add_middleware(
     SlowAPIMiddleware
 )
+app.add_middleware(RequestLogging, file_enabled=settings.REQUEST_LOG_FILE_ENABLED)
 
 app.include_router(
     sms_router

@@ -27,7 +27,7 @@ function AssistantContent() {
         }}
         onLogout={() => {
           auth.logout();
-          router.push("/login");
+          window.location.replace("/login");
         }}
       />
 

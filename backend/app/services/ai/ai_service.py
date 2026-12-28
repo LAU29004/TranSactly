@@ -7,7 +7,7 @@ from app.services.subscriptions.subscriptions_service import (
 )
 
 from app.services.llm.groq_llm_service import (
-    detect_financial_intent,
+
     ask_financial_advisor,
 )
 
@@ -16,9 +16,6 @@ def ask_ai(
     message: str,
 ):
     question = message.lower()
-    intent = detect_financial_intent(
-    question
-)
     analytics = get_analytics(
         user_id,
         "1year",

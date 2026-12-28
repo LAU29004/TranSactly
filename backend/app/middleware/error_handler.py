@@ -4,11 +4,10 @@ from fastapi.responses import (
     JSONResponse,
 )
 
-import traceback
 
-from app.utils.logger import (
-    logger,
-)
+
+from sqlalchemy.exc import SQLAlchemyError
+from app.utils import telemetry
 
 from app.schemas.base_response import (
     ErrorResponse,
@@ -21,20 +20,7 @@ async def global_exception_handler(
     exc: Exception,
 ):
 
-    # -------------------------
-    # LOG FULL ERROR
-    # -------------------------
-
-    logger.error(
-
-        f"Unhandled Error: {str(exc)}"
-    )
-
-    traceback.print_exc()
-
-    # -------------------------
-    # SAFE RESPONSE
-    # -------------------------
+    telemetry.error("DATABASE_ERROR" if isinstance(exc, SQLAlchemyError) else "INTERNAL_ERROR")
 
     return JSONResponse(
 

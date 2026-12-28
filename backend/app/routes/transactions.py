@@ -1,3 +1,6 @@
+from fastapi import Query
+from app.config.settings import settings
+from app.schemas.bounds import validate_range
 from fastapi import APIRouter
 from fastapi import Depends
 
@@ -18,7 +21,7 @@ router = APIRouter(
 )
 
 
-@router.get("/transactions")
+@router.get("/transactions", dependencies=[Depends(validate_range)])
 @limiter.limit("120/minute")
 def get_transactions(
     request:Request,
@@ -26,7 +29,7 @@ def get_transactions(
         get_current_user
     ),
 
-    limit: int = 20,
+    limit: int = Query(20, ge=1, le=settings.MAX_PAGE_SIZE),
 
     start_date: str | None = None,
 

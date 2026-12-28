@@ -57,6 +57,7 @@ def get_chat_sessions(
 
 
 def get_chat_messages(
+    user_id,
     session_id,
 ):
     db = SessionLocal()
@@ -65,6 +66,7 @@ def get_chat_messages(
 
         messages = get_messages(
             db,
+            user_id,
             session_id,
         )
 

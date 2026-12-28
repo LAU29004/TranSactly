@@ -26,10 +26,13 @@ def create_session(
 
 def create_message(
     db,
+    user_id,
     session_id,
     role,
     content,
 ):
+    if not db.query(AIChatSession).filter_by(id=session_id, user_id=user_id).first():
+        raise PermissionError("Invalid session")
     message = AIChatMessage(
         session_id=session_id,
         role=role,
@@ -63,6 +66,7 @@ def get_sessions(
 
 def get_messages(
     db,
+    user_id,
     session_id,
 ):
     return (
@@ -70,6 +74,9 @@ def get_messages(
             AIChatMessage
         )
         .filter(
+            AIChatMessage.session_id.in_(
+                db.query(AIChatSession.id).filter_by(user_id=user_id)
+            ),
             AIChatMessage.session_id
             == session_id
         )

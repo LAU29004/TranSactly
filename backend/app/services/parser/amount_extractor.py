@@ -1,5 +1,6 @@
 
 import re
+from app.services.financial.engine import money
 
 
 AMOUNT_PATTERNS = [
@@ -29,6 +30,10 @@ def extract_amount(
                 .replace(",", "")
             )
 
-            return float(amount)
+            exact = money(amount)
+            legacy = float(exact)
+            if money(str(legacy)) != exact:
+                raise ValueError("Legacy amount precision exceeded")
+            return legacy
 
     return 0.0

@@ -6,10 +6,8 @@ from app.db.base import (
     Base,
 )
 
-from app.models.transaction import (
-    Transaction,
-)
-
+# Import all models so foreign keys resolve properly
+import app.db.base_imports
 from app.models.merchant_memory import (
     MerchantMemory,
 )
@@ -17,4 +15,4 @@ from app.models.merchant_memory import (
 Base.metadata.create_all(
     bind=engine
 )
-
+print("All database tables created successfully.")

@@ -1,10 +1,8 @@
+from app.services.llm.groq_service import complete, live_enabled
 import logging
-from groq import Groq
 
 logger = logging.getLogger(__name__)
 
-# Initialize the Groq client
-client = Groq()
 
 INTENT_GUIDE = """
 - spending: User wants to know where they spend money, total expenses, or highest costs.
@@ -20,6 +18,9 @@ def detect_financial_intent(query: str) -> str:
     """
     Detects financial queries intent natively using Llama 3.3.
     """
+    if not live_enabled():
+        from app.services.assistant.offline import intent
+        return intent(query)
     try:
         prompt = (
             f"Analyze this user message: '{query}'\n"
@@ -29,7 +30,7 @@ def detect_financial_intent(query: str) -> str:
             f"Reply with ONLY the raw intent keyword. Do not include markdown, formatting, or thinking process."
         )
 
-        completion = client.chat.completions.create(
+        completion = complete(
             model="llama-3.3-70b-versatile",
             messages=[{"role": "user", "content": prompt}],
             temperature=0.0,
@@ -41,5 +42,5 @@ def detect_financial_intent(query: str) -> str:
         
         return detected if detected in valid_intents else "unknown"
     except Exception as e:
-        logger.error(f"Intent parsing failure via Groq Llama: {e}")
+        logger.error("Provider request failed")
         return "unknown"
