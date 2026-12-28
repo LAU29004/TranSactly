@@ -1,10 +1,12 @@
 import React, { useRef, useEffect } from 'react';
 import { View, Text, Animated } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Colors } from '../../theme';
+import { Colors, Space, Radius } from '../../theme';
+import { useTheme } from '../../context/ThemeContext';
 import styles from '../../styles/home/SecurityStatusCard.styles';
 
 const SecurityStatusCard: React.FC = () => {
+  const { theme } = useTheme();
   const pulseAnim = useRef(new Animated.Value(0.6)).current;
 
   useEffect(() => {
@@ -53,16 +55,16 @@ const SecurityStatusCard: React.FC = () => {
 
 
   return (
-    <View style={styles.securityCard}>
+    <View style={[styles.securityCard, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
       <View style={styles.securityHeader}>
         <View style={styles.securityTitleRow}>
           <Animated.View
             style={[styles.securityGreenDot, { opacity: pulseAnim }]}
           />
-          <Text style={styles.securityTitle}>SECURITY STATUS</Text>
+          <Text style={[styles.securityTitle, { color: theme.gold }]}>SECURITY STATUS</Text>
         </View>
-        <View style={styles.securityActivePill}>
-          <Text style={styles.securityActiveText}>ALL CLEAR</Text>
+        <View style={[styles.securityActivePill, { backgroundColor: theme.creditBg, borderColor: theme.borderGreen }]}>
+          <Text style={[styles.securityActiveText, { color: theme.credit }]}>ALL CLEAR</Text>
         </View>
       </View>
       <View style={styles.securityGrid}>
@@ -71,11 +73,11 @@ const SecurityStatusCard: React.FC = () => {
             <MaterialCommunityIcons
               name={item.icon}
               size={18}
-              color={Colors.gold}
+              color={theme.gold}
             />
             <View>
-              <Text style={styles.securityItemLabel}>{item.label}</Text>
-              <Text style={styles.securityItemValue}>{item.value}</Text>
+              <Text style={[styles.securityItemLabel, { color: theme.textMuted }]}>{item.label}</Text>
+              <Text style={[styles.securityItemValue, { color: theme.textPrimary }]}>{item.value}</Text>
             </View>
           </View>
         ))}

@@ -1,21 +1,15 @@
 import { apiClient } from './client';
 
-type SMSPayload = {
-
-  message: string;
-
+export type SanitizedSMSPayload = {
+  sanitized_sms: string;
   date: string;
 };
 
 export const analyzeSMS = async (
-
-  messages: SMSPayload[],
+  messages: SanitizedSMSPayload[],
 ) => {
-
   const response = await apiClient.post(
-
     '/api/v1/analyze-sms',
-
     {
       messages,
     },

@@ -1,51 +1,86 @@
-import React from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
+import React, { useMemo } from 'react';
+import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { ComparisonPeriod } from '../../utils/insights';
-import styles from '../../styles/home/ComparisonPeriodSelector.styles';
+import { useTheme } from '../../context/ThemeContext';
+import { Space, Radius, Font } from '../../theme';
 
 interface ComparisonPeriodSelectorProps {
   selected: ComparisonPeriod;
   onSelect: (period: ComparisonPeriod) => void;
 }
 
+const PERIOD_LABELS: Record<ComparisonPeriod, string> = {
+  month: 'This Month',
+  sixMonths: '6 Months',
+  year: 'This Year',
+};
+
 const ComparisonPeriodSelector: React.FC<ComparisonPeriodSelectorProps> = ({
   selected,
   onSelect,
-}) => (
-  <View style={styles.periodSelector}>
-    {(['month', 'sixMonths', 'year'] as ComparisonPeriod[]).map(period => (
-      <TouchableOpacity
-        key={period}
-        style={[
-          styles.periodBtn,
-          selected === period && styles.periodBtnActive,
-        ]}
-        onPress={() => onSelect(period)}
-        accessibilityLabel={`Filter by ${
-          period === 'month'
-            ? 'This Month'
-            : period === 'sixMonths'
-            ? '6 Months'
-            : 'This Year'
-        }`}
-        accessibilityRole="radio"
-        accessibilityState={{ selected: selected === period }}
-      >
-        <Text
-          style={[
-            styles.periodBtnText,
-            selected === period && styles.periodBtnTextActive,
-          ]}
+}) => {
+  const { theme } = useTheme();
+
+  const s = useMemo(
+    () =>
+      StyleSheet.create({
+        periodSelector: {
+          flexDirection: 'row',
+          gap: Space.sm,
+          marginBottom: Space.lg,
+          marginTop: Space.sm,
+        },
+        periodBtn: {
+          flex: 1,
+          paddingVertical: Space.sm,
+          borderRadius: Radius.md,
+          backgroundColor: theme.bgElevated,
+          borderWidth: 1,
+          borderColor: theme.border,
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
+        periodBtnActive: {
+          backgroundColor: theme.gold,
+          borderColor: theme.gold,
+        },
+        periodBtnText: {
+          ...Font.labelS,
+          fontSize: 10,
+          color: theme.textSecondary,
+          fontWeight: '600',
+        },
+        periodBtnTextActive: {
+          color: theme.textInverse,
+          fontWeight: '700',
+        },
+      }),
+    [theme],
+  );
+
+  return (
+    <View style={s.periodSelector}>
+      {(['month', 'sixMonths', 'year'] as ComparisonPeriod[]).map(period => (
+        <TouchableOpacity
+          key={period}
+          style={[s.periodBtn, selected === period && s.periodBtnActive]}
+          onPress={() => onSelect(period)}
+          accessibilityLabel={`Filter by ${PERIOD_LABELS[period]}`}
+          accessibilityRole="radio"
+          accessibilityState={{ selected: selected === period }}
         >
-          {period === 'month'
-            ? 'This Month'
-            : period === 'sixMonths'
-            ? '6 Months'
-            : 'This Year'}
-        </Text>
-      </TouchableOpacity>
-    ))}
-  </View>
-);
+          <Text
+            style={[
+              s.periodBtnText,
+              selected === period && s.periodBtnTextActive,
+            ]}
+          >
+            {PERIOD_LABELS[period]}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+};
 
 export default ComparisonPeriodSelector;

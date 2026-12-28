@@ -2,303 +2,171 @@ import React, { memo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Transaction } from '../types/Transaction';
+import { Space, Font } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 
-// ── Design Tokens ──────────────────────────────────────────────────────────────
-const C = {
-  card:          '#141A23',
-  surface:       '#1E2636',
-  border:        '#1F2937',
+interface CategoryMeta {
+  icon: string;
+  color: string;
+}
 
-  gold:          '#D4AF37',
-  goldMuted:     '#D4AF3733',
-  purple:        '#8B5CF6',
-  purpleMuted:   '#8B5CF620',
-  success:       '#10B981',
-  successMuted:  '#10B98120',
-  danger:        '#EF4444',
-  dangerMuted:   '#EF444420',
-  info:          '#3B82F6',
-  infoMuted:     '#3B82F620',
-  warning:       '#F59E0B',
-  warningMuted:  '#F59E0B20',
-  teal:          '#14B8A6',
-  tealMuted:     '#14B8A620',
-  pink:          '#EC4899',
-  pinkMuted:     '#EC489920',
-
-  textPrimary:   '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textMuted:     '#4B5563',
-};
-
-// ── Category meta ──────────────────────────────────────────────────────────────
-interface CategoryMeta { icon: string; color: string; bg: string; }
-
+// Category colours stay clear of gold (the brand colour) so gold keeps its meaning.
 const CATEGORY_META: Record<string, CategoryMeta> = {
-  Electronics:   { icon: 'laptop',                color: C.info,    bg: C.infoMuted    },
-  Dining:        { icon: 'food-fork-drink',        color: C.warning, bg: C.warningMuted },
-  Investments:   { icon: 'chart-line',             color: C.success, bg: C.successMuted },
-  Travel:        { icon: 'airplane',               color: C.purple,  bg: C.purpleMuted  },
-  Food:          { icon: 'food-apple-outline',     color: C.warning, bg: C.warningMuted },
-  Income:        { icon: 'cash-multiple',          color: C.success, bg: C.successMuted },
-  Subscriptions: { icon: 'refresh-circle',         color: C.purple,  bg: C.purpleMuted  },
-  Groceries:     { icon: 'cart-outline',           color: C.teal,    bg: C.tealMuted    },
-  Shopping:      { icon: 'shopping-outline',       color: C.pink,    bg: C.pinkMuted    },
-  Healthcare:    { icon: 'hospital-box-outline',   color: C.danger,  bg: C.dangerMuted  },
-  Education:     { icon: 'school-outline',         color: C.info,    bg: C.infoMuted    },
-  Transport:     { icon: 'car-outline',            color: C.teal,    bg: C.tealMuted    },
-  Utilities:     { icon: 'lightning-bolt-outline', color: C.gold,    bg: C.goldMuted    },
-  Entertainment: { icon: 'movie-open-outline',     color: C.pink,    bg: C.pinkMuted    },
+  Food:               { icon: 'silverware-fork-knife',  color: '#F08A4B' },
+  Dining:             { icon: 'silverware-fork-knife',  color: '#F08A4B' },
+  Shopping:           { icon: 'shopping-outline',       color: '#E86AA6' },
+  Electronics:        { icon: 'laptop',                 color: '#4FB3E8' },
+  Travel:             { icon: 'airplane',               color: '#8F7CF0' },
+  Transport:          { icon: 'car-outline',            color: '#2FBFAD' },
+  Entertainment:      { icon: 'movie-open-outline',     color: '#B06AE8' },
+  Income:             { icon: 'arrow-down-left',        color: '#34C78E' },
+  Investments:        { icon: 'trending-up',            color: '#34C78E' },
+  Subscriptions:      { icon: 'repeat',                 color: '#7F95F2' },
+  Bills:              { icon: 'receipt-text-outline',   color: '#5B9BEF' },
+  Utilities:          { icon: 'lightning-bolt-outline', color: '#3FB6D4' },
+  Healthcare:         { icon: 'heart-pulse',            color: '#F2677A' },
+  Education:          { icon: 'school-outline',         color: '#4FB3E8' },
+  Transfer:           { icon: 'swap-horizontal',        color: '#8D9AB0' },
+  'Home Improvement': { icon: 'hammer-wrench',          color: '#E8894A' },
 };
 
-const FALLBACK: CategoryMeta = { icon: 'swap-horizontal', color: C.textSecondary, bg: C.surface };
+const FALLBACK_META: CategoryMeta = {
+  icon: 'credit-card-outline',
+  color: '#8D9AB0',
+};
 
-// ── Formatters ─────────────────────────────────────────────────────────────────
+const ICON_SIZE = 44;
+const ROW_PADDING = Space.lg;
+
 const formatAmount = (n: number) =>
   n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-const formatDate = (s: string) =>
-  new Date(s).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+
+const formatDay = (s: string) => {
+  const d = new Date(s);
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(today.getDate() - 1);
+  if (sameDay(d, today)) return 'Today';
+  if (sameDay(d, yesterday)) return 'Yesterday';
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+};
 
 const formatTime = (s: string) =>
-  new Date(s).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+  new Date(s).toLocaleTimeString('en-IN', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+  });
 
-// ── Props ──────────────────────────────────────────────────────────────────────
-interface Props { transaction: Transaction; }
+interface Props {
+  transaction: Transaction;
+}
 
-// ── Component ──────────────────────────────────────────────────────────────────
 const TransactionCard: React.FC<Props> = memo(({ transaction }) => {
-  const isCredit           = transaction.type === 'credit';
-  const meta               = CATEGORY_META[transaction.category] ?? FALLBACK;
-  const [intPart, decPart] = formatAmount(transaction.amount).split('.');
+  const { theme } = useTheme();
+  const isCredit = transaction.type === 'credit';
+  const meta = CATEGORY_META[transaction.category] ?? FALLBACK_META;
+
+  const formatted = formatAmount(transaction.amount);
+  const [intPart, decPart] = formatted.split('.');
+  const day = formatDay(transaction.date);
+  const time = formatTime(transaction.date);
+
+  const amountColor = isCredit ? theme.credit : theme.textPrimary;
 
   return (
-    <View style={s.card}>
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          ROW 1 — icon  ·  merchant + category chip  ·  amount
-      ══════════════════════════════════════════════════════════════════════ */}
-      <View style={s.topRow}>
-        {/* Category icon box */}
-        <View style={[s.iconBox, { backgroundColor: meta.bg }]}>
-          <MaterialCommunityIcons name={meta.icon} size={22} color={meta.color} />
-        </View>
-
-        {/* Merchant name + category chip */}
-        <View style={s.merchantBlock}>
-          <Text style={s.merchant} numberOfLines={1} ellipsizeMode="tail">
-            {transaction.merchant}
-          </Text>
-          <View style={[s.categoryChip, { backgroundColor: meta.bg }]}>
-            <MaterialCommunityIcons name={meta.icon} size={10} color={meta.color} />
-            <Text style={[s.categoryText, { color: meta.color }]}>
-              {transaction.category}
-            </Text>
-          </View>
-        </View>
-
-        {/* Amount — right-aligned, fixed min-width, never wraps */}
-        <View style={s.amountBlock}>
-          <View style={s.amountRow}>
-            <Text style={[s.amountSign, { color: isCredit ? C.success : C.danger }]}>
-              {isCredit ? '+' : '−'}
-            </Text>
-            <Text style={[s.amountInt, { color: isCredit ? C.success : C.textPrimary }]}>
-              ₹{intPart}
-            </Text>
-            <Text style={[s.amountDec, { color: isCredit ? C.success + 'AA' : C.textMuted }]}>
-              .{decPart}
-            </Text>
-          </View>
-        </View>
-
+    <View
+      style={s.row}
+      accessible
+      accessibilityLabel={`${transaction.merchant}, ${transaction.category}. ${
+        isCredit ? 'Received' : 'Spent'
+      } ${formatted} rupees, ${day} at ${time}`}
+    >
+      <View style={[s.icon, { backgroundColor: meta.color + '1F' }]}>
+        <MaterialCommunityIcons name={meta.icon} size={20} color={meta.color} />
       </View>
 
-      {/* Thin separator */}
-      <View style={s.separator} />
-
-      {/* ══════════════════════════════════════════════════════════════════════
-          ROW 2 — calendar icon · date · dot · clock icon · time  ·  CREDIT/DEBIT badge
-      ══════════════════════════════════════════════════════════════════════ */}
-      <View style={s.bottomRow}>
-
-        {/* Date + time */}
-        <View style={s.dateTimeBlock}>
-          <MaterialCommunityIcons name="calendar-outline" size={12} color={C.textMuted} />
-          <Text style={s.dateText}>{formatDate(transaction.date)}</Text>
-          <View style={s.midDot} />
-          <MaterialCommunityIcons name="clock-outline" size={12} color={C.textMuted} />
-          <Text style={s.timeText}>{formatTime(transaction.date)}</Text>
-        </View>
-
-        {/* Credit / Debit pill — always right-aligned, never overlaps */}
-        <View style={[
-          s.typeBadge,
-          {
-            backgroundColor: isCredit ? C.successMuted : C.dangerMuted,
-            borderColor:      isCredit ? C.success + '50' : C.danger + '50',
-          },
-        ]}>
-          <View style={[s.typeDot, { backgroundColor: isCredit ? C.success : C.danger }]} />
-          <Text style={[s.typeText, { color: isCredit ? C.success : C.danger }]}>
-            {isCredit ? 'CREDIT' : 'DEBIT'}
-          </Text>
-        </View>
-
+      <View style={s.main}>
+        <Text style={[s.merchant, { color: theme.textPrimary }]} numberOfLines={1}>
+          {transaction.merchant}
+        </Text>
+        <Text style={[s.category, { color: theme.textMuted }]} numberOfLines={1}>
+          {transaction.category}
+        </Text>
       </View>
+
+      <View style={s.right}>
+        <Text style={[s.amount, { color: amountColor }]}>
+          {isCredit ? '+' : '\u2212'}₹{intPart}
+          <Text style={[s.amountDec, { color: isCredit ? theme.credit : theme.textSecondary }]}>
+            .{decPart}
+          </Text>
+        </Text>
+        <Text style={[s.when, { color: theme.textMuted }]}>
+          {day}, {time}
+        </Text>
+      </View>
+
+      {/* Hairline inset to the text column, so the icons stay clean */}
+      <View style={[s.separator, { backgroundColor: theme.borderLight }]} />
     </View>
   );
 });
 
-TransactionCard.displayName = 'TransactionCard';
 export default TransactionCard;
 
-// ── Styles ─────────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
-
-  // Card shell — two rows with a separator between them
-  card: {
-    backgroundColor:   C.card,
-    borderRadius:      16,
-    borderWidth:       1,
-    borderColor:       C.border,
-    marginHorizontal:  16,
-    marginBottom:      10,
-    paddingHorizontal: 14,
-    paddingTop:        14,
-    paddingBottom:     12,
-  },
-
-  // ── ROW 1 ──────────────────────────────────────────────────────────────────
-  topRow: {
+  row: {
     flexDirection: 'row',
-    alignItems:    'center',
-    gap:           12,
+    alignItems: 'center',
+    gap: Space.md,
+    paddingHorizontal: ROW_PADDING,
+    paddingVertical: 14,
   },
-
-  iconBox: {
-    width:           48,
-    height:          48,
-    borderRadius:    13,
-    alignItems:      'center',
-    justifyContent:  'center',
-    flexShrink:      0,
+  icon: {
+    width: ICON_SIZE,
+    height: ICON_SIZE,
+    borderRadius: ICON_SIZE / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-
-  merchantBlock: {
-    flex:    1,        // takes all space between icon and amount
-    minWidth: 0,       // required for numberOfLines truncation in flex child
-    gap:     6,
+  main: {
+    flex: 1,
+    gap: 2,
   },
   merchant: {
-    color:         C.textPrimary,
-    fontSize:      15,
-    fontWeight:    '700',
+    ...Font.bodyL,
+    fontWeight: '600',
     letterSpacing: -0.2,
   },
-  categoryChip: {
-    flexDirection:   'row',
-    alignItems:      'center',
-    gap:             4,
-    alignSelf:       'flex-start',
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius:    6,
+  category: {
+    ...Font.caption,
   },
-  categoryText: {
-    fontSize:      10,
-    fontWeight:    '700',
-    letterSpacing: 0.3,
-  },
-
-  // Amount block — right column, enough min-width for ₹1,00,000.00
-  amountBlock: {
-    flexShrink: 0,
-    minWidth:   100,
+  right: {
     alignItems: 'flex-end',
+    gap: 2,
   },
-  amountRow: {
-    flexDirection: 'row',
-    alignItems:    'flex-end',
-  },
-  amountSign: {
-    fontSize:    14,
-    fontWeight:  '700',
-    lineHeight:  26,
-    marginRight: 1,
-  },
-  amountInt: {
-    fontSize:      20,
-    fontWeight:    '800',
-    letterSpacing: -0.5,
-    lineHeight:    26,
+  amount: {
+    ...Font.numM,
+    fontSize: 16,
+    lineHeight: 22,
   },
   amountDec: {
-    fontSize:     12,
-    fontWeight:   '600',
-    lineHeight:   22,
-    marginBottom:  1,
+    ...Font.numS,
+    fontSize: 12,
+    fontWeight: '500',
   },
-
-  // Separator between rows
+  when: {
+    ...Font.caption,
+    fontSize: 11,
+  },
   separator: {
-    height:          1,
-    backgroundColor: C.border,
-    marginVertical:  11,
-  },
-
-  // ── ROW 2 ──────────────────────────────────────────────────────────────────
-  bottomRow: {
-    flexDirection:  'row',
-    alignItems:     'center',
-    justifyContent: 'space-between',
-  },
-
-  dateTimeBlock: {
-    flexDirection: 'row',
-    alignItems:    'center',
-    gap:           4,
-    flex:          1,          // pushes badge to the right
-    flexWrap:      'nowrap',
-  },
-  dateText: {
-    color:      C.textSecondary,
-    fontSize:   11,
-    fontWeight: '500',
-  },
-  midDot: {
-    width:           3,
-    height:          3,
-    borderRadius:    2,
-    backgroundColor: C.textMuted,
-    marginHorizontal: 2,
-  },
-  timeText: {
-    color:      C.textMuted,
-    fontSize:   11,
-    fontWeight: '500',
-  },
-
-  // Credit / Debit pill — flexShrink:0 so it is NEVER squeezed by date text
-  typeBadge: {
-    flexDirection:   'row',
-    alignItems:      'center',
-    gap:             5,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius:    20,
-    borderWidth:     1,
-    flexShrink:      0,
-    marginLeft:      8,
-  },
-  typeDot: {
-    width:        5,
-    height:       5,
-    borderRadius: 3,
-  },
-  typeText: {
-    fontSize:      9,
-    fontWeight:    '800',
-    letterSpacing: 1,
+    position: 'absolute',
+    bottom: 0,
+    left: ROW_PADDING + ICON_SIZE + Space.md,
+    right: ROW_PADDING,
+    height: StyleSheet.hairlineWidth,
   },
 });

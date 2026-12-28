@@ -5,11 +5,11 @@ const styles = StyleSheet.create({
   chartSection: {
     backgroundColor: Colors.bgCard,
     borderRadius: Radius.lg,
-    borderWidth: 0.5,
+    borderWidth: 1,
     borderColor: Colors.border,
-    padding: Space.xl,
+    padding: Space.lg,
     marginBottom: Space.md,
-    marginTop: Space.lg,
+    marginTop: Space.sm,
   },
   chartHeader: {
     flexDirection: 'row',
@@ -17,20 +17,42 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: Space.lg,
   },
-  chartTitle: { ...Font.labelS, color: Colors.textMuted },
+  chartTitle: {
+    ...Font.labelM,
+    color: Colors.textSecondary,
+  },
   barChartContainer: {
     alignItems: 'center',
-    marginBottom: Space.lg,
-    marginHorizontal: -Space.xl,
+    marginBottom: Space.md,
   },
   chartLegend: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: Space.xl,
+    paddingTop: Space.xs,
   },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: Space.sm },
-  legendDot: { width: 10, height: 10, borderRadius: 5 },
-  legendLabel: { ...Font.labelS, fontSize: 11, color: Colors.textSecondary },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.sm,
+  },
+  legendDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  legendText: {
+    ...Font.labelS,
+    color: Colors.textSecondary,
+    fontSize: 10,
+    textTransform: 'none',
+  },
+  noDataText: {
+    ...Font.bodyS,
+    color: Colors.textMuted,
+    textAlign: 'center',
+    paddingVertical: Space.xl,
+  },
 });
 
 export default styles;

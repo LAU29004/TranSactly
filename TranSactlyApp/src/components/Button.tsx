@@ -6,12 +6,12 @@ import {
   ActivityIndicator,
   ViewStyle,
 } from 'react-native';
-import { Colors, Radius, Font } from '../theme';
+import { Colors, Radius, Space, Font } from '../theme';
 
 interface Props {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'outline' | 'ghost';
+  variant?: 'primary' | 'outline' | 'ghost' | 'emerald';
   loading?: boolean;
   disabled?: boolean;
   style?: ViewStyle;
@@ -34,19 +34,26 @@ const Button: React.FC<Props> = ({
       variant === 'primary' && styles.primary,
       variant === 'outline' && styles.outline,
       variant === 'ghost' && styles.ghost,
+      variant === 'emerald' && styles.emerald,
       (disabled || loading) && styles.disabled,
       style,
     ]}
   >
     {loading ? (
-      <ActivityIndicator color={variant === 'primary' ? Colors.textInverse : Colors.gold} size="small" />
+      <ActivityIndicator
+        color={variant === 'primary' ? Colors.textInverse : Colors.gold}
+        size="small"
+      />
     ) : (
-      <Text style={[
-        styles.text,
-        variant === 'primary' && styles.textPrimary,
-        variant === 'outline' && styles.textOutline,
-        variant === 'ghost' && styles.textGhost,
-      ]}>
+      <Text
+        style={[
+          styles.text,
+          variant === 'primary' && styles.textPrimary,
+          variant === 'outline' && styles.textOutline,
+          variant === 'ghost' && styles.textGhost,
+          variant === 'emerald' && styles.textEmerald,
+        ]}
+      >
         {title}
       </Text>
     )}
@@ -55,11 +62,12 @@ const Button: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   base: {
-    height: 54,
-    borderRadius: Radius.full,
+    paddingVertical: Space.md,
+    paddingHorizontal: Space.xl,
+    borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 28,
+    flexDirection: 'row',
   },
   primary: {
     backgroundColor: Colors.gold,
@@ -72,15 +80,29 @@ const styles = StyleSheet.create({
   ghost: {
     backgroundColor: 'transparent',
   },
-  disabled: { opacity: 0.45 },
-  text: {
-    ...Font.labelM,
-    fontSize: 13,
-    letterSpacing: 1.4,
+  emerald: {
+    backgroundColor: Colors.credit,
   },
-  textPrimary: { color: Colors.textInverse },
-  textOutline: { color: Colors.textSecondary },
-  textGhost: { color: Colors.textSecondary },
+  disabled: {
+    opacity: 0.45,
+  },
+  text: {
+    fontSize: 14,
+    fontWeight: '600',
+    letterSpacing: 0.2,
+  },
+  textPrimary: {
+    color: Colors.textInverse,
+  },
+  textOutline: {
+    color: Colors.textPrimary,
+  },
+  textGhost: {
+    color: Colors.textSecondary,
+  },
+  textEmerald: {
+    color: Colors.textInverse,
+  },
 });
 
 export default Button;

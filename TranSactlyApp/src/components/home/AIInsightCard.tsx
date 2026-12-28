@@ -1,78 +1,36 @@
-import React, { useRef } from 'react';
+import React, { useRef, useMemo } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   Animated,
   StyleSheet,
+  Dimensions,
 } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { ComparisonPeriod } from '../../utils/insights';
 import SMSSourceBadge from './SMSSourceBadge';
+import { useTheme } from '../../context/ThemeContext';
+import { Space, Radius, Font, Shadow } from '../../theme';
 
-// ── Design Tokens ──────────────────────────────────────────────────────────────
-const C = {
-  card:          '#141A23',
-  surface:       '#1E2636',
-  border:        '#1F2937',
-  borderLight:   '#374151',
-
-  gold:          '#D4AF37',
-  goldMuted:     '#D4AF3733',
-  purple:        '#8B5CF6',
-  purpleMuted:   '#8B5CF620',
-  success:       '#10B981',
-  successMuted:  '#10B98120',
-  danger:        '#EF4444',
-  dangerMuted:   '#EF444420',
-  info:          '#3B82F6',
-  infoMuted:     '#3B82F620',
-
-  textPrimary:   '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textMuted:     '#4B5563',
-};
-
-// ── Per-type palette — maps insight type onto theme tokens ─────────────────────
-const TYPE_PALETTE = {
-  warn: {
-    accent:    C.gold,
-    accentBg:  C.goldMuted,
-    border:    C.gold + '50',
-    stripBg:   C.gold + '18',
-    label:     'WARNING',
-  },
-  alert: {
-    accent:    C.danger,
-    accentBg:  C.dangerMuted,
-    border:    C.danger + '50',
-    stripBg:   C.danger + '18',
-    label:     'ALERT',
-  },
-  info: {
-    accent:    C.info,
-    accentBg:  C.infoMuted,
-    border:    C.info + '50',
-    stripBg:   C.info + '18',
-    label:     'INSIGHT',
-  },
-} as const;
+const { width: SCREEN_W } = Dimensions.get('window');
+const CARD_WIDTH = SCREEN_W * 0.75;
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface AIInsightCardProps {
-  icon:           string;
-  text:           string;
-  change:         string;
-  changePercent:  number;
-  period:         ComparisonPeriod;
-  category?:      string;
-  type:           'warn' | 'alert' | 'info';
+  icon: string;
+  text: string;
+  change: string;
+  changePercent: number;
+  period: ComparisonPeriod;
+  category?: string;
+  type: 'warn' | 'alert' | 'info';
 }
 
 const PERIOD_LABEL: Record<ComparisonPeriod, string> = {
-  month:     'This Month',
+  month: 'This Month',
   sixMonths: '6 Months',
-  year:      'This Year',
+  year: 'This Year',
 };
 
 // ── Component ──────────────────────────────────────────────────────────────────
@@ -85,25 +43,57 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
   category,
   type,
 }) => {
-  const p           = TYPE_PALETTE[type];
-  const isPositive  = changePercent > 0;
-  const changeColor = isPositive ? C.danger : C.success;   // ↑ spending = bad, ↓ = good
-  const changeIcon  = isPositive ? 'trending-up' : 'trending-down';
+  const { theme } = useTheme();
 
-  // Press-scale animation — unchanged from original
+  // Dynamic palette mapping per insight type based on active theme
+  const typePalette = useMemo(() => {
+    return {
+      warn: {
+        accent: theme.gold,
+        accentBg: theme.goldMuted,
+        border: theme.goldBorder,
+        stripBg: theme.goldMuted,
+        label: 'WARNING',
+      },
+      alert: {
+        accent: theme.debit,
+        accentBg: theme.debitBg,
+        border: theme.dangerMuted,
+        stripBg: theme.debitBg,
+        label: 'ALERT',
+      },
+      info: {
+        accent: theme.info,
+        accentBg: theme.infoMuted,
+        border: theme.infoMuted,
+        stripBg: theme.infoMuted,
+        label: 'INSIGHT',
+      },
+    };
+  }, [theme]);
+
+  const p = typePalette[type] || typePalette.info;
+  const isPositive = changePercent > 0;
+  const changeColor = isPositive ? theme.debit : theme.credit; // ↑ spending = bad, ↓ = good
+  const changeIcon = isPositive ? 'trending-up' : 'trending-down';
+
+  // Press-scale animation
   const scale = useRef(new Animated.Value(1)).current;
-  const onPressIn  = () =>
+  const onPressIn = () =>
     Animated.spring(scale, { toValue: 0.975, useNativeDriver: true, friction: 8 }).start();
   const onPressOut = () =>
-    Animated.spring(scale, { toValue: 1,     useNativeDriver: true, friction: 8 }).start();
+    Animated.spring(scale, { toValue: 1, useNativeDriver: true, friction: 8 }).start();
 
   return (
     <TouchableOpacity activeOpacity={1} onPressIn={onPressIn} onPressOut={onPressOut}>
       <Animated.View
         style={[
           s.card,
-          { borderColor: p.border },
-          { transform: [{ scale }] },
+          {
+            backgroundColor: theme.bgCard,
+            borderColor: theme.border,
+            transform: [{ scale }],
+          },
         ]}
       >
         {/* ── Top accent strip ── */}
@@ -112,10 +102,8 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
         </View>
 
         <View style={s.inner}>
-
           {/* ── Header row ── */}
           <View style={s.headerRow}>
-
             {/* Icon box */}
             <View style={[s.iconBox, { backgroundColor: p.accentBg, borderColor: p.border }]}>
               <MaterialCommunityIcons name={icon} size={18} color={p.accent} />
@@ -129,10 +117,15 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
               </View>
 
               {/* Change badge */}
-              <View style={[
-                s.changeBadge,
-                { backgroundColor: changeColor + '18', borderColor: changeColor + '40' },
-              ]}>
+              <View
+                style={[
+                  s.changeBadge,
+                  {
+                    backgroundColor: isPositive ? theme.debitBg : theme.creditBg,
+                    borderColor: isPositive ? theme.dangerMuted : theme.borderGreen,
+                  },
+                ]}
+              >
                 <MaterialCommunityIcons name={changeIcon} size={11} color={changeColor} />
                 <Text style={[s.changeText, { color: changeColor }]}>
                   {Math.abs(changePercent)}%
@@ -142,24 +135,26 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
           </View>
 
           {/* ── Body text ── */}
-          <Text style={s.body}>{text}</Text>
+          <Text style={[s.body, { color: theme.textPrimary }]}>{text}</Text>
 
           {/* ── Category tag ── */}
-          {category && (
+          {category ? (
             <View style={s.categoryRow}>
               <MaterialCommunityIcons name="tag-outline" size={11} color={p.accent} />
               <Text style={[s.categoryText, { color: p.accent }]}>{category}</Text>
             </View>
-          )}
+          ) : null}
 
           {/* ── Divider ── */}
-          <View style={s.divider} />
+          <View style={[s.divider, { backgroundColor: theme.borderLight }]} />
 
           {/* ── Meta row ── */}
           <View style={s.metaRow}>
             <View style={s.metaLeft}>
-              <MaterialCommunityIcons name="clock-outline" size={11} color={C.textMuted} />
-              <Text style={s.metaPeriod}>vs {PERIOD_LABEL[period]}</Text>
+              <MaterialCommunityIcons name="clock-outline" size={11} color={theme.textMuted} />
+              <Text style={[s.metaPeriod, { color: theme.textMuted }]}>
+                vs {PERIOD_LABEL[period]}
+              </Text>
             </View>
             <Text style={[s.metaChange, { color: p.accent }]}>{change}</Text>
           </View>
@@ -168,7 +163,6 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
           <View style={s.badgeRow}>
             <SMSSourceBadge />
           </View>
-
         </View>
       </Animated.View>
     </TouchableOpacity>
@@ -180,150 +174,123 @@ export default AIInsightCard;
 // ── Styles ─────────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
   card: {
-    backgroundColor:  C.card,
-    borderRadius:     16,
-    borderWidth:      1,
-    marginHorizontal: 16,
-    marginVertical:   8,
-    overflow:         'hidden',
-    shadowColor:      C.gold,
-    shadowOpacity:    0.06,
-    shadowRadius:     16,
-    shadowOffset:     { width: 0, height: 4 },
-    elevation:        4,
+    width: CARD_WIDTH,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    overflow: 'hidden',
+    ...Shadow.sm,
   },
-
-  // Top accent strip
   topStrip: {
-    height:        3,
-    width:         '100%',
+    height: 3,
+    width: '100%',
     flexDirection: 'row',
-    alignItems:    'center',
+    alignItems: 'center',
   },
   stripPulse: {
-    width:        36,
-    height:       3,
+    width: 36,
+    height: 3,
     borderRadius: 2,
   },
-
-  // Content wrapper with consistent padding
   inner: {
-    paddingHorizontal: 16,
-    paddingTop:        14,
+    paddingHorizontal: Space.lg,
+    paddingTop: Space.md,
   },
-
-  // Header
   headerRow: {
     flexDirection: 'row',
-    alignItems:    'center',
-    gap:           12,
-    marginBottom:  4,
+    alignItems: 'center',
+    gap: Space.md,
+    marginBottom: Space.xs,
   },
   iconBox: {
-    width:           40,
-    height:          40,
-    borderRadius:    10,
-    borderWidth:     1,
-    alignItems:      'center',
-    justifyContent:  'center',
+    width: 38,
+    height: 38,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerMeta: {
-    flex:           1,
-    flexDirection:  'row',
-    alignItems:     'center',
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
   },
-
-  // Type chip
   typeChip: {
-    flexDirection:   'row',
-    alignItems:      'center',
-    gap:             5,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius:    6,
-    borderWidth:     1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingVertical: 3,
+    paddingHorizontal: 7,
+    borderRadius: Radius.xs,
+    borderWidth: 1,
   },
   typeChipDot: {
-    width:        5,
-    height:       5,
-    borderRadius: 3,
+    width: 5,
+    height: 5,
+    borderRadius: 2.5,
   },
   typeChipText: {
-    fontSize:      9,
-    fontWeight:    '800',
-    letterSpacing: 1.2,
+    ...Font.labelS,
+    fontSize: 9,
+    letterSpacing: 1.1,
   },
-
-  // Change badge
   changeBadge: {
-    flexDirection:   'row',
-    alignItems:      'center',
-    gap:             4,
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    borderRadius:    6,
-    borderWidth:     1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingVertical: 3,
+    paddingHorizontal: 7,
+    borderRadius: Radius.xs,
+    borderWidth: 1,
   },
   changeText: {
-    fontSize:   12,
-    fontWeight: '800',
+    ...Font.numS,
+    fontSize: 11,
+    fontWeight: '700',
   },
-
-  // Body
   body: {
-    color:       C.textPrimary,
-    fontSize:    14,
-    fontWeight:  '500',
-    lineHeight:  21,
-    paddingTop:  10,
-    paddingBottom: 4,
+    ...Font.bodyS,
+    lineHeight: 20,
+    paddingTop: Space.sm,
+    paddingBottom: Space.xs,
   },
-
-  // Category
   categoryRow: {
     flexDirection: 'row',
-    alignItems:    'center',
-    gap:           5,
-    paddingBottom: 12,
-    marginTop:     2,
+    alignItems: 'center',
+    gap: 4,
+    paddingBottom: Space.sm,
+    marginTop: 2,
   },
   categoryText: {
-    fontSize:      11,
-    fontWeight:    '700',
+    ...Font.labelS,
+    fontSize: 10.5,
     letterSpacing: 0.4,
+    textTransform: 'none',
   },
-
-  // Divider
   divider: {
-    height:          1,
-    backgroundColor: C.border,
+    height: 1,
   },
-
-  // Meta
   metaRow: {
-    flexDirection:  'row',
-    alignItems:     'center',
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
+    paddingVertical: Space.sm,
   },
   metaLeft: {
     flexDirection: 'row',
-    alignItems:    'center',
-    gap:           5,
+    alignItems: 'center',
+    gap: 5,
   },
   metaPeriod: {
-    color:      C.textMuted,
-    fontSize:   11,
-    fontWeight: '600',
+    ...Font.bodyS,
+    fontSize: 11,
   },
   metaChange: {
-    fontSize:   11,
+    ...Font.labelS,
+    fontSize: 11,
     fontWeight: '700',
   },
-
-  // Badge
   badgeRow: {
-    paddingBottom: 14,
+    paddingBottom: Space.md,
   },
 });

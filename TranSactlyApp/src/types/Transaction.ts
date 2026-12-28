@@ -1,6 +1,5 @@
 export interface Transaction { 
   id: string; 
-  text: string; 
   amount: number; 
   merchant: string; 
   category: string; 
@@ -10,11 +9,11 @@ export interface Transaction {
 }
 
 export interface FilterState {
-range:
-  | 'THIS_MONTH'
-  | 'SIX_MONTHS'
-  | 'THIS_YEAR'
-  | 'CUSTOM';
+  range:
+    | 'THIS_MONTH'
+    | 'SIX_MONTHS'
+    | 'THIS_YEAR'
+    | 'CUSTOM';
 
   startDate: Date;
   endDate: Date;

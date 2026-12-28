@@ -6,45 +6,18 @@ import {
 } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { SpendingCategory } from '../../utils/dashboardCalculations';
-
-// ── Design Tokens ──────────────────────────────────────────────────────────────
-const C = {
-  background:    '#0B0F17',
-  card:          '#141A23',
-  surface:       '#1E2636',
-  border:        '#1F2937',
-  borderLight:   '#374151',
-
-  gold:          '#D4AF37',
-  goldMuted:     '#D4AF3733',
-  goldLight:     '#F0D060',
-  purple:        '#8B5CF6',
-  purpleMuted:   '#8B5CF620',
-
-  success:       '#10B981',
-  successMuted:  '#10B98120',
-  danger:        '#EF4444',
-  dangerMuted:   '#EF444420',
-  info:          '#3B82F6',
-  infoMuted:     '#3B82F620',
-  warning:       '#F59E0B',
-  warningMuted:  '#F59E0B20',
-
-  textPrimary:   '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textMuted:     '#4B5563',
-};
+import { useTheme } from '../../context/ThemeContext';
 
 // ── Category color palette — cycles through 8 distinct hues ───────────────────
 const CATEGORY_PALETTE = [
-  C.gold,      // #D4AF37 — gold
-  C.purple,    // #8B5CF6 — violet
-  C.success,   // #10B981 — emerald
-  C.info,      // #3B82F6 — blue
-  C.danger,    // #EF4444 — red
-  C.warning,   // #F59E0B — amber
-  '#EC4899',   // pink
-  '#14B8A6',   // teal
+  '#D4AF37', // champagne gold
+  '#38BDF8', // sky
+  '#818CF8', // indigo
+  '#F43F5E', // rose
+  '#F59E0B', // amber
+  '#2DD4BF', // teal
+  '#A78BFA', // violet
+  '#94A3B8', // slate
 ];
 
 // ── Category → MaterialCommunityIcons icon name ────────────────────────────────
@@ -80,6 +53,8 @@ interface SpendingBreakdownCardProps {
 const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
   categories,
 }) => {
+  const { theme } = useTheme();
+
   // Enrich with stable colors, sort descending by amount
   const enriched = useMemo(
     () =>
@@ -87,8 +62,8 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
         .sort((a, b) => b.amount - a.amount)
         .map((cat, i) => ({
           ...cat,
-          color:     CATEGORY_PALETTE[i % CATEGORY_PALETTE.length],
-          icon:      getIcon(cat.name),
+          color:      CATEGORY_PALETTE[i % CATEGORY_PALETTE.length],
+          icon:       getIcon(cat.name),
           colorMuted: CATEGORY_PALETTE[i % CATEGORY_PALETTE.length] + '22',
         })),
     [categories],
@@ -107,34 +82,34 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
   // ── Empty state ──────────────────────────────────────────────────────────────
   if (enriched.length === 0) {
     return (
-      <View style={s.card}>
+      <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
         <View style={s.header}>
           <View style={s.titleRow}>
-            <View style={s.titleAccent} />
-            <Text style={s.headerTitle}>SPENDING BREAKDOWN</Text>
+            <View style={[s.titleAccent, { backgroundColor: theme.gold }]} />
+            <Text style={[s.headerTitle, { color: theme.gold }]}>SPENDING BREAKDOWN</Text>
           </View>
           <MaterialCommunityIcons
             name="chart-bar"
             size={15}
-            color={C.gold}
+            color={theme.gold}
           />
         </View>
 
         <View style={s.emptyWrap}>
           {/* Concentric rings */}
-          <View style={[s.ring, s.ring3]} />
-          <View style={[s.ring, s.ring2]} />
-          <View style={[s.ring, s.ring1]} />
+          <View style={[s.ring, s.ring3, { borderColor: theme.gold + '10' }]} />
+          <View style={[s.ring, s.ring2, { borderColor: theme.gold + '15' }]} />
+          <View style={[s.ring, s.ring1, { borderColor: theme.gold + '25' }]} />
 
-          <View style={s.emptyIconWrap}>
+          <View style={[s.emptyIconWrap, { backgroundColor: theme.goldMuted }]}>
             <MaterialCommunityIcons
               name="chart-timeline-variant-shimmer"
               size={36}
-              color={C.purple}
+              color={theme.gold}
             />
           </View>
-          <Text style={s.emptyTitle}>No Spending Data</Text>
-          <Text style={s.emptySubtitle}>
+          <Text style={[s.emptyTitle, { color: theme.textPrimary }]}>No Spending Data</Text>
+          <Text style={[s.emptySubtitle, { color: theme.textSecondary }]}>
             Transactions will appear here once your SMS inbox is scanned.
           </Text>
         </View>
@@ -144,39 +119,39 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
 
   // ── Main render ──────────────────────────────────────────────────────────────
   return (
-    <View style={s.card}>
+    <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
 
       {/* ── Header ── */}
       <View style={s.header}>
         <View style={s.titleRow}>
-          <View style={s.titleAccent} />
-          <Text style={s.headerTitle}>SPENDING BREAKDOWN</Text>
+          <View style={[s.titleAccent, { backgroundColor: theme.gold }]} />
+          <Text style={[s.headerTitle, { color: theme.gold }]}>SPENDING BREAKDOWN</Text>
         </View>
         <MaterialCommunityIcons
           name="chart-bar"
           size={15}
-          color={C.gold}
+          color={theme.gold}
         />
       </View>
 
       {/* ── Total summary pill ── */}
-      <View style={s.totalPill}>
+      <View style={[s.totalPill, { backgroundColor: theme.bgInput, borderColor: theme.borderLight }]}>
         <View style={s.totalLeft}>
-          <View style={s.totalIconWrap}>
+          <View style={[s.totalIconWrap, { backgroundColor: theme.goldMuted }]}>
             <MaterialCommunityIcons
               name="swap-horizontal-bold"
               size={14}
-              color={C.gold}
+              color={theme.gold}
             />
           </View>
           <View>
-            <Text style={s.totalLabel}>TOTAL SPEND</Text>
-            <Text style={s.totalValue}>{formatCurrency(totalAmount)}</Text>
+            <Text style={[s.totalLabel, { color: theme.textMuted }]}>TOTAL SPEND</Text>
+            <Text style={[s.totalValue, { color: theme.textPrimary }]}>{formatCurrency(totalAmount)}</Text>
           </View>
         </View>
         <View style={s.totalRight}>
-          <Text style={s.totalCatCount}>{enriched.length}</Text>
-          <Text style={s.totalCatLabel}>categories</Text>
+          <Text style={[s.totalCatCount, { color: theme.gold }]}>{enriched.length}</Text>
+          <Text style={[s.totalCatLabel, { color: theme.textMuted }]}>categories</Text>
         </View>
       </View>
 
@@ -191,7 +166,7 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
 
               {/* Row 1: rank + icon + name + amount */}
               <View style={s.barMeta}>
-                <Text style={s.barRank}>#{index + 1}</Text>
+                <Text style={[s.barRank, { color: theme.textMuted }]}>#{index + 1}</Text>
 
                 <View style={[s.barIcon, { backgroundColor: cat.colorMuted }]}>
                   <MaterialCommunityIcons
@@ -201,7 +176,7 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
                   />
                 </View>
 
-                <Text style={s.barName} numberOfLines={1}>
+                <Text style={[s.barName, { color: theme.textSecondary }]} numberOfLines={1}>
                   {cat.name}
                 </Text>
 
@@ -219,9 +194,8 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
 
               {/* Row 2: fill bar */}
               <View style={s.barTrackRow}>
-                {/* spacer aligns track under the label (rank + icon widths) */}
                 <View style={s.barTrackSpacer} />
-                <View style={s.barTrack}>
+                <View style={[s.barTrack, { backgroundColor: theme.bgSurface }]}>
                   <View
                     style={[
                       s.barFill,
@@ -233,7 +207,7 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
 
               {/* Divider — skip after last item */}
               {index < enriched.length - 1 && (
-                <View style={s.barDivider} />
+                <View style={[s.barDivider, { backgroundColor: theme.border }]} />
               )}
             </View>
           );
@@ -245,34 +219,32 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
 
 export default SpendingBreakdownCard;
 
-// ── Styles ─────────────────────────────────────────────────────────────────────
+// ── Layout Dimensions ──────────────────────────────────────────────────────────
 const RANK_W  = 22;
 const ICON_W  = 26;
 const GAP     = 8;
-const SPACER  = RANK_W + ICON_W + GAP * 2; // keeps bar aligned under label
+const SPACER  = RANK_W + ICON_W + GAP * 2;
 
 const s = StyleSheet.create({
   card: {
-    backgroundColor: C.card,
-    borderRadius:    20,
-    borderWidth:     1,
-    borderColor:     C.border,
-    padding:         20,
-    marginHorizontal: 16,
-    marginVertical:  10,
-    shadowColor:     C.gold,
-    shadowOpacity:   0.06,
-    shadowRadius:    20,
-    shadowOffset:    { width: 0, height: 6 },
-    elevation:       5,
+    borderRadius:       20,
+    borderWidth:        1,
+    padding:            20,
+    marginHorizontal:   16,
+    marginVertical:     10,
+    shadowColor:        '#000',
+    shadowOpacity:      0.06,
+    shadowRadius:       20,
+    shadowOffset:       { width: 0, height: 6 },
+    elevation:          5,
   },
 
   // ── Header ──
   header: {
-    flexDirection:   'row',
-    justifyContent:  'space-between',
-    alignItems:      'center',
-    marginBottom:    18,
+    flexDirection:    'row',
+    justifyContent:   'space-between',
+    alignItems:       'center',
+    marginBottom:     18,
   },
   titleRow: {
     flexDirection: 'row',
@@ -280,30 +252,26 @@ const s = StyleSheet.create({
     gap:           8,
   },
   titleAccent: {
-    width:           3,
-    height:          14,
-    borderRadius:    2,
-    backgroundColor: C.gold,
+    width:             3,
+    height:            14,
+    borderRadius:      2,
   },
   headerTitle: {
-    color:         C.gold,
-    fontSize:      11,
-    fontWeight:    '700',
-    letterSpacing: 2,
+    fontSize:        11,
+    fontWeight:      '700',
+    letterSpacing:   2,
   },
 
   // ── Total pill ──
   totalPill: {
-    flexDirection:   'row',
-    alignItems:      'center',
-    justifyContent:  'space-between',
-    backgroundColor: C.surface,
-    borderRadius:    14,
-    borderWidth:     1,
-    borderColor:     C.border,
+    flexDirection:     'row',
+    alignItems:        'center',
+    justifyContent:    'space-between',
+    borderRadius:      14,
+    borderWidth:       1,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    marginBottom:    20,
+    paddingVertical:   12,
+    marginBottom:      20,
   },
   totalLeft: {
     flexDirection: 'row',
@@ -311,39 +279,34 @@ const s = StyleSheet.create({
     gap:           10,
   },
   totalIconWrap: {
-    width:           34,
-    height:          34,
-    borderRadius:    10,
-    backgroundColor: C.goldMuted,
-    alignItems:      'center',
-    justifyContent:  'center',
+    width:             34,
+    height:            34,
+    borderRadius:      10,
+    alignItems:        'center',
+    justifyContent:    'center',
   },
   totalLabel: {
-    color:         C.textMuted,
-    fontSize:      9,
-    fontWeight:    '700',
-    letterSpacing: 1.5,
-    marginBottom:  2,
+    fontSize:        9,
+    fontWeight:      '700',
+    letterSpacing:   1.5,
+    marginBottom:    2,
   },
   totalValue: {
-    color:      C.textPrimary,
-    fontSize:   17,
-    fontWeight: '800',
-    letterSpacing: -0.5,
+    fontSize:       17,
+    fontWeight:     '800',
+    letterSpacing:  -0.5,
   },
   totalRight: {
     alignItems: 'flex-end',
   },
   totalCatCount: {
-    color:      C.gold,
-    fontSize:   22,
-    fontWeight: '900',
-    letterSpacing: -1,
+    fontSize:       22,
+    fontWeight:     '900',
+    letterSpacing:  -1,
   },
   totalCatLabel: {
-    color:      C.textMuted,
-    fontSize:   10,
-    fontWeight: '600',
+    fontSize:       10,
+    fontWeight:     '600',
   },
 
   // ── Bar list ──
@@ -354,31 +317,28 @@ const s = StyleSheet.create({
     gap: 6,
   },
 
-  // Meta row: rank + icon + name + amount
   barMeta: {
     flexDirection: 'row',
     alignItems:    'center',
     gap:           GAP,
   },
   barRank: {
-    color:      C.textMuted,
-    fontSize:   11,
-    fontWeight: '700',
-    width:      RANK_W,
-    textAlign:  'right',
+    fontSize:       11,
+    fontWeight:     '700',
+    width:          RANK_W,
+    textAlign:      'right',
   },
   barIcon: {
-    width:           ICON_W,
-    height:          ICON_W,
-    borderRadius:    7,
-    alignItems:      'center',
-    justifyContent:  'center',
+    width:             ICON_W,
+    height:            ICON_W,
+    borderRadius:      7,
+    alignItems:        'center',
+    justifyContent:    'center',
   },
   barName: {
-    flex:       1,
-    color:      C.textSecondary,
-    fontSize:   13,
-    fontWeight: '600',
+    flex:           1,
+    fontSize:       13,
+    fontWeight:     '600',
   },
   barRight: {
     flexDirection: 'row',
@@ -386,8 +346,8 @@ const s = StyleSheet.create({
     gap:           6,
   },
   barAmount: {
-    fontSize:   13,
-    fontWeight: '700',
+    fontSize:       13,
+    fontWeight:     '700',
   },
   percentBadge: {
     paddingHorizontal: 6,
@@ -395,11 +355,10 @@ const s = StyleSheet.create({
     borderRadius:      6,
   },
   percentText: {
-    fontSize:   10,
-    fontWeight: '700',
+    fontSize:       10,
+    fontWeight:     '700',
   },
 
-  // Track row: spacer + fill bar
   barTrackRow: {
     flexDirection: 'row',
     alignItems:    'center',
@@ -409,73 +368,65 @@ const s = StyleSheet.create({
     width: SPACER,
   },
   barTrack: {
-    flex:            1,
-    height:          6,
-    backgroundColor: C.surface,
-    borderRadius:    3,
-    overflow:        'hidden',
+    flex:              1,
+    height:            6,
+    borderRadius:      3,
+    overflow:          'hidden',
   },
   barFill: {
-    height:       '100%',
-    borderRadius: 3,
+    height:         '100%',
+    borderRadius:   3,
   },
 
   barDivider: {
-    height:          1,
-    backgroundColor: C.border,
-    marginVertical:  10,
-    marginLeft:      SPACER + GAP,
+    height:            1,
+    marginVertical:    10,
+    marginLeft:        SPACER + GAP,
   },
 
   // ── Empty state ──
   emptyWrap: {
-    alignItems:    'center',
+    alignItems:     'center',
     justifyContent:'center',
     paddingVertical: 40,
     position:      'relative',
   },
   ring: {
-    position:     'absolute',
-    borderRadius: 9999,
-    borderWidth:  1,
+    position:      'absolute',
+    borderRadius:  9999,
+    borderWidth:   1,
   },
   ring1: {
-    width:       96,
-    height:      96,
-    borderColor: C.purple + '25',
+    width:         96,
+    height:        96,
   },
   ring2: {
-    width:       130,
-    height:      130,
-    borderColor: C.purple + '14',
+    width:         130,
+    height:        130,
   },
   ring3: {
-    width:       166,
-    height:      166,
-    borderColor: C.purple + '08',
+    width:         166,
+    height:        166,
   },
   emptyIconWrap: {
-    width:           80,
-    height:          80,
-    borderRadius:    9999,
-    backgroundColor: C.purpleMuted,
-    alignItems:      'center',
-    justifyContent:  'center',
-    marginBottom:    18,
-    zIndex:          1,
+    width:             80,
+    height:            80,
+    borderRadius:      9999,
+    alignItems:        'center',
+    justifyContent:    'center',
+    marginBottom:      18,
+    zIndex:            1,
   },
   emptyTitle: {
-    color:      C.textPrimary,
-    fontSize:   16,
-    fontWeight: '700',
-    marginBottom: 6,
+    fontSize:       16,
+    fontWeight:     '700',
+    marginBottom:   6,
   },
   emptySubtitle: {
-    color:      C.textSecondary,
-    fontSize:   13,
-    fontWeight: '400',
-    textAlign:  'center',
-    lineHeight: 20,
+    fontSize:       13,
+    fontWeight:     '400',
+    textAlign:      'center',
+    lineHeight:     20,
     paddingHorizontal: 12,
   },
 });

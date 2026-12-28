@@ -1,3 +1,4 @@
+import { useTransactions } from '../context/TransactionContext';
 import React, {
   useState,
   useEffect,
@@ -30,58 +31,52 @@ import {
 } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useTheme } from '../context/ThemeContext';
+import { DarkColors, LightColors } from '../theme';
 import {secureGet,} from '../services/secureStorage';
-// ─── Revolut-inspired Theme ─────────────────────────────────────────────────
+// ─── Dynamic FinTech Design Tokens — Dark & Light Mode ─────────────────────
+let currentChatTheme = DarkColors;
+export const setRuntimeChatTheme = (t: any) => { if (t) currentChatTheme = t; };
+
 const C = {
-  // Surfaces
-  bg: '#0B0F17',
-  bgSurface: '#141A23',
-  bgElevated: '#1C2333',
-  bgInput: '#0F1420',
-  bgTint: '#1E2740',
-  bgOverlay: '#0D1219',
+  get bg() { return currentChatTheme.bg; },
+  get bgSurface() { return currentChatTheme.bgCard; },
+  get bgElevated() { return currentChatTheme.bgElevated; },
+  get bgInput() { return currentChatTheme.bgInput; },
+  get bgTint() { return currentChatTheme.bgSurface; },
+  get bgOverlay() { return currentChatTheme.bg; },
 
-  // Primary gold
-  gold: '#D4AF37',
-  goldBright: '#F0CE5A',
-  goldDim: '#1A1608',
-  goldBorder: '#2A2210',
-  goldText: '#F0CE5A',
-  goldMuted: 'rgba(212,175,55,0.12)',
+  get gold() { return currentChatTheme.gold; },
+  get goldBright() { return currentChatTheme.goldLight; },
+  get goldDim() { return currentChatTheme.goldMuted; },
+  get goldBorder() { return currentChatTheme.goldBorder; },
+  get goldText() { return currentChatTheme.gold; },
+  get goldMuted() { return currentChatTheme.goldMuted; },
 
-  // Structural borders
-  border: '#1E2535',
-  borderSoft: '#161D2A',
-  borderGold: '#2A2210',
+  get border() { return currentChatTheme.border; },
+  get borderSoft() { return currentChatTheme.borderLight; },
+  get borderGold() { return currentChatTheme.goldBorder; },
 
-  // Typography
-  textPrimary: '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textTertiary: '#4B5563',
-  textInverse: '#0B0F17',
+  get textPrimary() { return currentChatTheme.textPrimary; },
+  get textSecondary() { return currentChatTheme.textSecondary; },
+  get textTertiary() { return currentChatTheme.textMuted; },
+  get textInverse() { return currentChatTheme.textInverse; },
 
-  // Semantic – green (success)
-  green: '#10B981',
-  greenDim: '#071A12',
-  greenBdr: '#0D3322',
+  get green() { return currentChatTheme.credit; },
+  get greenDim() { return currentChatTheme.creditBg; },
+  get greenBdr() { return currentChatTheme.borderGreen; },
 
-  // Semantic – red (danger)
-  red: '#EF4444',
-  redDim: '#1A0808',
-  redBdr: '#3A1212',
+  get red() { return currentChatTheme.debit; },
+  get redDim() { return currentChatTheme.debitBg; },
+  get redBdr() { return currentChatTheme.dangerMuted; },
 
-  // Semantic – purple (secondary accent)
-  purple: '#8B5CF6',
-  purpleDim: '#110E2A',
-  purpleBdr: '#231A4A',
+  get purple() { return currentChatTheme.info; },
+  get purpleDim() { return currentChatTheme.infoMuted; },
+  get purpleBdr() { return currentChatTheme.borderActive; },
 
-  // Semantic – amber
-  amber: '#F59E0B',
-  amberDim: '#1A1205',
-
-  // Semantic – teal
-  teal: '#14B8A6',
-  tealDim: '#071A18',
+  get amber() { return currentChatTheme.warning; },
+  get teal() { return currentChatTheme.info; },
+  get tealDim() { return currentChatTheme.infoMuted; },
 };
 
 // ─── Suggestion icons ───────────────────────────────────────────────────────
@@ -151,8 +146,6 @@ interface ChatSession {
 }
 
 // ─── Constants ──────────────────────────────────────────────────────────────
-const SESSIONS_KEY = 'smartspend_sessions_v3';
-const ACTIVE_KEY = 'smartspend_active_v3';
 
 const QUICK_PROMPTS = [
   { icon: 'chart-pie', label: 'Where did I spend most this month?' },
@@ -617,6 +610,11 @@ const SessionItem: React.FC<{
 // ChatScreen — main component
 // ═══════════════════════════════════════════════════════════════════════════
 const ChatScreen: React.FC = () => {
+  const { owner } = useTransactions();
+  const SESSIONS_KEY = 'smartspend_sessions_v3:' + owner;
+  const ACTIVE_KEY = 'smartspend_active_v3:' + owner;
+  const { theme, isDark } = useTheme();
+  setRuntimeChatTheme(theme);
   const insets = useSafeAreaInsets();
   const { width: SCREEN_W } = useWindowDimensions();
 
@@ -649,20 +647,6 @@ const ChatScreen: React.FC = () => {
 );
     } catch {}
   }, []);
-
-  useEffect(() => {
-
-  const clearChatSessions = async () => {
-
-    await AsyncStorage.removeItem(
-      SESSIONS_KEY,
-    );
-
-  };
-
-  clearChatSessions();
-
-}, []);
 
   // Creates an ephemeral session (not saved until first user message)
   const createEphemeralSession = useCallback((): ChatSession => {
@@ -708,7 +692,7 @@ const ChatScreen: React.FC = () => {
         const parsed = await secureGet(SESSIONS_KEY,);
         const activeId = await AsyncStorage.getItem(ACTIVE_KEY);
         if (parsed) {
-          const loaded: ChatSession[] = JSON.parse(parsed);
+          const loaded: ChatSession[] = parsed;
           setSessions(loaded);
           const target = activeId
             ? loaded.find(s => s.id === activeId)
@@ -1022,7 +1006,7 @@ const ChatScreen: React.FC = () => {
   if (isLoading) {
     return (
       <SafeAreaView style={g.safe}>
-        <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+        <StatusBar barStyle={theme.statusBarStyle} backgroundColor={C.bg} />
         <View style={g.loadingcenter}>
           <View style={g.loadingLogo}>
             <MaterialCommunityIcons name="shimmer" size={28} color={C.gold} />
@@ -1042,7 +1026,7 @@ const ChatScreen: React.FC = () => {
   const inputPaddingBottom = Math.max(insets.bottom, 12);
   return (
     <SafeAreaView style={g.safe} edges={['top', 'left', 'right']}>
-      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+      <StatusBar barStyle={theme.statusBarStyle} backgroundColor={C.bg} />
 
       {/* ── Drawer overlay ── */}
       {showHistory && (

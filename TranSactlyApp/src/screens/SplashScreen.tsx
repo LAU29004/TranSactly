@@ -1,3 +1,4 @@
+import { getUser } from '../services/auth/userStorage';
 import React, { useEffect, useRef } from 'react';
 import {
   View,
@@ -15,15 +16,15 @@ import { getToken } from '../services/auth/authStorage';
 // Theme (mirrors TranSactly design system)
 // ─────────────────────────────────────────────
 const C = {
-  bg: '#0B0F17',
-  card: '#141A23',
-  cardBorder: '#1E2A3A',
+  bg: '#0A0E17',
+  card: '#111724',
+  cardBorder: '#1E293B',
   gold: '#D4AF37',
-  goldDim: 'rgba(212,175,55,0.10)',
-  goldBorder: 'rgba(212,175,55,0.30)',
-  textPrimary: '#ECEDF2',
-  textMuted: '#3D4F6A',
-  dot: '#2A3245',
+  goldDim: 'rgba(212, 175, 55, 0.10)',
+  goldBorder: 'rgba(212, 175, 55, 0.25)',
+  textPrimary: '#F8FAFC',
+  textMuted: '#64748B',
+  dot: '#1E293B',
 } as const;
 
 // ─────────────────────────────────────────────
@@ -165,7 +166,8 @@ const SplashScreen: React.FC = () => {
       }
 
       const token = await getToken();
-      navigation.replace(token ? 'MainTabs' : 'Login');
+      const user = await getUser().catch(() => null);
+      navigation.replace(token && Number(user?.id) > 0 ? 'MainTabs' : 'Login');
     };
 
     bootstrap();

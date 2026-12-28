@@ -2,14 +2,15 @@ import { StyleSheet, Dimensions } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
 const { width: SCREEN_W } = Dimensions.get('window');
-const CARD_WIDTH = SCREEN_W * 0.75;
+const CARD_WIDTH = SCREEN_W * 0.78;
 
 const styles = StyleSheet.create({
   insightCard: {
     width: CARD_WIDTH,
     backgroundColor: Colors.bgCard,
     borderRadius: Radius.lg,
-    borderWidth: 0.5,
+    borderWidth: 1,
+    borderColor: Colors.border,
     padding: Space.lg,
     gap: Space.sm,
   },
@@ -27,25 +28,42 @@ const styles = StyleSheet.create({
   },
   insightConfPill: {
     paddingHorizontal: Space.sm,
-    paddingVertical: 3,
+    paddingVertical: 2,
     borderRadius: Radius.full,
-    borderWidth: 0.5,
+    borderWidth: 1,
   },
-  insightConfText: { fontSize: 9, fontWeight: '700', letterSpacing: 0.8 },
-  insightBody: { ...Font.bodyS, color: Colors.textPrimary, lineHeight: 20 },
+  insightConfText: {
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+  },
+  insightBody: {
+    ...Font.bodyS,
+    color: Colors.textPrimary,
+    lineHeight: 19,
+  },
   insightCategory: {
     ...Font.labelS,
     fontSize: 10,
     fontWeight: '600',
-    letterSpacing: 0.5,
   },
   insightMetaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: Space.xs,
   },
-  insightMeta: { ...Font.labelS, fontSize: 9 },
-  insightCta: { ...Font.labelS, fontSize: 10, letterSpacing: 0.8 },
+  insightMeta: {
+    ...Font.labelS,
+    fontSize: 9,
+    color: Colors.textMuted,
+  },
+  insightCta: {
+    ...Font.labelS,
+    fontSize: 10,
+    letterSpacing: 0.5,
+    color: Colors.gold,
+  },
 });
 
 export default styles;

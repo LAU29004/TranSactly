@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { API_BASE_URL } from "../../config/config";
 import {
-  getToken,
+  getToken, sessionGeneration,
 } from '../auth/authStorage';
 
 export const apiClient = axios.create({
@@ -20,9 +20,11 @@ apiClient.interceptors.request.use(
 
   async config => {
 
+    const generation = sessionGeneration();
     const token =
       await getToken();
 
+    if (generation !== sessionGeneration()) throw new Error('Account changed');
     if (token) {
 
       config.headers.Authorization =

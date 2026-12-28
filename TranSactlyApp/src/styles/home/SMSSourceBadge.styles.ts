@@ -5,13 +5,13 @@ const styles = StyleSheet.create({
   smsBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
     marginTop: Space.sm,
-    paddingHorizontal: Space.sm,
-    paddingVertical: 4,
+    paddingHorizontal: Space.sm + 2,
+    paddingVertical: 3,
     borderRadius: Radius.full,
     backgroundColor: Colors.bgElevated,
-    borderWidth: 0.5,
+    borderWidth: 1,
     borderColor: Colors.border,
     alignSelf: 'flex-start',
   },
@@ -19,7 +19,8 @@ const styles = StyleSheet.create({
     ...Font.labelS,
     fontSize: 9,
     color: Colors.textMuted,
-    fontWeight: '500',
+    fontWeight: '600',
+    letterSpacing: 0.5,
   },
 });
 

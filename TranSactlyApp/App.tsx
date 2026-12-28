@@ -2,16 +2,29 @@ import React from 'react';
 import { StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
-import { Colors } from './src/theme';
-import { TransactionProvider } from './src/context/TransactionContext';
+import { ThemeProvider, useTheme } from './src/context/ThemeContext';
+
+const AppContent: React.FC = () => {
+  const { theme } = useTheme();
+
+  return (
+    <>
+      <StatusBar
+        barStyle={theme.statusBarStyle}
+        backgroundColor={theme.bg}
+        translucent={false}
+      />
+      <AppNavigator />
+    </>
+  );
+};
 
 const App: React.FC = () => {
   return (
     <SafeAreaProvider>
-      <TransactionProvider>
-        <StatusBar barStyle="light-content" backgroundColor={Colors.bg} />
-        <AppNavigator />
-      </TransactionProvider>
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 };

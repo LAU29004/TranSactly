@@ -2,19 +2,12 @@ import EncryptedStorage from 'react-native-encrypted-storage';
 
 const TOKEN_KEY = 'jwt_token';
 
-export const saveToken = async (
-  token: string,
-) => {
-  try {
+let generation = 0;
+export const sessionGeneration = () => generation;
 
-    await EncryptedStorage.setItem(
-      TOKEN_KEY,
-      token,
-    );
-
-  } catch (error) {
-
-  }
+export const saveToken = async (token: string) => {
+  generation++;
+  await EncryptedStorage.setItem(TOKEN_KEY, token);
 };
 
 export const getToken = async () => {
@@ -31,13 +24,8 @@ export const getToken = async () => {
 };
 
 export const clearToken = async () => {
-  try {
-
-    await EncryptedStorage.removeItem(
-      TOKEN_KEY,
-    );
-
-  } catch (error) {
-
+  generation++;
+  if (await EncryptedStorage.getItem(TOKEN_KEY)) {
+    await EncryptedStorage.removeItem(TOKEN_KEY);
   }
 };

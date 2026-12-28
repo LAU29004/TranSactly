@@ -8,40 +8,39 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { BarChart } from 'react-native-gifted-charts';
 import { EarningData } from '../../utils/dashboardCalculations';
+import { useTheme } from '../../context/ThemeContext';
 
 const { width: SCREEN_W } = Dimensions.get('window');
 
 // ── Design Tokens ──────────────────────────────────────────────────────────────
 const C = {
-  background:    '#0B0F17',
-  card:          '#141A23',
-  surface:       '#1E2636',
-  border:        '#1F2937',
-  borderLight:   '#374151',
+  background:    '#0A0E17',
+  card:          '#111724',
+  surface:       '#182030',
+  border:        '#1E293B',
+  borderLight:   '#334155',
 
   gold:          '#D4AF37',
-  goldLight:     '#F0D060',
-  goldMuted:     '#D4AF3733',
-  purple:        '#8B5CF6',
-  purpleMuted:   '#8B5CF620',
+  goldLight:     '#F3E5AB',
+  goldMuted:     'rgba(212, 175, 55, 0.12)',
 
   success:       '#10B981',
-  successMuted:  '#10B98120',
-  danger:        '#EF4444',
-  dangerMuted:   '#EF444420',
+  successMuted:  'rgba(16, 185, 129, 0.12)',
+  danger:        '#F43F5E',
+  dangerMuted:   'rgba(244, 63, 94, 0.12)',
 
-  textPrimary:   '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textMuted:     '#4B5563',
+  textPrimary:   '#F8FAFC',
+  textSecondary: '#94A3B8',
+  textMuted:     '#64748B',
 
-  // Chart-specific: two clearly distinct bars from the token set
-  barEarnings:   '#D4AF37',   // gold  — income is "positive / warm"
-  barEarningsGrad: '#F0D060', // gold-light gradient tip
-  barSpending:   '#8B5CF6',   // purple — spending is "cost / cool"
-  barSpendingGrad: '#A78BFA', // purple-300 gradient tip
+  // Chart-specific: emerald for income, champagne gold for spending
+  barEarnings:   '#10B981',   // emerald — income
+  barEarningsGrad: '#34D399', // emerald gradient tip
+  barSpending:   '#D4AF37',   // champagne gold — spending
+  barSpendingGrad: '#F3E5AB', // gold gradient tip
 
   // Axis rule
-  rule:          '#1F293780',
+  rule:          '#1E293B',
 };
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
@@ -59,6 +58,7 @@ interface EarningVsSpendingCardProps {
 
 // ── Component ──────────────────────────────────────────────────────────────────
 const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) => {
+  const { theme } = useTheme();
   const [activeBar, setActiveBar] = useState<{
     index:  number;
     value:  number;
@@ -72,8 +72,8 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
       data.flatMap((item, i) => [
         {
           value:         item.earnings,
-          frontColor:    C.barEarnings,
-          gradientColor: C.barEarningsGrad,
+          frontColor:    theme.barEarnings,
+          gradientColor: theme.barEarnings + '99',
           showGradient:  true,
           label:         item.month,
           spacing:       6,
@@ -87,8 +87,8 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
         },
         {
           value:         item.spending,
-          frontColor:    C.barSpending,
-          gradientColor: C.barSpendingGrad,
+          frontColor:    theme.barSpending,
+          gradientColor: theme.barSpending + '99',
           showGradient:  true,
           spacing:       18,
           onPress: () =>
@@ -128,13 +128,13 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
   // ── Empty state ──────────────────────────────────────────────────────────
   if (data.length === 0) {
     return (
-      <View style={s.card}>
+      <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
         <View style={s.header}>
           <View style={s.titleRow}>
             <View style={s.titleAccent} />
             <Text style={s.headerTitle}>EARNINGS VS SPENDING</Text>
           </View>
-          <MaterialCommunityIcons name="chart-bar" size={15} color={C.gold} />
+          <MaterialCommunityIcons name="chart-bar" size={15} color={theme.gold} />
         </View>
 
         <View style={s.emptyWrap}>
@@ -145,7 +145,7 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
             <MaterialCommunityIcons
               name="chart-bar-stacked"
               size={36}
-              color={C.gold}
+              color={theme.gold}
             />
           </View>
           <Text style={s.emptyTitle}>No Data Yet</Text>
@@ -159,7 +159,7 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
 
   // ── Main render ──────────────────────────────────────────────────────────
   return (
-    <View style={s.card}>
+    <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
 
       {/* ── Header ── */}
       <View style={s.header}>
@@ -167,7 +167,7 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
           <View style={s.titleAccent} />
           <Text style={s.headerTitle}>EARNINGS VS SPENDING</Text>
         </View>
-        <MaterialCommunityIcons name="chart-bar" size={15} color={C.gold} />
+        <MaterialCommunityIcons name="chart-bar" size={15} color={theme.gold} />
       </View>
 
       {/* ── Three summary pills ── */}
@@ -282,13 +282,13 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
           spacing={6}
           roundedTop
           hideRules={false}
-          rulesColor={C.rule}
+          rulesColor={theme.borderLight}
           rulesType="dashed"
           dashWidth={4}
           dashGap={6}
           yAxisThickness={0}
           xAxisThickness={1}
-          xAxisColor={C.borderLight}
+          xAxisColor={theme.border}
           noOfSections={4}
           maxValue={maxVal * 1.25}
           yAxisTextStyle={s.axisText}

@@ -6,21 +6,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Space.sm,
     marginBottom: Space.lg,
-    marginTop: Space.md,
+    marginTop: Space.sm,
   },
   periodBtn: {
     flex: 1,
     paddingVertical: Space.sm,
     borderRadius: Radius.md,
     backgroundColor: Colors.bgElevated,
-    borderWidth: 0.5,
+    borderWidth: 1,
     borderColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  periodBtnActive: { backgroundColor: Colors.gold, borderColor: Colors.gold },
-  periodBtnText: { ...Font.labelS, fontSize: 10, color: Colors.textSecondary },
-  periodBtnTextActive: { color: Colors.textInverse },
+  periodBtnActive: {
+    backgroundColor: Colors.gold,
+    borderColor: Colors.gold,
+  },
+  periodBtnText: {
+    ...Font.labelS,
+    fontSize: 10,
+    color: Colors.textSecondary,
+    fontWeight: '600',
+  },
+  periodBtnTextActive: {
+    color: Colors.textInverse,
+    fontWeight: '700',
+  },
 });
 
 export default styles;

@@ -1,8 +1,5 @@
-import { StyleSheet, Dimensions } from 'react-native';
-import { Colors, Space, Font } from '../../theme';
-
-const { width: SCREEN_W } = Dimensions.get('window');
-const CARD_WIDTH = SCREEN_W * 0.75;
+import { StyleSheet } from 'react-native';
+import { Colors, Space, Radius, Font } from '../../theme';
 
 const styles = StyleSheet.create({
   sectionHeader: {
@@ -17,12 +14,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Space.sm,
   },
-  sectionTitle: { ...Font.labelS, color: Colors.textMuted },
-  sectionAction: { ...Font.labelS, color: Colors.gold },
+  sectionTitle: {
+    ...Font.labelM,
+    color: Colors.textSecondary,
+  },
+  sectionAction: {
+    ...Font.labelS,
+    color: Colors.gold,
+  },
   insightScroll: {
     paddingRight: Space.sm,
     gap: Space.sm,
-    marginBottom: Space.md,
+    marginBottom: Space.sm,
   },
 });
 

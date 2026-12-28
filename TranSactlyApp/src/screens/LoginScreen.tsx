@@ -10,13 +10,14 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { Colors, Space, Radius, Font } from '../theme';
+import { Colors, Space, Radius, Font, Shadow } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import GoogleSignin from '../services/auth/googleAuth';
 import { loginWithGoogle } from '../services/api/authApi';
 import { Button } from 'react-native';
 import { saveToken } from '../services/auth/authStorage';
 import { saveUser } from '../services/auth/userStorage';
-import { getToken } from '../services/auth/authStorage';
+import { clearToken } from '../services/auth/authStorage';
 const { height } = Dimensions.get('window');
 
 type RootStackParamList = {
@@ -24,6 +25,7 @@ type RootStackParamList = {
   MainTabs: undefined;
 };
 const LoginScreen: React.FC = () => {
+  const { theme } = useTheme();
   const testGoogleLogin = async () => {
     try {
       await GoogleSignin.hasPlayServices();
@@ -41,7 +43,7 @@ const LoginScreen: React.FC = () => {
 
       const response = await loginWithGoogle(idToken);
 
-      await saveToken(response.access_token);
+      await clearToken();
 
       await saveUser({
         id: response.user_id,
@@ -50,7 +52,7 @@ const LoginScreen: React.FC = () => {
         photo: result.data.user.photo,
       });
 
-      const token = await getToken();
+      await saveToken(response.access_token);
 
       navigation.replace('MainTabs');
     } catch (error) {
@@ -58,8 +60,8 @@ const LoginScreen: React.FC = () => {
   };
   const navigation = useNavigation<any>();
   return (
-    <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.bg} />
+    <SafeAreaView style={[styles.safe, { backgroundColor: theme.bg }]}>
+      <StatusBar barStyle={theme.statusBarStyle} backgroundColor={theme.bg} />
 
       <View style={styles.container}>
         {/* Top wordmark */}
@@ -83,14 +85,14 @@ const LoginScreen: React.FC = () => {
             </View>
           </View>
 
-          <Text style={styles.appName}>
-            cent<Text style={styles.appNameAccent}>Fluence</Text>
+          <Text style={[styles.appName, { color: theme.textPrimary }]}>
+            Tran<Text style={[styles.appNameAccent, { color: theme.gold }]}>Sactly</Text>
           </Text>
           <Text style={styles.tagline}>Understand your money effortlessly</Text>
         </View>
 
         {/* Auth card */}
-        <View style={styles.card}>
+        <View style={[styles.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
           <View style={styles.cardTopRow}>
             <View style={styles.privateBadge}>
               <Text style={styles.privateBadgeText}>PRIVATE ACCESS</Text>

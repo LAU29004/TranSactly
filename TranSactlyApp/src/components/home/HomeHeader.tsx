@@ -10,43 +10,32 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { getUser } from '../../services/auth/userStorage';
 import { DashboardStats } from '../../utils/dashboardCalculations';
-import AIPulseDot from './AIPulseDot';
-import MiniSparkBar from './MiniSparkBar';
 import SMSSourceBadge from './SMSSourceBadge';
+import { useTheme } from '../../context/ThemeContext';
+import { Space, Radius, Font, Shadow } from '../../theme';
 
-// ── Design Tokens ──────────────────────────────────────────────────────────────
-const C = {
-  background: '#0B0F17',
-  card: '#141A23',
-  surface: '#1E2636',
-  border: '#1F2937',
-  borderLight: '#374151',
+const clamp = (v: number, min = 0, max = 100): number =>
+  Math.min(max, Math.max(min, Number.isFinite(v) ? v : 0));
 
-  gold: '#D4AF37',
-  goldLight: '#F0D060',
-  goldMuted: '#D4AF3733',
-  purple: '#8B5CF6',
-  purpleMuted: '#8B5CF620',
-
-  success: '#10B981',
-  successMuted: '#10B98120',
-  danger: '#EF4444',
-  dangerMuted: '#EF444420',
-
-  textPrimary: '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textMuted: '#4B5563',
+/** ₹1.2L, ₹45K, ₹2.3Cr for tight spaces */
+const formatCompactINR = (value: number): string => {
+  const n = Number.isFinite(value) ? value : 0;
+  const abs = Math.abs(n);
+  const sign = n < 0 ? '-' : '';
+  const trim = (x: number) => x.toFixed(1).replace(/\.0$/, '');
+  if (abs >= 1e7) return `${sign}₹${trim(abs / 1e7)}Cr`;
+  if (abs >= 1e5) return `${sign}₹${trim(abs / 1e5)}L`;
+  if (abs >= 1e3) return `${sign}₹${trim(abs / 1e3)}K`;
+  return `${sign}₹${Math.round(abs)}`;
 };
 
-// ── Spark bar heights — unchanged from original ────────────────────────────────
-const SPARK_HEIGHTS = [18, 28, 22, 36, 30, 42, 34];
+const SAVINGS_TARGET = 30;
 
-// ── Greeting helper ────────────────────────────────────────────────────────────
 function getGreeting(): string {
   const h = new Date().getHours();
-  if (h < 12) return 'Good Morning';
-  if (h < 17) return 'Good Afternoon';
-  return 'Good Evening';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  return 'Good evening';
 }
 
 function formatFullDate(): string {
@@ -57,534 +46,320 @@ function formatFullDate(): string {
   });
 }
 
-// ── Props — unchanged ──────────────────────────────────────────────────────────
 interface HomeHeaderProps {
   dashboardStats: DashboardStats;
   homeData?: any;
   heroFade: Animated.Value;
   heroSlide: Animated.Value;
   onExportExcel: () => void;
-}
-// ── Stat item definition ───────────────────────────────────────────────────────
-interface StatItem {
-  label: string;
-  value: string;
-  icon: string;
-  color: string;
-  colorBg: string;
+  /** e.g. "in the last month" */
+  periodLabel?: string;
 }
 
-// ── Component ──────────────────────────────────────────────────────────────────
 const HomeHeader: React.FC<HomeHeaderProps> = ({
   dashboardStats,
   homeData,
   heroFade,
   heroSlide,
   onExportExcel,
+  periodLabel = 'in the last month',
 }) => {
   const [user, setUser] = useState<any>(null);
-  // Format the spending number — split into integer and decimal parts
-  const totalSpending = homeData?.totalExpenses ?? dashboardStats.spending;
+  const { theme, isDark, toggleTheme } = useTheme();
 
-  const spendingFixed = totalSpending.toFixed(2);
-  const [intPart, decPart] = spendingFixed.split('.');
+  useEffect(() => {
+    let alive = true;
+    getUser().then(data => alive && setUser(data));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const income = homeData?.totalIncome ?? dashboardStats.income ?? 0;
+  const spending = homeData?.totalExpenses ?? dashboardStats.spending ?? 0;
+  const savings = homeData?.totalSavings ?? dashboardStats.savings ?? 0;
+
+  const [intPart, decPart] = Number(spending).toFixed(2).split('.');
   const intFormatted = Number(intPart).toLocaleString('en-IN');
 
-  const savingsRate = homeData?.totalIncome
-    ? (homeData.totalSavings / homeData.totalIncome) * 100
-    : dashboardStats.savingsRate;
+  const savingsRate = income > 0 ? (savings / income) * 100 : 0;
+  const hasIncome = income > 0;
+  const healthy = savingsRate >= SAVINGS_TARGET;
 
-  const savingsHealthy = savingsRate >= 30;
+  const spentPct = hasIncome ? clamp((spending / income) * 100) : 0;
+  const savedPct = hasIncome ? clamp((savings / income) * 100) : 0;
 
-  const stats: StatItem[] = [
-    {
-      label: 'INCOME',
-      value: `₹${(
-        (homeData?.totalIncome ?? dashboardStats.income) / 1000
-      ).toFixed(0)}K`,
-      icon: 'cash-multiple',
-      color: C.success,
-      colorBg: C.successMuted,
-    },
-    {
-      label: 'SAVINGS',
-      value: `₹${(
-        (homeData?.totalSavings ?? dashboardStats.savings) / 1000
-      ).toFixed(1)}K`,
-      icon: 'piggy-bank-outline',
-      color: C.gold,
-      colorBg: C.goldMuted,
-    },
-    {
-      label: 'TXN COUNT',
-      value: `${
-        homeData?.recentTransactions?.length ?? dashboardStats.transactionCount
-      }`,
-      icon: 'swap-horizontal',
-      color: C.purple,
-      colorBg: C.purpleMuted,
-    },
-  ];
-  useEffect(() => {
-    const loadUser = async () => {
-      const data = await getUser();
+  const healthText = !hasIncome
+    ? 'No income recorded yet'
+    : savings < 0
+    ? 'Spending is above income'
+    : healthy
+    ? `Saving ${savingsRate.toFixed(0)}% of income`
+    : `Saving ${savingsRate.toFixed(0)}%, below your ${SAVINGS_TARGET}% goal`;
 
-      setUser(data);
-    };
+  const healthDot = !hasIncome
+    ? theme.heroTextMuted
+    : savings < 0
+    ? theme.heroAlert
+    : healthy
+    ? theme.heroSaved
+    : theme.heroWarn;
 
-    loadUser();
-  }, []);
+  const initial = (user?.name?.charAt(0) || 'U').toUpperCase();
+  const firstName = user?.name?.split(' ')[0];
+
   return (
     <>
-      {/* ── Top Bar ─────────────────────────────────────────────────────────── */}
+      {/* Top bar */}
       <View style={s.topBar}>
-        {/* Left: avatar + AI pill */}
         <View style={s.topLeft}>
-          <View style={s.avatarWrap}>
-            <View style={s.avatar}>
-              <Image
-                source={{
-                  uri: user?.photo,
-                }}
-                style={s.avatar}
-              />
-            </View>
-            {/* Online dot */}
-            <View style={s.avatarOnline} />
+          <View style={[s.avatar, { backgroundColor: theme.accentMuted }]}>
+            {user?.photo ? (
+              <Image source={{ uri: user.photo }} style={s.avatarImg} />
+            ) : (
+              <Text style={[s.avatarInitial, { color: theme.accent }]}>
+                {initial}
+              </Text>
+            )}
           </View>
 
-          <View style={s.aiPill}>
-            <AIPulseDot />
-            <Text style={s.aiPillText}>AI PROTECTED</Text>
-          </View>
-        </View>
-
-        {/* Right: date chip */}
-        <View style={s.dateChip}>
-          <MaterialCommunityIcons
-            name="calendar-month-outline"
-            size={11}
-            color={C.gold}
-          />
-          <Text style={s.dateText}>{formatFullDate()}</Text>
-        </View>
-      </View>
-
-      {/* ── Greeting Block ──────────────────────────────────────────────────── */}
-      <View style={s.greetingBlock}>
-        <Text style={s.greetingSub}>{getGreeting().toUpperCase()}</Text>
-        <Text style={s.greetingName}>
-          Hello, {user?.name?.split(' ')[0] ?? 'User'} 👋{' '}
-        </Text>
-        <Text style={s.greetingDesc}>Your financial intelligence overview</Text>
-      </View>
-
-      {/* ── Hero Card ───────────────────────────────────────────────────────── */}
-      <Animated.View
-        style={[
-          s.heroCard,
-          { opacity: heroFade, transform: [{ translateY: heroSlide }] },
-        ]}
-      >
-        {/* Decorative glow blobs */}
-        <View style={s.glowTopRight} />
-        <View style={s.glowBottomLeft} />
-
-        {/* ── Card header row ── */}
-        <View style={s.cardHeaderRow}>
-          <View>
-            <Text style={s.heroLabel}>TOTAL MONTHLY SPENDING</Text>
-          </View>
-          {/* Health badge */}
-          <View
-            style={[
-              s.healthBadge,
-              {
-                backgroundColor: savingsHealthy
-                  ? C.successMuted
-                  : C.dangerMuted,
-                borderColor: savingsHealthy
-                  ? C.success + '40'
-                  : C.danger + '40',
-              },
-            ]}
-          >
-            <View
-              style={[
-                s.healthDot,
-                { backgroundColor: savingsHealthy ? C.success : C.danger },
-              ]}
-            />
+          <View style={s.greetingCol}>
+            <Text style={[s.date, { color: theme.textMuted }]}>
+              {formatFullDate()}
+            </Text>
             <Text
-              style={[
-                s.healthText,
-                { color: savingsHealthy ? C.success : C.danger },
-              ]}
+              style={[s.greeting, { color: theme.textPrimary }]}
+              numberOfLines={1}
             >
-              {savingsHealthy ? 'On Track' : 'Review Spend'}
+              {getGreeting()}
+              {firstName ? `, ${firstName}` : ''}
             </Text>
           </View>
         </View>
+
         <TouchableOpacity
-          style={s.exportButton}
-          onPress={onExportExcel}
-          activeOpacity={0.8}
+          style={[
+            s.iconButton,
+            { backgroundColor: theme.bgCard, borderColor: theme.border },
+          ]}
+          onPress={toggleTheme}
+          activeOpacity={0.7}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={
+            isDark ? 'Switch to light theme' : 'Switch to dark theme'
+          }
         >
-          <MaterialCommunityIcons name="file-excel" size={14} color={C.gold} />
-
-          <Text style={s.exportText}>EXPORT</Text>
-        </TouchableOpacity>
-        {/* ── Big spending number ── */}
-        <View style={s.amountRow}>
-          <Text style={s.currencySymbol}>₹</Text>
-          <Text style={s.amountInt}>{intFormatted}</Text>
-          <Text style={s.amountDec}>.{decPart}</Text>
-        </View>
-
-        {/* Savings rate caption */}
-        <View style={s.savingsCaption}>
           <MaterialCommunityIcons
-            name={savingsHealthy ? 'trending-up' : 'trending-down'}
-            size={12}
-            color={savingsHealthy ? C.success : C.danger}
+            name={isDark ? 'weather-sunny' : 'weather-night'}
+            size={18}
+            color={theme.textSecondary}
           />
-          <Text
-            style={[
-              s.savingsCaptionText,
-              { color: savingsHealthy ? C.success : C.danger },
-            ]}
-          >
-            {savingsRate.toFixed(0)}% savings rate
-            {savingsHealthy ? ' · healthy' : ' · needs improvement'}
+        </TouchableOpacity>
+      </View>
+
+      {/* Hero: the one bold element on the screen */}
+      <Animated.View
+        style={[
+          s.hero,
+          { backgroundColor: theme.heroBg },
+          isDark ? Shadow.gold : Shadow.soft,
+          { opacity: heroFade, transform: [{ translateY: heroSlide }] },
+        ]}
+      >
+        <Text style={[s.heroLabel, { color: theme.heroTextMuted }]}>
+          Spent {periodLabel}
+        </Text>
+
+        <View style={s.amountRow}>
+          <Text style={[s.currency, { color: theme.heroTextMuted }]}>₹</Text>
+          <Text style={[s.amountInt, { color: theme.heroText }]}>
+            {intFormatted}
+          </Text>
+          <Text style={[s.amountDec, { color: theme.heroTextMuted }]}>
+            .{decPart}
           </Text>
         </View>
 
-        {/* ── Divider ── */}
-        <View style={s.divider} />
-
-        {/* ── Three stat pills ── */}
-        <View style={s.statRow}>
-          {stats.map((stat, i) => (
-            <React.Fragment key={stat.label}>
-              <View style={s.statItem}>
-                <View style={[s.statIcon, { backgroundColor: stat.colorBg }]}>
-                  <MaterialCommunityIcons
-                    name={stat.icon}
-                    size={14}
-                    color={stat.color}
-                  />
-                </View>
-                <Text style={s.statLabel}>{stat.label}</Text>
-                <Text style={[s.statValue, { color: stat.color }]}>
-                  {stat.value}
-                </Text>
-              </View>
-              {i < stats.length - 1 && <View style={s.statSeparator} />}
-            </React.Fragment>
-          ))}
+        <View style={[s.healthPill, { backgroundColor: theme.heroPill }]}>
+          <View style={[s.healthDot, { backgroundColor: healthDot }]} />
+          <Text style={[s.healthText, { color: theme.heroText }]}>
+            {healthText}
+          </Text>
         </View>
 
-        {/* ── Spark bar ── */}
-        <MiniSparkBar heights={SPARK_HEIGHTS} activeIndex={6} />
+        {hasIncome && (
+          <View style={s.barBlock}>
+            <View style={[s.track, { backgroundColor: theme.heroTrack }]}>
+              <View
+                style={[
+                  s.segment,
+                  { width: `${spentPct}%`, backgroundColor: theme.heroText },
+                ]}
+              />
+              {savedPct > 0 && (
+                <View
+                  style={[
+                    s.segment,
+                    {
+                      width: `${savedPct}%`,
+                      marginLeft: 2,
+                      backgroundColor: theme.heroSaved,
+                    },
+                  ]}
+                />
+              )}
+            </View>
 
-        {/* ── SMS source badge ── */}
-        <SMSSourceBadge />
+            <View style={s.barLegend}>
+              <View>
+                <Text style={[s.legendLabel, { color: theme.heroTextMuted }]}>
+                  Income
+                </Text>
+                <Text style={[s.legendValue, { color: theme.heroText }]}>
+                  {formatCompactINR(income)}
+                </Text>
+              </View>
+              <View style={s.legendRight}>
+                <Text style={[s.legendLabel, { color: theme.heroTextMuted }]}>
+                  Saved
+                </Text>
+                <Text style={[s.legendValue, { color: theme.heroSaved }]}>
+                  {formatCompactINR(savings)}
+                </Text>
+              </View>
+            </View>
+          </View>
+        )}
       </Animated.View>
+
+      {/* Source + export live on the page, not inside the hero */}
+      <View style={s.metaRow}>
+        <SMSSourceBadge />
+        <TouchableOpacity
+          style={[
+            s.exportButton,
+            { backgroundColor: theme.accentMuted, borderColor: theme.accentBorder },
+          ]}
+          onPress={onExportExcel}
+          activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Export transactions to Excel"
+        >
+          <MaterialCommunityIcons
+            name="file-excel-outline"
+            size={16}
+            color={theme.accent}
+          />
+          <Text style={[s.exportText, { color: theme.accent }]}>Export</Text>
+        </TouchableOpacity>
+      </View>
     </>
   );
 };
 
 export default HomeHeader;
 
-// ── Styles ─────────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
-  // ── Top bar ──
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingTop: 16,
-    paddingBottom: 4,
+    paddingHorizontal: Space.lg,
+    paddingTop: Space.lg,
+    paddingBottom: Space.lg,
   },
   topLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-  },
-
-  // Avatar
-  avatarWrap: {
-    position: 'relative',
+    flex: 1,
+    gap: Space.md,
   },
   avatar: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: C.goldMuted,
-    borderWidth: 1.5,
-    borderColor: C.gold,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  avatarText: {
-    color: C.gold,
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: 0.5,
-  },
-  avatarOnline: {
-    position: 'absolute',
-    bottom: 1,
-    right: 1,
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: C.success,
-    borderWidth: 1.5,
-    borderColor: C.background,
-  },
-
-  // AI protected pill
-  aiPill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: C.purpleMuted,
-    borderRadius: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderWidth: 1,
-    borderColor: C.purple + '40',
-  },
-  aiPillText: {
-    color: C.purple,
-    fontSize: 9,
-    fontWeight: '800',
-    letterSpacing: 1.5,
-  },
-
-  // Date chip
-  dateChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: C.goldMuted,
-    borderRadius: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderWidth: 1,
-    borderColor: C.gold + '30',
-  },
-  dateText: {
-    color: C.gold,
-    fontSize: 10,
-    fontWeight: '600',
-  },
-
-  // ── Greeting ──
-  greetingBlock: {
-    paddingHorizontal: 20,
-    paddingTop: 20,
-    paddingBottom: 12,
-    gap: 4,
-  },
-  greetingSub: {
-    color: C.gold,
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 2.5,
-  },
-  greetingName: {
-    color: C.textPrimary,
-    fontSize: 26,
-    fontWeight: '800',
-    letterSpacing: -0.5,
-    lineHeight: 32,
-  },
-  greetingDesc: {
-    color: C.textSecondary,
-    fontSize: 13,
-    fontWeight: '400',
-    marginTop: 2,
-  },
-
-  // ── Hero card ──
-  heroCard: {
-    backgroundColor: C.card,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: C.border,
-    marginHorizontal: 16,
-    padding: 22,
     overflow: 'hidden',
-    position: 'relative',
-    shadowColor: C.gold,
-    shadowOpacity: 0.06,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 6,
   },
-
-  // Glow blobs
-  glowTopRight: {
-    position: 'absolute',
-    top: -30,
-    right: -20,
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    backgroundColor: C.gold + '0C',
-  },
-  glowBottomLeft: {
-    position: 'absolute',
-    bottom: -20,
-    left: 10,
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: C.purple + '10',
-  },
-
-  // Card header row
-  cardHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 14,
-  },
-  heroLabel: {
-    color: C.gold,
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 2,
-  },
-  healthBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
+  avatarImg: { width: '100%', height: '100%' },
+  avatarInitial: { fontSize: 17, fontWeight: '700' },
+  greetingCol: { flex: 1, gap: 2 },
+  date: { ...Font.caption },
+  greeting: { ...Font.displayM },
+  iconButton: {
+    width: 40,
+    height: 40,
     borderRadius: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
     borderWidth: 1,
-  },
-  healthDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-  },
-  healthText: {
-    fontSize: 10,
-    fontWeight: '700',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: Space.md,
   },
 
-  // Amount
+  hero: {
+    marginHorizontal: Space.lg,
+    borderRadius: Radius.xxl,
+    padding: Space.xxl,
+    overflow: 'hidden',
+  },
+  heroLabel: { ...Font.labelL },
   amountRow: {
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    marginBottom: 8,
+    alignItems: 'baseline',
+    marginTop: Space.sm,
+    marginBottom: Space.lg,
   },
-  currencySymbol: {
-    color: C.textSecondary,
-    fontSize: 22,
-    fontWeight: '700',
-    lineHeight: 50,
-    marginRight: 2,
-  },
-  amountInt: {
-    color: C.textPrimary,
-    fontSize: 44,
-    fontWeight: '900',
-    letterSpacing: -2,
-    lineHeight: 52,
-  },
-  amountDec: {
-    color: C.textMuted,
-    fontSize: 18,
-    fontWeight: '600',
-    lineHeight: 36,
-    marginLeft: 1,
-    marginBottom: 4,
-  },
+  currency: { fontSize: 24, fontWeight: '500', marginRight: 4 },
+  amountInt: { ...Font.numXL, fontSize: 44, ...Font.tabular },
+  amountDec: { fontSize: 22, fontWeight: '500', ...Font.tabular },
 
-  // Savings caption
-  savingsCaption: {
+  healthPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    marginBottom: 20,
+    alignSelf: 'flex-start',
+    gap: 8,
+    borderRadius: Radius.full,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
   },
-  savingsCaptionText: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
+  healthDot: { width: 7, height: 7, borderRadius: 3.5 },
+  healthText: { ...Font.caption, flexShrink: 1 },
 
-  // Divider
-  divider: {
-    height: 1,
-    backgroundColor: C.border,
-    marginBottom: 18,
+  barBlock: { marginTop: Space.xxl },
+  track: {
+    height: 8,
+    borderRadius: 4,
+    flexDirection: 'row',
+    overflow: 'hidden',
   },
+  segment: { height: '100%', borderRadius: 4 },
+  barLegend: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: Space.md,
+  },
+  legendRight: { alignItems: 'flex-end' },
+  legendLabel: { ...Font.caption },
+  legendValue: { ...Font.displayS, ...Font.tabular, marginTop: 2 },
 
-  // Stat row
-  statRow: {
+  metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 18,
-  },
-  statItem: {
-    flex: 1,
-    alignItems: 'center',
-    gap: 5,
-  },
-  statSeparator: {
-    width: 1,
-    height: 40,
-    backgroundColor: C.border,
-  },
-  statIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  statLabel: {
-    color: C.textMuted,
-    fontSize: 8,
-    fontWeight: '700',
-    letterSpacing: 1.2,
-  },
-  statValue: {
-    fontSize: 14,
-    fontWeight: '800',
-    letterSpacing: -0.3,
+    paddingHorizontal: Space.lg,
+    paddingTop: Space.md,
+    paddingBottom: Space.xs,
   },
   exportButton: {
     flexDirection: 'row',
     alignItems: 'center',
-
-    gap: 5,
-
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-
-    borderRadius: 18,
-
-    backgroundColor: C.goldMuted,
-
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: Radius.full,
     borderWidth: 1,
-    borderColor: C.gold + '40',
   },
-
-  exportText: {
-    color: C.gold,
-
-    fontSize: 10,
-
-    fontWeight: '800',
-
-    letterSpacing: 1,
-  },
+  exportText: { ...Font.labelL, fontWeight: '600' },
 });

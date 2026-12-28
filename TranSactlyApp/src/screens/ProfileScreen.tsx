@@ -16,59 +16,48 @@ import { useNavigation } from '@react-navigation/native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { getUser } from '../services/auth/userStorage';
 import { logout } from '../services/auth/logout';
-// ── Design Tokens ──────────────────────────────────────────────────────────────
-const C = {
-  background:    '#0B0F17',
-  card:          '#141A23',
-  surface:       '#1E2636',
-  border:        '#1F2937',
-  borderLight:   '#374151',
+import { useTheme, ThemeMode } from '../context/ThemeContext';
+import { Space, Radius, Font, Shadow } from '../theme';
 
-  gold:          '#D4AF37',
-  goldMuted:     '#D4AF3733',
-  goldBorder:    '#D4AF3740',
-  purple:        '#8B5CF6',
-  purpleMuted:   '#8B5CF620',
-  success:       '#10B981',
-  successMuted:  '#10B98120',
-  danger:        '#EF4444',
-  dangerMuted:   '#EF444420',
-  info:          '#3B82F6',
-  infoMuted:     '#3B82F620',
-
-  textPrimary:   '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textMuted:     '#4B5563',
-  textInverse:   '#0B0F17',
-};
-
-// ── MenuCard ───────────────────────────────────────────────────────────────────
 interface MenuCardProps {
-  icon:    string;
-  color:   string;
+  icon: string;
+  color: string;
   colorBg: string;
-  title:   string;
-  sub?:    string;
+  title: string;
+  sub?: string;
   onPress?: () => void;
+  theme: any;
 }
 
-const MenuCard: React.FC<MenuCardProps> = ({ icon, color, colorBg, title, sub, onPress }) => (
-  <TouchableOpacity style={s.menuRow} onPress={onPress} activeOpacity={0.7}>
+const MenuCard: React.FC<MenuCardProps> = ({
+  icon,
+  color,
+  colorBg,
+  title,
+  sub,
+  onPress,
+  theme,
+}) => (
+  <TouchableOpacity
+    style={[s.menuRow, { borderBottomColor: theme.borderLight }]}
+    onPress={onPress}
+    activeOpacity={0.7}
+  >
     <View style={[s.menuIconBox, { backgroundColor: colorBg }]}>
       <MaterialCommunityIcons name={icon} size={19} color={color} />
     </View>
     <View style={s.menuContent}>
-      <Text style={s.menuTitle}>{title}</Text>
-      {sub ? <Text style={s.menuSub}>{sub}</Text> : null}
+      <Text style={[s.menuTitle, { color: theme.textPrimary }]}>{title}</Text>
+      {sub ? <Text style={[s.menuSub, { color: theme.textSecondary }]}>{sub}</Text> : null}
     </View>
-    <MaterialCommunityIcons name="chevron-right" size={18} color={C.textMuted} />
+    <MaterialCommunityIcons name="chevron-right" size={18} color={theme.textMuted} />
   </TouchableOpacity>
 );
 
-// ── Component ──────────────────────────────────────────────────────────────────
 const ProfileScreen: React.FC = () => {
-  const [user, setUser]            = useState<any>(null);
+  const [user, setUser] = useState<any>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const { theme, isDark, mode, setMode } = useTheme();
 
   const navigation = useNavigation<any>();
 
@@ -81,7 +70,7 @@ const ProfileScreen: React.FC = () => {
   }, []);
 
   const handleLogout = () =>
-    Alert.alert('Logout', 'Are you sure you want to logout?', [
+    Alert.alert('Logout', 'Are you sure you want to securely end your session?', [
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Logout',
@@ -101,300 +90,457 @@ const ProfileScreen: React.FC = () => {
 
   const initial = (user?.name?.charAt(0) || 'U').toUpperCase();
 
+  const themeOptions: { mode: ThemeMode; label: string; icon: string }[] = [
+    { mode: 'dark', label: 'Dark', icon: 'weather-night' },
+    { mode: 'light', label: 'Light', icon: 'white-balance-sunny' },
+    { mode: 'system', label: 'System', icon: 'cellphone-cog' },
+  ];
+
   return (
-    <SafeAreaView style={s.safe}>
-      <StatusBar barStyle="light-content" backgroundColor={C.background} />
+    <SafeAreaView style={[s.safe, { backgroundColor: theme.bg }]}>
+      <StatusBar barStyle={theme.statusBarStyle} backgroundColor={theme.bg} />
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
-
-        {/* ── Top bar ── */}
+        {/* ── Top Bar ── */}
         <View style={s.topBar}>
           <View style={s.brandRow}>
-            <View style={s.brandIcon}>
-              <MaterialCommunityIcons name="shimmer" size={15} color={C.gold} />
+            <View style={[s.brandIcon, { backgroundColor: theme.goldMuted, borderColor: theme.goldBorder }]}>
+              <MaterialCommunityIcons name="shield-check" size={16} color={theme.gold} />
             </View>
-            <Text style={s.brandName}>centfluence</Text>
+            <Text style={[s.brandName, { color: theme.textPrimary }]}>
+              Tran<Text style={{ color: theme.gold }}>Sactly</Text>
+            </Text>
           </View>
-          {/* <TouchableOpacity style={s.bellBtn} activeOpacity={0.8}>
-            <MaterialCommunityIcons name="bell-outline" size={17} color={C.gold} />
-          </TouchableOpacity> */}
+          <View style={[s.badgeVerified, { backgroundColor: theme.creditBg, borderColor: theme.borderGreen }]}>
+            <View style={[s.liveDot, { backgroundColor: theme.credit }]} />
+            <Text style={[s.badgeVerifiedText, { color: theme.credit }]}>SECURE</Text>
+          </View>
         </View>
 
-        {/* ── Profile hero ── */}
-        <View style={s.profileHero}>
-
-          {/* Decorative rings */}
-          <View style={[s.ring, s.ring3]} />
-          <View style={[s.ring, s.ring2]} />
-          <View style={[s.ring, s.ring1]} />
-
-          <View style={s.avatarRing}>
-            <View style={s.avatar}>
-              {user?.photo ? (
-                <Image source={{ uri: user.photo }} style={s.avatarImage} />
-              ) : (
-                <Text style={s.avatarInitials}>{initial}</Text>
-              )}
+        {/* ── Profile Hero Card ── */}
+        <View style={[s.profileHero, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+          <View style={s.heroContent}>
+            <View style={[s.avatarRing, { borderColor: theme.goldBorder }]}>
+              <View style={[s.avatar, { backgroundColor: theme.bgElevated }]}>
+                {user?.photo ? (
+                  <Image source={{ uri: user.photo }} style={s.avatarImage} />
+                ) : (
+                  <Text style={[s.avatarInitials, { color: theme.gold }]}>{initial}</Text>
+                )}
+              </View>
+              <View style={[s.verifiedBadge, { backgroundColor: theme.credit, borderColor: theme.bgCard }]}>
+                <MaterialCommunityIcons name="check" size={11} color="#FFFFFF" />
+              </View>
             </View>
-            <View style={s.verifiedBadge}>
-              <MaterialCommunityIcons name="check-bold" size={11} color={C.textInverse} />
+
+            <View style={s.profileMeta}>
+              <Text style={[s.profileName, { color: theme.textPrimary }]}>{user?.name || 'Authorized Member'}</Text>
+              {user?.email ? (
+                <View style={s.emailRow}>
+                  <MaterialCommunityIcons name="email-check-outline" size={13} color={theme.textMuted} />
+                  <Text style={[s.profileEmail, { color: theme.textSecondary }]} numberOfLines={1}>
+                    {user.email}
+                  </Text>
+                </View>
+              ) : null}
+              <View style={[s.tierPill, { backgroundColor: theme.goldMuted, borderColor: theme.goldBorder }]}>
+                <MaterialCommunityIcons name="crown-outline" size={12} color={theme.gold} />
+                <Text style={[s.tierText, { color: theme.gold }]}>SOVEREIGN PRIVATE LEDGER</Text>
+              </View>
             </View>
           </View>
-
-          <Text style={s.profileName}>{user?.name || 'User'}</Text>
-
-          {user?.email ? (
-            <View style={s.emailRow}>
-              <MaterialCommunityIcons name="email-outline" size={12} color={C.textMuted} />
-              <Text style={s.profileEmail}>{user.email}</Text>
-            </View>
-          ) : null}
-
-          {/* <TouchableOpacity style={s.editBtn} activeOpacity={0.75}>
-            <MaterialCommunityIcons name="pencil-outline" size={13} color={C.textSecondary} />
-            <Text style={s.editBtnText}>EDIT PROFILE</Text>
-          </TouchableOpacity> */}
         </View>
 
-        {/* ── Account section ── */}
-        {/* <Text style={s.sectionLabel}>ACCOUNT</Text>
-        <View style={s.listCard}>
-          <MenuCard
-            icon="shield-check-outline"
-            color={C.success}
-            colorBg={C.successMuted}
-            title="Security & Privacy"
-            sub="Password, biometrics, sessions"
-          />
-          <View style={s.listDivider} />
-          <MenuCard
-            icon="bell-ring-outline"
-            color={C.gold}
-            colorBg={C.goldMuted}
-            title="Notifications"
-            sub="Manage alerts and preferences"
-          />
-          <View style={s.listDivider} />
-          <MenuCard
-            icon="message-text-outline"
-            color={C.info}
-            colorBg={C.infoMuted}
-            title="SMS Permissions"
-            sub="Manage transaction data access"
-          />
-          <View style={s.listDivider} />
-          <MenuCard
-            icon="help-circle-outline"
-            color={C.purple}
-            colorBg={C.purpleMuted}
-            title="Help & Support"
-            sub="FAQs, contact us"
-          />
-        </View> */}
+        {/* ── Appearance / Theme Selector ── */}
+        <View style={s.sectionHeader}>
+          <Text style={[s.sectionTitle, { color: theme.textMuted }]}>APPEARANCE</Text>
+        </View>
+        <View style={[s.themeCard, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+          <View style={s.themeSelectorRow}>
+            {themeOptions.map(opt => {
+              const active = mode === opt.mode;
+              return (
+                <TouchableOpacity
+                  key={opt.mode}
+                  style={[
+                    s.themeBtn,
+                    active && [s.themeBtnActive, { backgroundColor: theme.goldMuted, borderColor: theme.goldBorder }],
+                  ]}
+                  onPress={() => setMode(opt.mode)}
+                  activeOpacity={0.8}
+                >
+                  <MaterialCommunityIcons
+                    name={opt.icon}
+                    size={18}
+                    color={active ? theme.gold : theme.textMuted}
+                  />
+                  <Text
+                    style={[
+                      s.themeBtnText,
+                      { color: active ? theme.gold : theme.textSecondary },
+                    ]}
+                  >
+                    {opt.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
 
-        {/* ── Logout ── */}
+        {/* ── Security & Privacy Ledger ── */}
+        <View style={s.sectionHeader}>
+          <Text style={[s.sectionTitle, { color: theme.textMuted }]}>PRIVACY & COMPLIANCE</Text>
+        </View>
+        <View style={[s.listCard, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+          <MenuCard
+            icon="shield-lock-outline"
+            color={theme.credit}
+            colorBg={theme.creditBg}
+            title="Edge-Device Sanitization"
+            sub="Raw SMS messages are sanitized locally on-device"
+            theme={theme}
+          />
+          <MenuCard
+            icon="database-lock-outline"
+            color={theme.gold}
+            colorBg={theme.goldMuted}
+            title="End-to-End Structured Storage"
+            sub="Only sanitized financial entities are persisted"
+            theme={theme}
+          />
+          <MenuCard
+            icon="key-variant"
+            color={theme.info}
+            colorBg={theme.infoMuted}
+            title="Encrypted Vault Storage"
+            sub="Auth tokens secured in hardware-backed keystore"
+            theme={theme}
+          />
+        </View>
+
+        {/* ── Logout Action ── */}
         <TouchableOpacity
-          style={s.logoutBtn}
+          style={[s.logoutBtn, { backgroundColor: theme.debitBg, borderColor: theme.border }]}
           onPress={handleLogout}
           activeOpacity={0.8}
           disabled={isLoggingOut}
         >
-          <MaterialCommunityIcons name="logout" size={16} color={C.danger} />
-          <Text style={s.logoutText}>LOGOUT</Text>
+          <MaterialCommunityIcons name="logout-variant" size={18} color={theme.debit} />
+          <Text style={[s.logoutText, { color: theme.debit }]}>SECURE LOGOUT</Text>
         </TouchableOpacity>
 
-        {/* ── Intelligence banner ── */}
-        <View style={s.banner}>
-          {/* Glow */}
-          <View style={s.bannerGlow} />
-
+        {/* ── Intelligence Live Banner ── */}
+        <View style={[s.banner, { backgroundColor: theme.bgSurface, borderColor: theme.border }]}>
           <View style={s.bannerTopRow}>
-            <View style={s.bannerLiveDot} />
-            <Text style={s.bannerLiveText}>centfluence INTELLIGENCE LIVE</Text>
+            <View style={[s.bannerLiveDot, { backgroundColor: theme.credit }]} />
+            <Text style={[s.bannerLiveText, { color: theme.textMuted }]}>TRANSACTLY AI ENGINE ACTIVE</Text>
           </View>
-          <Text style={s.bannerTitle}>Optimize your wealth</Text>
-          <Text style={s.bannerDesc}>
-            Our AI engine continues to analyze your transaction history while
-            you rest. Secure, private, and always ahead.
+          <Text style={[s.bannerTitle, { color: theme.textPrimary }]}>Private Wealth Intelligence</Text>
+          <Text style={[s.bannerDesc, { color: theme.textSecondary }]}>
+            Your financial telemetry is analyzed locally to categorize expenses and monitor anomalies while keeping full custody of your credentials.
           </Text>
-          <View style={s.bannerDivider} />
+          <View style={[s.bannerDivider, { backgroundColor: theme.border }]} />
           <View style={s.bannerFooterRow}>
-            <MaterialCommunityIcons name="lock-outline" size={11} color={C.textMuted} />
-            <Text style={s.bannerFooter}>End-to-end encrypted · On-device analysis</Text>
+            <MaterialCommunityIcons name="lock-check-outline" size={13} color={theme.credit} />
+            <Text style={[s.bannerFooter, { color: theme.textMuted }]}>
+              Zero Raw SMS Transmission • Fail-Closed Guarantee
+            </Text>
           </View>
         </View>
-
       </ScrollView>
 
-      {/* ── Logout loading overlay ── */}
+      {/* ── Logout Loading Overlay ── */}
       <Modal visible={isLoggingOut} transparent animationType="fade" statusBarTranslucent>
         <View style={s.overlayBackdrop}>
-          <View style={s.overlayCard}>
-            <View style={s.overlayIconRing}>
-              <ActivityIndicator size="large" color={C.gold} />
-            </View>
-            <Text style={s.overlayTitle}>Logging out…</Text>
-            <Text style={s.overlaySub}>Securely closing your session</Text>
+          <View style={[s.overlayCard, { backgroundColor: theme.bgElevated, borderColor: theme.border }]}>
+            <ActivityIndicator size="large" color={theme.gold} />
+            <Text style={[s.overlayTitle, { color: theme.textPrimary }]}>Securing Vault…</Text>
+            <Text style={[s.overlaySub, { color: theme.textSecondary }]}>Closing active session securely</Text>
           </View>
         </View>
       </Modal>
-
     </SafeAreaView>
   );
 };
 
 export default ProfileScreen;
 
-// ── Styles ─────────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
-  safe:   { flex: 1, backgroundColor: C.background },
-  scroll: { paddingHorizontal: 20, paddingBottom: 40 },
-
-  // ── Top bar ──
+  safe: {
+    flex: 1,
+  },
+  scroll: {
+    paddingHorizontal: Space.xl,
+    paddingBottom: 48,
+  },
   topBar: {
-    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    paddingVertical: 16,
-  },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  brandIcon: {
-    width: 28, height: 28, borderRadius: 9,
-    backgroundColor: C.goldMuted,
-    alignItems: 'center', justifyContent: 'center',
-  },
-  brandName: { fontSize: 15, fontWeight: '700', color: C.textPrimary, letterSpacing: 0.2 },
-  bellBtn: {
-    width: 38, height: 38, borderRadius: 12,
-    backgroundColor: C.card,
-    borderWidth: 1, borderColor: C.border,
-    alignItems: 'center', justifyContent: 'center',
-  },
-
-  // ── Profile hero ──
-  profileHero: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: 28,
-    gap: 8,
-    position: 'relative',
+    paddingVertical: Space.lg,
   },
-  ring: {
-    position: 'absolute', top: '12%',
-    borderRadius: 9999, borderWidth: 1,
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.sm,
   },
-  ring1: { width: 120, height: 120, borderColor: C.gold + '22' },
-  ring2: { width: 156, height: 156, borderColor: C.gold + '12' },
-  ring3: { width: 196, height: 196, borderColor: C.gold + '08' },
-
+  brandIcon: {
+    width: 32,
+    height: 32,
+    borderRadius: Radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+  },
+  brandName: {
+    ...Font.displayS,
+    fontWeight: '800',
+    letterSpacing: -0.4,
+  },
+  badgeVerified: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.xs,
+    paddingHorizontal: Space.md,
+    paddingVertical: Space.xs,
+    borderRadius: Radius.full,
+    borderWidth: 1,
+  },
+  liveDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  badgeVerifiedText: {
+    ...Font.labelS,
+    letterSpacing: 1.2,
+  },
+  profileHero: {
+    borderRadius: Radius.xl,
+    padding: Space.xl,
+    borderWidth: 1,
+    ...Shadow.sm,
+    marginBottom: Space.xl,
+  },
+  heroContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.lg,
+  },
   avatarRing: {
-    width: 104, height: 104, borderRadius: 52,
-    borderWidth: 2, borderColor: C.gold,
-    alignItems: 'center', justifyContent: 'center',
-    marginBottom: 10, zIndex: 1,
+    position: 'relative',
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    borderWidth: 2,
+    padding: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   avatar: {
-    width: 90, height: 90, borderRadius: 45,
-    backgroundColor: C.goldMuted,
-    alignItems: 'center', justifyContent: 'center',
+    width: 58,
+    height: 58,
+    borderRadius: 29,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
   },
-  avatarImage:    { width: 90, height: 90, borderRadius: 45 },
-  avatarInitials: { fontSize: 32, fontWeight: '800', color: C.gold },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
+  },
+  avatarInitials: {
+    fontSize: 24,
+    fontWeight: '800',
+  },
   verifiedBadge: {
-    position: 'absolute', bottom: 2, right: 2,
-    width: 26, height: 26, borderRadius: 13,
-    backgroundColor: C.gold,
-    alignItems: 'center', justifyContent: 'center',
-    borderWidth: 2, borderColor: C.background,
+    position: 'absolute',
+    bottom: -2,
+    right: -2,
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  profileMeta: {
+    flex: 1,
+    gap: 4,
   },
   profileName: {
-    fontSize: 22, fontWeight: '800', color: C.textPrimary,
-    letterSpacing: -0.3, zIndex: 1,
+    ...Font.displayS,
+    fontWeight: '700',
   },
-  emailRow: { flexDirection: 'row', alignItems: 'center', gap: 5, zIndex: 1 },
-  profileEmail: { fontSize: 12, color: C.textSecondary },
-  editBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 6,
-    borderWidth: 1, borderColor: C.border,
-    backgroundColor: C.card,
-    borderRadius: 9999,
-    paddingHorizontal: 18, paddingVertical: 9,
-    marginTop: 10, zIndex: 1,
+  emailRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.xs,
   },
-  editBtnText: { fontSize: 11, fontWeight: '700', color: C.textSecondary, letterSpacing: 1 },
-
-  // ── Section label ──
-  sectionLabel: {
-    fontSize: 11, fontWeight: '700', color: C.textMuted,
-    letterSpacing: 2, marginBottom: 10, marginTop: 6,
+  profileEmail: {
+    ...Font.bodyS,
   },
-
-  // ── Account list ──
+  tierPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.xs,
+    alignSelf: 'flex-start',
+    paddingHorizontal: Space.sm,
+    paddingVertical: 3,
+    borderRadius: Radius.sm,
+    borderWidth: 1,
+    marginTop: Space.xs,
+  },
+  tierText: {
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+  },
+  sectionHeader: {
+    marginBottom: Space.sm,
+    paddingHorizontal: Space.xs,
+  },
+  sectionTitle: {
+    ...Font.labelS,
+  },
+  themeCard: {
+    borderRadius: Radius.lg,
+    padding: Space.sm,
+    borderWidth: 1,
+    marginBottom: Space.xl,
+    ...Shadow.xs,
+  },
+  themeSelectorRow: {
+    flexDirection: 'row',
+    gap: Space.sm,
+  },
+  themeBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Space.xs,
+    paddingVertical: Space.md,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
+  themeBtnActive: {
+    borderWidth: 1,
+  },
+  themeBtnText: {
+    ...Font.labelM,
+  },
   listCard: {
-    backgroundColor: C.card,
-    borderRadius: 16, borderWidth: 1, borderColor: C.border,
-    paddingHorizontal: 6, marginBottom: 22,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    overflow: 'hidden',
+    marginBottom: Space.xl,
+    ...Shadow.xs,
   },
   menuRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    paddingHorizontal: 10, paddingVertical: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: Space.lg,
+    borderBottomWidth: 1,
+    gap: Space.md,
   },
   menuIconBox: {
-    width: 40, height: 40, borderRadius: 11,
-    alignItems: 'center', justifyContent: 'center',
+    width: 36,
+    height: 36,
+    borderRadius: Radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  menuContent: { flex: 1, gap: 2 },
-  menuTitle: { fontSize: 14, fontWeight: '600', color: C.textPrimary },
-  menuSub:   { fontSize: 11, color: C.textSecondary },
-  listDivider: { height: 1, backgroundColor: C.border, marginLeft: 62 },
-
-  // ── Logout ──
+  menuContent: {
+    flex: 1,
+    gap: 2,
+  },
+  menuTitle: {
+    ...Font.bodyL,
+    fontWeight: '600',
+  },
+  menuSub: {
+    ...Font.bodyS,
+  },
   logoutBtn: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    borderWidth: 1, borderColor: C.danger + '40',
-    backgroundColor: C.dangerMuted,
-    borderRadius: 14, paddingVertical: 15, marginBottom: 24,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Space.sm,
+    paddingVertical: Space.lg,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    marginBottom: Space.xl,
   },
-  logoutText: { fontSize: 13, fontWeight: '800', color: C.danger, letterSpacing: 1.5 },
-
-  // ── Banner ──
+  logoutText: {
+    ...Font.labelM,
+    letterSpacing: 1.2,
+  },
   banner: {
-    backgroundColor: C.card,
-    borderRadius: 18, borderWidth: 1, borderColor: C.goldBorder,
-    padding: 20, gap: 10, overflow: 'hidden', position: 'relative',
+    borderRadius: Radius.xl,
+    padding: Space.xl,
+    borderWidth: 1,
+    gap: Space.sm,
   },
-  bannerGlow: {
-    position: 'absolute', top: -40, right: -30,
-    width: 130, height: 130, borderRadius: 65,
-    backgroundColor: C.gold + '0C',
+  bannerTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.sm,
   },
-  bannerTopRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  bannerLiveDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: C.gold },
-  bannerLiveText: { fontSize: 10, fontWeight: '700', color: C.gold, letterSpacing: 1.5 },
-  bannerTitle: { fontSize: 19, fontWeight: '800', color: C.textPrimary, letterSpacing: -0.3 },
-  bannerDesc: { fontSize: 12.5, color: C.textSecondary, lineHeight: 19 },
-  bannerDivider: { height: 1, backgroundColor: C.border, marginTop: 2 },
-  bannerFooterRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  bannerFooter: { fontSize: 10, color: C.textMuted, letterSpacing: 0.3 },
-
-  // ── Logout overlay ──
+  bannerLiveDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+  },
+  bannerLiveText: {
+    ...Font.labelS,
+    letterSpacing: 1.2,
+  },
+  bannerTitle: {
+    ...Font.displayS,
+    fontWeight: '700',
+  },
+  bannerDesc: {
+    ...Font.bodyS,
+    lineHeight: 19,
+  },
+  bannerDivider: {
+    height: 1,
+    marginVertical: Space.xs,
+  },
+  bannerFooterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.xs,
+  },
+  bannerFooter: {
+    ...Font.labelS,
+    letterSpacing: 0.4,
+    textTransform: 'none',
+  },
   overlayBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(11,15,23,0.82)',
-    alignItems: 'center', justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Space.xl,
   },
   overlayCard: {
-    width: 220,
-    backgroundColor: C.card,
-    borderRadius: 20, borderWidth: 1, borderColor: C.border,
-    alignItems: 'center', justifyContent: 'center',
-    paddingVertical: 32, paddingHorizontal: 24,
-    gap: 6,
+    borderRadius: Radius.xl,
+    padding: Space.xxl,
+    alignItems: 'center',
+    gap: Space.md,
+    borderWidth: 1,
+    minWidth: 220,
+    ...Shadow.lg,
   },
-  overlayIconRing: {
-    width: 64, height: 64, borderRadius: 32,
-    backgroundColor: C.goldMuted,
-    borderWidth: 1, borderColor: C.goldBorder,
-    alignItems: 'center', justifyContent: 'center',
-    marginBottom: 14,
+  overlayTitle: {
+    ...Font.displayS,
+    fontWeight: '700',
   },
-  overlayTitle: { fontSize: 15, fontWeight: '700', color: C.textPrimary },
-  overlaySub:   { fontSize: 11, color: C.textSecondary, marginTop: 2 },
+  overlaySub: {
+    ...Font.bodyS,
+  },
 });

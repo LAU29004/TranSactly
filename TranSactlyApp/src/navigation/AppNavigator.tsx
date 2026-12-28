@@ -3,13 +3,13 @@ import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useState } from 'react';
+import { TransactionProvider } from '../context/TransactionContext';
 import HomeScreen from '../screens/HomeScreen';
 import FilterScreen from '../screens/FilterScreen';
 import ChatScreen from '../screens/ChatScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import { Colors, Radius, Font } from '../theme';
+import { useTheme } from '../context/ThemeContext';
 import LoginScreen from '../screens/LoginScreen';
 import SplashScreen from '../screens/SplashScreen';
 import TranSactlyOnboardingScreen from '../screens/TranSactlyOnboarding';
@@ -25,7 +25,7 @@ export type RootTabParamList = {
 
 const Tab = createBottomTabNavigator<RootTabParamList>();
 const Stack = createNativeStackNavigator();
-const NAVIGATION_STATE_KEY = 'NAVIGATION_STATE';
+
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 
@@ -48,6 +48,7 @@ const AnimatedTabItem: React.FC<TabItemProps> = ({
   label,
   children,
 }) => {
+  const { theme } = useTheme();
   // Icon bounce on focus
   const iconScale = useRef(new Animated.Value(1)).current;
   const iconTranslateY = useRef(new Animated.Value(0)).current;
@@ -350,7 +351,8 @@ const tab = StyleSheet.create({
 // ─── Icons ─────────────────────────────────────────────────────────────────────
 
 const HomeIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
-  const c = focused ? Colors.tabActive : Colors.tabInactive;
+  const { theme } = useTheme();
+  const c = focused ? theme.tabActive : theme.tabInactive;
   return (
     <AnimatedTabItem focused={focused} label="HOME">
       <View
@@ -390,7 +392,7 @@ const HomeIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
               bottom: 0,
               width: 4,
               height: 5,
-              backgroundColor: Colors.tabBg,
+              backgroundColor: theme.tabBg,
               borderTopLeftRadius: 1.5,
               borderTopRightRadius: 1.5,
             }}
@@ -402,7 +404,8 @@ const HomeIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
 };
 
 const FilterIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
-  const c = focused ? Colors.tabActive : Colors.tabInactive;
+  const { theme } = useTheme();
+  const c = focused ? theme.tabActive : theme.tabInactive;
   return (
     <AnimatedTabItem focused={focused} label="FILTER">
       <View
@@ -431,7 +434,8 @@ const FilterIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
 };
 
 const ChatIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
-  const c = focused ? Colors.tabActive : Colors.tabInactive;
+  const { theme } = useTheme();
+  const c = focused ? theme.tabActive : theme.tabInactive;
   const pulseAnim = useRef(new Animated.Value(1)).current;
   const pulseOpacity = useRef(new Animated.Value(0)).current;
 
@@ -502,7 +506,7 @@ const ChatIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
                   width: 3,
                   height: 3,
                   borderRadius: 1.5,
-                  backgroundColor: Colors.tabBg,
+                  backgroundColor: theme.tabBg,
                 }}
               />
             ))}
@@ -538,7 +542,7 @@ const ChatIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
                 width: 7,
                 height: 7,
                 borderRadius: 3.5,
-                backgroundColor: '#3DCB7F',
+                backgroundColor: Colors.credit,
                 opacity: pulseOpacity,
                 transform: [{ scale: pulseAnim }],
               }}
@@ -552,7 +556,7 @@ const ChatIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
                 width: 7,
                 height: 7,
                 borderRadius: 3.5,
-                backgroundColor: '#3DCB7F',
+                backgroundColor: Colors.credit,
                 borderWidth: 1.5,
                 borderColor: Colors.tabBg,
               }}
@@ -565,7 +569,8 @@ const ChatIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
 };
 
 const ProfileIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
-  const c = focused ? Colors.tabActive : Colors.tabInactive;
+  const { theme } = useTheme();
+  const c = focused ? theme.tabActive : theme.tabInactive;
   return (
     <AnimatedTabItem focused={focused} label="PROFILE">
       <View
@@ -601,16 +606,20 @@ const ProfileIcon: React.FC<{ focused: boolean }> = ({ focused }) => {
 
 // ─── Custom Tab Bar Background ─────────────────────────────────────────────────
 
-const TabBackground: React.FC = () => (
-  <View style={nav.tabBg}>
-    <View style={nav.topLine} />
-    <View style={nav.glint} />
-  </View>
-);
+const TabBackground: React.FC = () => {
+  const { theme } = useTheme();
+  return (
+    <View style={[nav.tabBg, { backgroundColor: theme.tabBg }]}>
+      <View style={[nav.topLine, { backgroundColor: theme.border, opacity: 0.8 }]} />
+      <View style={[nav.glint, { backgroundColor: theme.gold, opacity: 0.2 }]} />
+    </View>
+  );
+};
 
 // ─── Navigator ─────────────────────────────────────────────────────────────────
 
 const MainTabs = () => {
+  const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const tabBarHeight = TAB_CONTENT_HEIGHT + insets.bottom;
 
@@ -619,7 +628,7 @@ const MainTabs = () => {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: Colors.tabBg,
+          backgroundColor: theme.tabBg,
           borderTopWidth: 0,
           height: tabBarHeight,
           paddingTop: 8,
@@ -629,8 +638,8 @@ const MainTabs = () => {
         },
         tabBarShowLabel: false,
         tabBarHideOnKeyboard: true,
-        tabBarActiveTintColor: Colors.tabActive,
-        tabBarInactiveTintColor: Colors.tabInactive,
+        tabBarActiveTintColor: theme.tabActive,
+        tabBarInactiveTintColor: theme.tabInactive,
         tabBarBackground: () => <TabBackground />,
       }}
     >
@@ -666,44 +675,18 @@ const MainTabs = () => {
   );
 };
 
+// Financial state belongs to this authenticated stack entry only.
+const AccountTabs = () => (
+  <TransactionProvider>
+    <MainTabs />
+  </TransactionProvider>
+);
+
 const AppNavigator: React.FC = () => {
-  const [initialState, setInitialState] = useState<any>();
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    const restoreState = async () => {
-      try {
-        const savedState = await AsyncStorage.getItem(NAVIGATION_STATE_KEY);
-        if (savedState) {
-          setInitialState(JSON.parse(savedState));
-        }
-      } catch (e) {
-      } finally {
-        setIsReady(true);
-      }
-    };
-    restoreState();
-  }, []);
-
-  const insets = useSafeAreaInsets();
-  const tabBarHeight = TAB_CONTENT_HEIGHT + insets.bottom;
-
-  if (!isReady) return null;
-
   return (
-    <NavigationContainer
-      initialState={initialState}
-      onStateChange={async state => {
-        try {
-          await AsyncStorage.setItem(
-            NAVIGATION_STATE_KEY,
-            JSON.stringify(state),
-          );
-        } catch (e) {
-        }
-      }}
-    >
+    <NavigationContainer>
       <Stack.Navigator
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: false,
         }}
@@ -716,11 +699,13 @@ const AppNavigator: React.FC = () => {
 
         <Stack.Screen name="Login" component={LoginScreen} />
 
-        <Stack.Screen name="MainTabs" component={MainTabs} />
+        <Stack.Screen name="MainTabs" component={AccountTabs} />
       </Stack.Navigator>
     </NavigationContainer>
   );
 };
+
+// ─── Styles ────────────────────────────────────────────────────────────────────
 
 // ─── Styles ────────────────────────────────────────────────────────────────────
 
@@ -731,7 +716,7 @@ const nav = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Colors.tabBg,
+    backgroundColor: Colors.tabBar, // Fixed: replaced undefined 'theme' with Colors token
   },
   topLine: {
     height: 0.5,

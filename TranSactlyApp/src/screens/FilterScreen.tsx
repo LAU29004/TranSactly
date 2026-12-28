@@ -1,3 +1,4 @@
+import { sessionGeneration } from '../services/auth/authStorage';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   View,
@@ -30,6 +31,8 @@ import RNFS from 'react-native-fs';
 import FileViewer from 'react-native-file-viewer';
 import { Buffer } from 'buffer';
 import { useNavigation } from '@react-navigation/native';
+import { useTheme } from '../context/ThemeContext';
+import { DarkColors, LightColors } from '../theme';
 if (
   Platform.OS === 'android' &&
   UIManager.setLayoutAnimationEnabledExperimental
@@ -39,40 +42,43 @@ if (
 
 const { width: SCREEN_W } = Dimensions.get('window');
 
-// ─── Revolut palette (local, so no theme dependency for new tokens) ───────────
+// ─── Dynamic FinTech Design Tokens — Dark & Light Mode ─────────────────────
+let currentFilterTheme = DarkColors;
+export const setRuntimeFilterTheme = (t: any) => { if (t) currentFilterTheme = t; };
+
 const R = {
-  bg: '#0B0F17',
-  bgSurface: '#141A23',
-  bgElevated: '#1C2333',
-  bgInput: '#0F1420',
-  border: '#1E2535',
-  borderSoft: '#161D2A',
+  get bg() { return currentFilterTheme.bg; },
+  get bgSurface() { return currentFilterTheme.bgCard; },
+  get bgElevated() { return currentFilterTheme.bgElevated; },
+  get bgInput() { return currentFilterTheme.bgInput; },
+  get border() { return currentFilterTheme.border; },
+  get borderSoft() { return currentFilterTheme.borderLight; },
 
-  gold: '#D4AF37',
-  goldBright: '#F0CE5A',
-  goldDim: '#1A1608',
-  goldBorder: '#2A2210',
-  goldMuted: 'rgba(212,175,55,0.10)',
-  goldText: '#F0CE5A',
+  get gold() { return currentFilterTheme.gold; },
+  get goldBright() { return currentFilterTheme.goldLight; },
+  get goldDim() { return currentFilterTheme.goldMuted; },
+  get goldBorder() { return currentFilterTheme.goldBorder; },
+  get goldMuted() { return currentFilterTheme.goldMuted; },
+  get goldText() { return currentFilterTheme.gold; },
 
-  textPrimary: '#FFFFFF',
-  textSecondary: '#9CA3AF',
-  textTertiary: '#4B5563',
-  textInverse: '#0B0F17',
+  get textPrimary() { return currentFilterTheme.textPrimary; },
+  get textSecondary() { return currentFilterTheme.textSecondary; },
+  get textTertiary() { return currentFilterTheme.textMuted; },
+  get textInverse() { return currentFilterTheme.textInverse; },
 
-  green: '#10B981',
-  greenDim: '#071A12',
-  greenBdr: '#0D3322',
+  get green() { return currentFilterTheme.credit; },
+  get greenDim() { return currentFilterTheme.creditBg; },
+  get greenBdr() { return currentFilterTheme.borderGreen; },
 
-  red: '#EF4444',
-  redDim: '#1A0808',
-  redBdr: '#3A1212',
+  get red() { return currentFilterTheme.debit; },
+  get redDim() { return currentFilterTheme.debitBg; },
+  get redBdr() { return currentFilterTheme.dangerMuted; },
 
-  purple: '#8B5CF6',
-  purpleDim: '#110E2A',
+  get purple() { return currentFilterTheme.info; },
+  get purpleDim() { return currentFilterTheme.infoMuted; },
 
-  amber: '#F59E0B',
-  teal: '#14B8A6',
+  get amber() { return currentFilterTheme.warning; },
+  get teal() { return currentFilterTheme.info; },
 };
 
 // ─── Types & constants ─────────────────────────────────────────────────────────
@@ -202,7 +208,7 @@ const handleVisitWebsite = async () => {
   try {
     await Linking.openURL('https://centfluence-frontend.vercel.app');
   } catch (e) {
-    console.log(e);
+    // Graceful error logging without exposing sensitive data
   }
 };
 
@@ -1558,6 +1564,8 @@ const modalStyles = StyleSheet.create({
 // FilterScreen — main
 // ═══════════════════════════════════════════════════════════════════════════════
 const FilterScreen: React.FC = () => {
+  const { theme, isDark } = useTheme();
+  setRuntimeFilterTheme(theme);
   const navigation = useNavigation<any>();
   const [filter, setFilter] = useState<FilterState>({
     range: 'THIS_MONTH',
@@ -1628,6 +1636,7 @@ const FilterScreen: React.FC = () => {
     setLoadStep(0);
     setLoadingPct(0);
 
+    const generation = sessionGeneration();
     for (let i = 0; i < LOADING_STEPS.length; i++) {
       setLoadStep(i);
       const pct = Math.round(((i + 1) / LOADING_STEPS.length) * 100);
@@ -1638,9 +1647,11 @@ const FilterScreen: React.FC = () => {
         useNativeDriver: false,
       }).start();
       await new Promise<void>(r => setTimeout(r, 640));
+      if (generation !== sessionGeneration()) return;
     }
 
     await parseSMSIntoTransactions(filter.startDate, filter.endDate);
+    if (generation !== sessionGeneration()) return;
     try {
       const insightsResponse = await fetchInsights(
         filter.startDate,
@@ -1680,7 +1691,7 @@ const FilterScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="light-content" backgroundColor={R.bg} />
+      <StatusBar barStyle={theme.statusBarStyle} backgroundColor={R.bg} />
 
       <DateRangeModal
         visible={calVisible}

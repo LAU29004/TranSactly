@@ -1,10 +1,11 @@
 import React, { createContext, useContext, useState } from 'react';
 import { Transaction } from '../types/Transaction';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getUser } from '../services/auth/userStorage';
 import { useEffect } from 'react';
 import { secureSet , secureGet } from '../services/secureStorage';
-const TRANSACTION_CACHE_KEY = 'TRANSACTION_CACHE';
+
 type ContextType = {
+  owner: string;
   transactions: Transaction[];
   setTransactions: (data: Transaction[]) => void;
 };
@@ -16,34 +17,29 @@ export const TransactionProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
+  const [owner, setOwner] = useState('');
   useEffect(() => {
-    const loadCachedTransactions = async () => {
-      try {
-        const cached =await secureGet(TRANSACTION_CACHE_KEY,);
-
-        if (cached) {
-          setTransactions(JSON.parse(cached));
-        }
-      } catch (e) {
+    let active = true;
+    (async () => {
+      const id = String((await getUser())?.id);
+      if (!/^[1-9]\d*$/.test(id)) return;
+      const cached = await secureGet('TRANSACTION_CACHE:' + id).catch(() => null);
+      if (active) {
+        if (Array.isArray(cached)) setTransactions(cached);
+        setOwner(id);
       }
-    };
-
-    loadCachedTransactions();
+    })().catch(() => {});
+    return () => { active = false; };
   }, []);
 
-  useEffect(() => {
-    const saveTransactions = async () => {
-      try {
-        await secureSet(TRANSACTION_CACHE_KEY, transactions);
-      } catch (e) {
-      }
-    };
-
-    saveTransactions();
-  }, [transactions]);
+  if (!owner) return null;
+  const update = (rows: Transaction[]) => {
+    setTransactions(rows);
+    secureSet('TRANSACTION_CACHE:' + owner, rows).catch(() => {});
+  };
 
   return (
-    <TransactionContext.Provider value={{ transactions, setTransactions }}>
+    <TransactionContext.Provider value={{ owner, transactions, setTransactions: update }}>
       {children}
     </TransactionContext.Provider>
   );

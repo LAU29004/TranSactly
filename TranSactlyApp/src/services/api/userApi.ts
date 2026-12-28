@@ -6,7 +6,7 @@ export const fetchMe = async () => {
 
   const response =
     await apiClient.get(
-      '/api/v1/me',
+      '/api/v1/user/me',
     );
 
   return response.data;

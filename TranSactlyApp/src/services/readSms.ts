@@ -1,5 +1,11 @@
-import { NativeModules } from 'react-native';
-import { analyzeSMS } from './api/smsApi';
+import { getUser } from './auth/userStorage';
+import { secureGet, secureSet } from './secureStorage';
+import { sessionGeneration } from './auth/authStorage';
+import { Alert, NativeModules } from 'react-native';
+import { analyzeSMS, type SanitizedSMSPayload } from './api/smsApi';
+import { sanitizeSms } from '../utils/sanitizeSms';
+import { Transaction } from '../types/Transaction';
+
 const { SmsModule } = NativeModules;
 
 export const fetchSMSMessages = async () => {
@@ -20,7 +26,6 @@ export const getBankingSMS = async (startDate?: Date, endDate?: Date) => {
     );
 
     // Date range filtering
-
     const normalizedSmsDate = new Date(
       smsDate.getFullYear(),
       smsDate.getMonth(),
@@ -44,7 +49,7 @@ export const getBankingSMS = async (startDate?: Date, endDate?: Date) => {
       (!normalizedEnd || normalizedSmsDate <= normalizedEnd);
 
     // Must contain amount
-    const hasAmount = /(?:rs\.?|inr)\s?\d+/i.test(body);
+    const hasAmount = /(?:rs\.?|inr|₹)\s?\d+/i.test(body);
 
     // Must contain real transaction action
     const hasTransactionAction =
@@ -52,7 +57,8 @@ export const getBankingSMS = async (startDate?: Date, endDate?: Date) => {
       body.includes('credited') ||
       body.includes('withdrawn') ||
       body.includes('sent') ||
-      body.includes('received');
+      body.includes('received') ||
+      body.includes('paid');
 
     // Must reference account/card/payment
     const hasAccountReference =
@@ -69,7 +75,9 @@ export const getBankingSMS = async (startDate?: Date, endDate?: Date) => {
       body.includes('credited to your') ||
       body.includes('sent to') ||
       body.includes('received from') ||
-      body.includes('upi payment');
+      body.includes('upi payment') ||
+      body.includes('txn of') ||
+      body.includes('payment to');
 
     // OTP rejection
     const isOtp = body.includes('otp') || body.includes('one time password');
@@ -117,75 +125,83 @@ export const getBankingSMS = async (startDate?: Date, endDate?: Date) => {
   return filteredMessages.slice(0, 100);
 };
 
+// READ_SMS is a device permission, not an account-specific grant.
+async function confirmInbox(generation: number) {
+  const user = await getUser();
+  if (!user?.id || generation !== sessionGeneration()) return false;
+  const key = 'sms_import_owner_v1';
+  if ((await secureGet(key)) === user.id) return true;
+  if (generation !== sessionGeneration()) return false;
+  const consent = await new Promise<boolean>(resolve => {
+    Alert.alert('Import financial messages?',
+      'Only continue if this inbox belongs to ' + user.email +
+      '. Sanitized messages will be linked to this account. Merchant details may be sent to an AI provider.',
+      [
+        { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+        { text: 'Import', onPress: () => resolve(true) },
+      ], { cancelable: false });
+  });
+  if (!consent || generation !== sessionGeneration()) return false;
+  await secureSet(key, user.id);
+  return true;
+}
 
-export const parseSMSIntoTransactions =
-  async (
-    startDate?: Date,
-    endDate?: Date,
-  ) => {
-
+export const parseSMSIntoTransactions = async (
+  startDate?: Date,
+  endDate?: Date,
+): Promise<Transaction[]> => {
   try {
+    const generation = sessionGeneration();
+    if (!(await confirmInbox(generation)) || generation !== sessionGeneration()) return [];
+    const rawSmsList = await getBankingSMS(startDate, endDate);
 
-const sms =
-  await getBankingSMS(
-    startDate,
-    endDate,
-  );
+    // Edge Sanitization: Process immediately in memory, reject unsafe/unparseable messages,
+    // and never preserve the original raw SMS string.
+    const sanitizedPayloads: SanitizedSMSPayload[] = [];
+    const seenDeduplication = new Set<string>();
 
-const uniqueMap = new Map();
+    for (const msg of rawSmsList) {
+      const rawBody = msg.body || '';
+      const isoDate = new Date(Number(msg.date)).toISOString();
 
-sms.forEach((msg: any) => {
-  const key =
-    `${msg.body}-${msg.date}`;
+      // Local on-device sanitization
+      const sanitized = sanitizeSms(rawBody);
 
-  if (!uniqueMap.has(key)) {
-    uniqueMap.set(key, {
-      message: msg.body || '',
-      date: new Date(
-        Number(msg.date),
-      ).toISOString(),
-    });
-  }
-});
+      // Fail-closed requirement: If sanitization returns null, skip transmission
+      if (!sanitized) {
+        continue;
+      }
 
-const rawMessages = Array.from(
-  uniqueMap.values(),
-);
+      const dedupeKey = `${sanitized}-${isoDate}`;
+      if (!seenDeduplication.has(dedupeKey)) {
+        seenDeduplication.add(dedupeKey);
+        sanitizedPayloads.push({
+          sanitized_sms: sanitized,
+          date: isoDate,
+        });
+      }
+    }
 
-    const response = await analyzeSMS(
-      rawMessages,
-    );
+    if (sanitizedPayloads.length === 0) {
+      return [];
+    }
 
-    const analyzed =
-      response.data || [];
+    // Only sanitized text is transmitted to the backend
+    if (sessionGeneration() !== generation) return [];
+    const response = await analyzeSMS(sanitizedPayloads);
+    const analyzed = response.data || [];
 
-    return analyzed.map(
-      (tx: any, index: number) => ({
-
-        id: index.toString(),
-
-        text: tx.message,
-
-        amount: tx.amount,
-
-        merchant: tx.merchant,
-
-        category: tx.category,
-
-        type: tx.type,
-
-        confidence: tx.confidence,
-
-        source: tx.source,
-
-        date: tx.transaction_date,
-      }),
-    );
-
+    // Map response to structured Transaction model (without raw SMS or text field)
+    return analyzed.map((tx: any, index: number): Transaction => ({
+      id: tx.id ? String(tx.id) : index.toString(),
+      amount: tx.amount,
+      merchant: tx.merchant,
+      category: tx.category,
+      intent: tx.intent || '',
+      type: tx.type,
+      date: tx.transaction_date,
+    }));
   } catch (error) {
-
     return [];
   }
 };
-
-

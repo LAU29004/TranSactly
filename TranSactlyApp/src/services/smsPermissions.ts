@@ -10,7 +10,7 @@ export const requestSmsPermission = async (): Promise<PermState> => {
       {
         title: 'centfluence — SMS Access',
         message:
-          'centfluence reads your bank SMS messages to detect and categorise transactions automatically. No messages leave your device.',
+          'centfluence reads your bank SMS messages to detect and categorise transactions automatically. Sanitized transaction text is sent to the API for processing. Merchant information may be processed by an AI provider.',
         buttonPositive: 'Allow Access',
         buttonNegative: 'Not Now',
       },

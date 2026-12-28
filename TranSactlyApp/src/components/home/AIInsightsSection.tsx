@@ -1,17 +1,20 @@
 import React, { useMemo } from 'react';
-import { View, ScrollView, Text, Dimensions } from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Colors, Space } from '../../theme';
+import {
+  View,
+  ScrollView,
+  Text,
+  useWindowDimensions,
+  StyleSheet,
+} from 'react-native';
+import { useTheme } from '../../context/ThemeContext';
+import { Space, Font } from '../../theme';
 import {
   type InsightObject,
   type ComparisonPeriod,
 } from '../../utils/insights';
 import ComparisonPeriodSelector from './ComparisonPeriodSelector';
 import AIInsightCard from './AIInsightCard';
-import styles from '../../styles/home/AIInsightsSection.styles';
 
-const { width: SCREEN_W } = Dimensions.get('window');
-const CARD_WIDTH = SCREEN_W * 0.75;
 const CARD_SPACING = Space.sm;
 
 interface AIInsightsSectionProps {
@@ -25,47 +28,86 @@ const AIInsightsSection: React.FC<AIInsightsSectionProps> = ({
   period,
   onPeriodChange,
 }) => {
+  const { theme } = useTheme();
+  // Reads the live window size, so rotation and split-screen stay correct.
+  // Keep this in step with the width AIInsightCard uses.
+  const { width } = useWindowDimensions();
+  const cardWidth = width * 0.75;
+
+  const s = useMemo(
+    () =>
+      StyleSheet.create({
+        header: {
+          flexDirection: 'row',
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          paddingHorizontal: Space.lg,
+          marginTop: Space.xxl,
+          marginBottom: Space.md,
+        },
+        title: {
+          ...Font.displayS,
+          color: theme.textPrimary,
+        },
+        meta: {
+          ...Font.caption,
+          color: theme.textMuted,
+        },
+        scroll: {
+          paddingHorizontal: Space.lg,
+          gap: CARD_SPACING,
+        },
+        empty: {
+          ...Font.bodyS,
+          color: theme.textMuted,
+          paddingHorizontal: Space.lg,
+        },
+      }),
+    [theme],
+  );
+
+  const count = insights.length;
+
   return (
     <>
-      {/* Comparison Period Selector */}
+      {/* The period applies to the whole screen, so it sits first */}
       <ComparisonPeriodSelector selected={period} onSelect={onPeriodChange} />
 
-      {/* AI Insights Header */}
-      <View style={styles.sectionHeader}>
-        <View style={styles.sectionTitleRow}>
-          <MaterialCommunityIcons
-            name="lightbulb-on-outline"
-            size={16}
-            color={Colors.gold}
-          />
-          <Text style={styles.sectionTitle}>AI INSIGHTS</Text>
-        </View>
-        <Text style={styles.sectionAction}>{insights.length} ACTIVE</Text>
+      <View style={s.header}>
+        <Text style={s.title}>Insights</Text>
+        {count > 0 && (
+          <Text style={s.meta}>{count === 1 ? '1 insight' : `${count} insights`}</Text>
+        )}
       </View>
 
-      {/* Insights Carousel */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        snapToInterval={CARD_WIDTH + CARD_SPACING}
-        decelerationRate="fast"
-        contentContainerStyle={styles.insightScroll}
-        accessibilityLabel="AI-generated financial insights carousel"
-      >
-        {insights.map((ins, i) => (
-          <AIInsightCard
-            key={i}
-            icon={ins.icon}
-            text={ins.text}
-            change={ins.change}
-            changePercent={ins.changePercent}
-            period={period}
-            category={ins.category}
-            type={ins.type}
-            // cta={ins.cta}
-          />
-        ))}
-      </ScrollView>
+      {count === 0 ? (
+        <Text style={s.empty}>
+          Insights appear here once your transactions have loaded.
+        </Text>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          snapToInterval={cardWidth + CARD_SPACING}
+          snapToAlignment="start"
+          decelerationRate="fast"
+          contentContainerStyle={s.scroll}
+          accessibilityLabel="Financial insights"
+        >
+          {insights.map((ins, i) => (
+            <AIInsightCard
+              key={`${ins.category}-${i}`}
+              icon={ins.icon}
+              text={ins.text}
+              change={ins.change}
+              changePercent={ins.changePercent}
+              period={period}
+              category={ins.category}
+              type={ins.type}
+            />
+          ))}
+        </ScrollView>
+      )}
     </>
   );
 };
