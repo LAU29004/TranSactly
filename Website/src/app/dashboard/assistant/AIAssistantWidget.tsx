@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import styles from "../Dashboard.module.css";
 import { aiService } from "@/services/aiService";
 import { chatHistoryService } from "@/services/chatHistoryService";
+import AssistantReply from "./AssistantReply";
 
 interface ChatMessage {
   id: string;
@@ -195,7 +196,7 @@ export default function AIAssistantWidget({
           marginBottom: 14,
         }}
       >
-        {messages.map((msg) => (
+        {messages.map((msg, index) => (
           <div
             key={msg.id}
             style={{
@@ -267,7 +268,9 @@ export default function AIAssistantWidget({
                 borderTopLeftRadius: msg.role === "assistant" ? 3 : 10,
               }}
             >
-              {msg.text}
+              {msg.role === "assistant" ? (
+                <AssistantReply text={msg.text} question={messages[index - 1]?.text} />
+              ) : msg.text}
             </div>
           </div>
         ))}
