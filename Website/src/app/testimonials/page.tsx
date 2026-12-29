@@ -68,24 +68,16 @@ export default function Testimonials() {
           {testimonials.map((t, i) => (
             <div key={i} className={styles['t-card']}>
 
-              {/* Quote mark */}
-              <div className={styles['t-quote-mark']} style={{ color: t.color, opacity: 0.45 }}>"</div>
+
 
               <p className={styles['t-quote-title']}>{t.quote}</p>
               <p className={styles['t-body']}>{t.body}</p>
 
-              {/* Stars */}
-              <div className={styles['t-stars']}>
-                {Array.from({ length: 5 }).map((_, si) => (
-                  <svg key={si} className={styles['t-star']} viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6 1l1.4 2.8L10.5 4.3l-2.2 2.1.5 3-2.8-1.5L3.2 9.4l.5-3L1.5 4.3l3.1-.5z" />
-                  </svg>
-                ))}
-              </div>
+              <p className={styles.rating}>5 / 5</p>
 
               {/* Author */}
               <div className={styles['t-author']}>
-                <div className={styles['t-avatar']} style={{ background: t.color }}>
+                <div className={styles['t-avatar']}>
                   {t.initials}
                 </div>
                 <div>

@@ -28,32 +28,8 @@ export default function AIAssistantTrigger({
   return (
     <button
       onClick={handleClick}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 7,
-        background: 'rgba(245,168,0,0.08)',
-        border: '1.5px solid rgba(245,168,0,0.22)',
-        borderRadius: 8,
-        color: '#1A1033',
-        fontSize: 12.5,
-        fontFamily: "'Outfit',sans-serif",
-        fontWeight: 600,
-        padding: '8px 14px',
-        cursor: 'pointer',
-        whiteSpace: 'nowrap',
-        transition: 'all 0.15s',
-      }}
-      onMouseEnter={e => {
-        e.currentTarget.style.background =
-          'rgba(245,168,0,0.16)'
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.background =
-          'rgba(245,168,0,0.08)'
-      }}
+      className="action"
     >
-      <span style={{ fontSize: 13 }}>✦</span>
       AI Assistant
     </button>
   )

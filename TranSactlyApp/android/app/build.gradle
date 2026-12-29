@@ -72,6 +72,29 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 
+// CI can override the local, project-specific signing settings as a group.
+def uploadKeys = ['MYAPP_UPLOAD_STORE_FILE', 'MYAPP_UPLOAD_STORE_PASSWORD',
+                  'MYAPP_UPLOAD_KEY_ALIAS', 'MYAPP_UPLOAD_KEY_PASSWORD']
+def upload = uploadKeys.collectEntries { name ->
+    [(name): providers.gradleProperty(name).orElse(providers.environmentVariable(name)).orNull]
+}
+def signingFolder = new File(gradle.gradleUserHomeDir, "centfluence")
+def localSigning = new File(signingFolder, "keystore.properties")
+if (upload.values().every { it == null } && localSigning.isFile()) {
+    def props = new Properties()
+    localSigning.withInputStream { props.load(it) }
+    uploadKeys.each { key -> upload[key] = props.getProperty(key) }
+}
+def signRelease = upload.values().any { it != null } || localSigning.isFile()
+if (signRelease) {
+    def missing = uploadKeys.findAll { !upload[it]?.trim() }
+    if (missing) {
+        throw new GradleException("Incomplete release signing settings. Missing: ${missing.join(', ')}")
+    }
+} else {
+    logger.warn("Release signing is not configured. Release artifacts will be unsigned.")
+}
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -82,8 +105,8 @@ android {
         applicationId "com.centfluence"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 2
+        versionName "1.1.0"
     }
 signingConfigs {
     debug {
@@ -93,12 +116,12 @@ signingConfigs {
         keyPassword 'android'
     }
 
-    release {
-        if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
-            storeFile file(MYAPP_UPLOAD_STORE_FILE)
-            storePassword MYAPP_UPLOAD_STORE_PASSWORD
-            keyAlias MYAPP_UPLOAD_KEY_ALIAS
-            keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+    if (signRelease) {
+        release {
+            storeFile file(upload.MYAPP_UPLOAD_STORE_FILE)
+            storePassword upload.MYAPP_UPLOAD_STORE_PASSWORD
+            keyAlias upload.MYAPP_UPLOAD_KEY_ALIAS
+            keyPassword upload.MYAPP_UPLOAD_KEY_PASSWORD
         }
     }
 }
@@ -108,7 +131,9 @@ buildTypes {
     }
 
     release {
-        signingConfig signingConfigs.release
+        if (signRelease) {
+            signingConfig signingConfigs.release
+        }
         minifyEnabled false
         shrinkResources false
         proguardFiles getDefaultProguardFile(

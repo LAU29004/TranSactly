@@ -10,7 +10,7 @@ const SOURCE_META: Record<MerchantClassificationSource, { label: string; fg: str
   merchant_prior:   { label: 'Merchant Prior',   fg: '#F5A800', bg: 'rgba(245,168,0,0.12)',   border: 'rgba(245,168,0,0.28)' },
   keyword_rule:     { label: 'Keyword Rule',     fg: '#FFD166', bg: 'rgba(255,209,102,0.10)', border: 'rgba(255,209,102,0.25)' },
   database_memory:  { label: 'Database Memory',  fg: '#8B6CD6', bg: 'rgba(139,108,214,0.12)', border: 'rgba(139,108,214,0.28)' },
-  semantic_ai:      { label: 'Semantic AI',      fg: '#6EE7A0', bg: 'rgba(110,231,160,0.10)', border: 'rgba(110,231,160,0.25)' },
+  semantic_ai:      { label: 'Semantic AI',      fg: '#087457', bg: 'rgba(110,231,160,0.10)', border: 'rgba(110,231,160,0.25)' },
 }
 
 function SourceBadge({ source }: { source: MerchantClassificationSource }) {
@@ -29,7 +29,7 @@ function SourceBadge({ source }: { source: MerchantClassificationSource }) {
 }
 
 function ConfidenceBar({ value }: { value: number }) {
-  const color = value >= 85 ? '#6EE7A0' : value >= 65 ? '#F5A800' : '#F87171'
+  const color = value >= 85 ? '#087457' : value >= 65 ? '#F5A800' : '#F87171'
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 110 }}>
       <div style={{ flex: 1, height: 6, borderRadius: 4, background: 'rgba(245,168,0,0.08)', overflow: 'hidden' }}>
@@ -111,7 +111,7 @@ export default function MerchantIntelligenceWidget(period:Period) {
               width: '100%',
               background: 'rgba(245,168,0,0.06)',
               border: '1.5px solid rgba(245,168,0,0.22)',
-              borderRadius: 8, color: '#FFFCF0', fontSize: 12,
+              borderRadius: 8, color: 'var(--ivory)', fontSize: 12,
               fontFamily: "'Outfit',sans-serif", padding: '8px 12px 8px 32px',
               outline: 'none',
             }}
@@ -121,7 +121,7 @@ export default function MerchantIntelligenceWidget(period:Period) {
         </div>
       </div>
 
-      <div style={{ fontSize: 11, color: 'rgba(245,168,0,0.4)', marginBottom: 12 }}>
+      <div style={{ fontSize: 11, color: "var(--amber)", marginBottom: 12 }}>
         {filtered.length} of {merchants.length} merchants
       </div>
 
@@ -130,7 +130,7 @@ export default function MerchantIntelligenceWidget(period:Period) {
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(245,168,0,0.25)" strokeWidth="1.5">
             <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
           </svg>
-          <div style={{ fontSize: 13, color: 'rgba(255,252,240,0.25)', marginTop: 12, fontFamily: "'Outfit',sans-serif" }}>
+          <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 12, fontFamily: "'Outfit',sans-serif" }}>
             No merchants match "{query}"
           </div>
           <button
@@ -158,7 +158,7 @@ export default function MerchantIntelligenceWidget(period:Period) {
               {filtered.map(row => (
                 <tr key={row.id} className={styles['tx-row']}>
                   <td>
-                    <span style={{ color: 'var(--white)', fontSize: 13 }}>{row.merchant}</span>
+                    <span style={{ color: 'var(--ivory)', fontSize: 13 }}>{row.merchant}</span>
                   </td>
                   <td>
                     <span className={styles['tx-cat']}>{row.category}</span>

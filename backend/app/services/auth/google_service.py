@@ -17,6 +17,9 @@ def verify_google_token(
         settings.GOOGLE_CLIENT_ID,
     )
 
+    if payload.get("email_verified") is not True:
+        raise ValueError("Verified Google email required")
+
     return {
 
         "google_id":

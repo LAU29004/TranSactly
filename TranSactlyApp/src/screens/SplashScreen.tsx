@@ -1,7 +1,8 @@
+import {LightColors} from '../theme';
 import { getUser } from '../services/auth/userStorage';
 import React, { useEffect, useRef } from 'react';
 import {
-  View,
+  View, Image,
   Text,
   StyleSheet,
   Animated,
@@ -16,15 +17,15 @@ import { getToken } from '../services/auth/authStorage';
 // Theme (mirrors TranSactly design system)
 // ─────────────────────────────────────────────
 const C = {
-  bg: '#0A0E17',
-  card: '#111724',
-  cardBorder: '#1E293B',
-  gold: '#D4AF37',
-  goldDim: 'rgba(212, 175, 55, 0.10)',
-  goldBorder: 'rgba(212, 175, 55, 0.25)',
-  textPrimary: '#F8FAFC',
-  textMuted: '#64748B',
-  dot: '#1E293B',
+  bg: LightColors.bg,
+  card: LightColors.bgCard,
+  cardBorder: LightColors.border,
+  gold: LightColors.gold,
+  goldDim: 'rgba(241, 204, 145, 0.10)',
+  goldBorder: 'rgba(241, 204, 145, 0.25)',
+  textPrimary: LightColors.textPrimary,
+  textMuted: LightColors.textMuted,
+  dot: LightColors.border,
 } as const;
 
 // ─────────────────────────────────────────────
@@ -175,7 +176,7 @@ const SplashScreen: React.FC = () => {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+      <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
 
       <Animated.View
         style={[
@@ -191,7 +192,7 @@ const SplashScreen: React.FC = () => {
 
           {/* Logo card */}
           <View style={styles.logoCard}>
-            <Text style={styles.logoEmoji}>⚡</Text>
+            <Image source={require('../assets/screenLogo.png')} style={{width:54,height:54}} resizeMode="contain"/>
           </View>
         </View>
 
@@ -252,7 +253,7 @@ const styles = StyleSheet.create({
   wordmark: {
     fontSize: 28,
     fontWeight: '700',
-    color: '#F0E6C8',
+    color: LightColors.textPrimary,
     letterSpacing: 0.6,
     marginBottom: 5,
   },

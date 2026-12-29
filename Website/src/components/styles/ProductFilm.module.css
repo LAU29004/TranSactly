@@ -1,0 +1,50 @@
+.track {
+  position: relative;
+  background: var(--canvas);
+}
+.track[data-live] {
+  min-height: 340svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 36% 64% at var(--focus, 75%) 48%,
+    #ffedc2 0%,
+    #e4edf6 45%,
+    transparent 98%
+  );
+}
+.stage:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/centfluence-still.webp') center / contain no-repeat;
+}
+.track[data-live] .stage:before {
+  display: none;
+}
+.stage canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 900px), (max-height: 640px) {
+  .track[data-live] {
+    min-height: calc(660px + 255svh);
+  }
+  .stage {
+    height: min(100svh, 138vw);
+    top: max(0px, 50svh - 69vw);
+    background: radial-gradient(ellipse closest-side, #f5deb1, #e6eef5, transparent);
+  }
+  .stage:before {
+    background-image: url('/centfluence-still-mobile.webp');
+    background-position: center;
+    background-size: contain;
+  }
+}

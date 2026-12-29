@@ -6,10 +6,10 @@ import { Period } from '../../types/Api.types'
 
 // Fallback static data while the API is not yet wired (remove once live)
 const FALLBACK_KPI = [
-  { label: 'Transactions Processed', value: '1,284', sub: '↑ 8.2% vs last month', subType: 'up'  as const, icon: '⚡' },
-  { label: 'Savings Rate',           value: '41%',   sub: '↑ 3.5pts this month',  subType: 'up'  as const, icon: '◉' },
-  { label: 'AI Accuracy',            value: '94.6%', sub: '↑ 1.2% improvement',   subType: 'up'  as const, icon: '✦' },
-  { label: 'Active Subscriptions',   value: '4',     sub: '$63.96/mo total',       subType: 'gold'as const, icon: '◈' },
+  { label: 'Transactions Processed', value: '1,284', sub: '↑ 8.2% vs last month', subType: 'up'  as const },
+  { label: 'Savings Rate',           value: '41%',   sub: '↑ 3.5pts this month',  subType: 'up'  as const },
+  { label: 'AI Accuracy',            value: '94.6%', sub: '↑ 1.2% improvement',   subType: 'up'  as const },
+  { label: 'Active Subscriptions',   value: '4',     sub: '$63.96/mo total',       subType: 'gold'as const },
 ]
 
 interface OverviewKPIRowProps {
@@ -24,7 +24,7 @@ export default function OverviewKPIRow({
   if (loading) {
     return (
       <div style={{ marginBottom: 24 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fit,minmax(min(210px,100%),1fr))", gap: 14 }}>
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className={styles['stat-card']} style={{ minHeight: 90 }}>
               <div style={{
@@ -55,31 +55,28 @@ export default function OverviewKPIRow({
   const kpis = data?.kpis ?? FALLBACK_KPI
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,minmax(0,1fr))', gap: 14, marginBottom: 24 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: "repeat(auto-fit,minmax(min(210px,100%),1fr))", gap: 14, marginBottom: 24 }}>
       {kpis.map((card, i) => (
         <div key={i} className={styles['stat-card']}>
-          <div style={{ position: 'absolute', top: 16, right: 16, fontSize: 18, opacity: 0.15, color: 'var(--amber)' }}>
-            {card.icon}
-          </div>
           <div style={{
             fontSize: 9.5, letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: 'rgba(212,175,55,0.45)', fontWeight: 700, marginBottom: 10,
+            color: "var(--amber)", fontWeight: 700, marginBottom: 10,
           }}>
             {card.label}
           </div>
           <div style={{
             fontFamily: "'Syne',sans-serif", fontSize: 22, fontWeight: 800,
-            color: 'var(--white)', lineHeight: 1.2, letterSpacing: '-0.03em',
+            color: 'var(--ivory)', lineHeight: 1.2, letterSpacing: '-0.03em',
           }}>
             {card.value}
           </div>
           <div style={{
-            fontSize: 11, color: '#64748B', marginTop: 8,
+            fontSize: 11, color: 'var(--muted)', marginTop: 8,
             display: 'flex', alignItems: 'center', gap: 6,
           }}>
             {card.subType === 'up'   && <span className={styles['pill-up']}>  {card.sub.split(' ')[0]}</span>}
             {card.subType === 'down' && <span className={styles['pill-down']}>{card.sub.split(' ')[0]}</span>}
-            <span style={{ color: card.subType === 'gold' ? 'var(--amber3)' : undefined, fontSize: 10.5 }}>
+            <span style={{ color: card.subType === 'gold' ? 'var(--champagne)' : undefined, fontSize: 10.5 }}>
               {card.subType === 'up' || card.subType === 'down'
                 ? card.sub.slice(card.sub.indexOf(' ') + 1)
                 : card.sub}

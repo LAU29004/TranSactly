@@ -1,3 +1,4 @@
+import {useLedger} from '../context/LedgerContext';
 import { useTransactions } from '../context/TransactionContext';
 import React, {
   useState,
@@ -32,11 +33,15 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTheme } from '../context/ThemeContext';
-import { DarkColors, LightColors } from '../theme';
+import { DarkColors, ThemeColors } from '../theme';
 import {secureGet,} from '../services/secureStorage';
 // ─── Dynamic FinTech Design Tokens — Dark & Light Mode ─────────────────────
 let currentChatTheme = DarkColors;
-export const setRuntimeChatTheme = (t: any) => { if (t) currentChatTheme = t; };
+function setRuntimeChatTheme(t: ThemeColors) {
+  if (currentChatTheme === t) return;
+  currentChatTheme = t;
+  g = create_g();
+}
 
 const C = {
   get bg() { return currentChatTheme.bg; },
@@ -160,7 +165,7 @@ const LOADING_PHRASES = [
   'Analyzing spending patterns…',
   'Reviewing transaction history…',
   'Generating financial insights…',
-  'Cross-referencing SMS data…',
+  'Checking your transactions…',
   'Identifying merchant categories…',
 ];
 
@@ -172,7 +177,7 @@ const CAT = {
   savings: { icon: 'piggy-bank-outline', color: C.green, label: 'Savings' },
   anomaly: { icon: 'alert-circle-outline', color: C.red, label: 'Anomaly' },
   merchant: { icon: 'store-outline', color: C.teal, label: 'Merchant' },
-  summary: { icon: 'shimmer', color: C.gold, label: 'Summary' },
+  summary: { icon: 'message-text-outline', color: C.gold, label: 'Summary' },
 };
 
 // ─── Utilities ───────────────────────────────────────────────────────────────
@@ -484,7 +489,7 @@ const MessageBubble: React.FC<{
       style={[g.aiRow, { opacity: fade, transform: [{ translateY: slide }] }]}
     >
       <View style={g.aiAvatarSm}>
-        <MaterialCommunityIcons name="shimmer" size={12} color={C.gold} />
+        <MaterialCommunityIcons name="message-text-outline" size={12} color={C.gold} />
       </View>
 
       <View style={{ flex: 1, gap: 6 }}>
@@ -611,9 +616,11 @@ const SessionItem: React.FC<{
 // ═══════════════════════════════════════════════════════════════════════════
 const ChatScreen: React.FC = () => {
   const { owner } = useTransactions();
-  const SESSIONS_KEY = 'smartspend_sessions_v3:' + owner;
-  const ACTIVE_KEY = 'smartspend_active_v3:' + owner;
-  const { theme, isDark } = useTheme();
+  const {state}=useLedger();
+  const chatOwner=state.mode==='demo'?owner+':demo':owner;
+  const SESSIONS_KEY = 'smartspend_sessions_v3:' + chatOwner;
+  const ACTIVE_KEY = 'smartspend_active_v3:' + chatOwner;
+  const { theme } = useTheme();
   setRuntimeChatTheme(theme);
   const insets = useSafeAreaInsets();
   const { width: SCREEN_W } = useWindowDimensions();
@@ -965,7 +972,7 @@ const ChatScreen: React.FC = () => {
         const errorMsg: Message = {
           id: uuid.v4().toString(),
           role: 'ai',
-          text: 'Unable to fetch insights right now.',
+          text: 'Unable to fetch insights right now. Check your connection and try again.',
           timestamp: Date.now(),
         };
         setMessages(prev => [...prev, errorMsg]);
@@ -1009,7 +1016,7 @@ const ChatScreen: React.FC = () => {
         <StatusBar barStyle={theme.statusBarStyle} backgroundColor={C.bg} />
         <View style={g.loadingcenter}>
           <View style={g.loadingLogo}>
-            <MaterialCommunityIcons name="shimmer" size={28} color={C.gold} />
+            <MaterialCommunityIcons name="message-text-outline" size={28} color={C.gold} />
           </View>
           <Text style={g.loadingTitle}>centfluence</Text>
           <Text style={g.loadingText}>Initializing engine…</Text>
@@ -1128,7 +1135,7 @@ const ChatScreen: React.FC = () => {
 
           <View style={g.headerMid}>
             <View style={g.aiAvatarLg}>
-              <MaterialCommunityIcons name="shimmer" size={16} color={C.gold} />
+              <MaterialCommunityIcons name="message-text-outline" size={16} color={C.gold} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={g.headerName} numberOfLines={1}>
@@ -1138,7 +1145,7 @@ const ChatScreen: React.FC = () => {
               </Text>
               <View style={g.statusRow}>
                 <PulseDot />
-                <Text style={g.statusText}>AI active · encrypted</Text>
+                <Text style={g.statusText}>Financial assistant</Text>
               </View>
             </View>
           </View>
@@ -1188,7 +1195,7 @@ const ChatScreen: React.FC = () => {
               <View style={g.welcomeBlock}>
                 <View style={g.welcomeAvatarXL}>
                   <MaterialCommunityIcons
-                    name="shimmer"
+                    name="message-text-outline"
                     size={30}
                     color={C.gold}
                   />
@@ -1212,7 +1219,7 @@ const ChatScreen: React.FC = () => {
                       size={10}
                       color={C.purple}
                     />
-                    <Text style={g.welcomePillText}>SMS-powered</Text>
+                    <Text style={g.welcomePillText}>{state.mode==='demo'?'Demo data':'Manual entries'}</Text>
                   </View>
                   <View style={g.welcomePill}>
                     <MaterialCommunityIcons
@@ -1231,7 +1238,7 @@ const ChatScreen: React.FC = () => {
               <View style={[g.aiRow, { marginTop: 4 }]}>
                 <View style={g.aiAvatarSm}>
                   <MaterialCommunityIcons
-                    name="shimmer"
+                    name="message-text-outline"
                     size={12}
                     color={C.gold}
                   />
@@ -1247,7 +1254,7 @@ const ChatScreen: React.FC = () => {
         {/* ── Quick prompts ── */}
         {showWelcome && (
           <View style={g.promptsWrap}>
-            <Text style={g.promptsLabel}>SUGGESTED</Text>
+            <Text style={g.promptsLabel}>Suggested questions</Text>
             <ScrollView
               horizontal
               showsHorizontalScrollIndicator={false}
@@ -1331,7 +1338,7 @@ const ChatScreen: React.FC = () => {
 // ═══════════════════════════════════════════════════════════════════════════
 // Styles
 // ═══════════════════════════════════════════════════════════════════════════
-const g = StyleSheet.create({
+const create_g = () => StyleSheet.create({
   // Screen
   safe: { flex: 1, backgroundColor: C.bg },
 
@@ -1377,7 +1384,7 @@ const g = StyleSheet.create({
     top: 0,
     left: 0,
     bottom: 0,
-    backgroundColor: '#0D1219',
+    backgroundColor: C.bgSurface,
     borderRightWidth: 0.5,
     borderRightColor: C.border,
     zIndex: 25,
@@ -1430,7 +1437,7 @@ const g = StyleSheet.create({
     borderBottomWidth: 0.5,
     borderBottomColor: C.borderSoft,
   },
-  sessionItemActive: { backgroundColor: '#1A1608' },
+  sessionItemActive: { backgroundColor: C.goldDim },
   sessionIcon: {
     width: 34,
     height: 34,
@@ -1612,7 +1619,7 @@ const g = StyleSheet.create({
   },
   userTime: {
     fontSize: 9,
-    color: 'rgba(11,15,23,0.45)',
+    color: C.textInverse,
     textAlign: 'right',
     marginTop: 4,
   },
@@ -1727,7 +1734,7 @@ const g = StyleSheet.create({
     fontWeight: '600',
     marginBottom: 3,
   },
-  anomalyDesc: { fontSize: 12, color: '#CC8080', lineHeight: 17 },
+  anomalyDesc: { fontSize: 12, color: C.textSecondary, lineHeight: 17 },
   anomalyFooter: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -1827,7 +1834,7 @@ const g = StyleSheet.create({
   inputWrap: {
     flex: 1,
     backgroundColor: C.bgSurface,
-    borderRadius: 16,
+    borderRadius: 26,
     borderWidth: 0.5,
     borderColor: C.border,
     paddingHorizontal: 14,
@@ -1859,5 +1866,6 @@ const g = StyleSheet.create({
     borderColor: C.border,
   },
 });
+let g = create_g();
 
 export default ChatScreen;

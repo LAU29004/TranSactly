@@ -285,10 +285,9 @@ def get_home_data(
 
             db.query(
 
-                func.date_trunc(
-                    "month",
-                    Transaction.transaction_date,
-                ).label("month"),
+                (func.strftime("%Y-%m-01", Transaction.transaction_date)
+                 if db.get_bind().dialect.name == "sqlite" else
+                 func.date_trunc("month", Transaction.transaction_date)).label("month"),
 
                 Transaction.type,
 
@@ -332,6 +331,8 @@ def get_home_data(
 
         for month, tx_type, amount in monthly_rows:
 
+            if isinstance(month, str):
+                month = datetime.fromisoformat(month)
             month_key = month.strftime(
                 "%b"
             )
@@ -399,7 +400,7 @@ def get_home_data(
         offset = (page - 1) * limit
         recent_transactions = ( recent_query
         .order_by(
-        Transaction.transaction_date.desc()
+        Transaction.transaction_date.desc(), Transaction.id.desc()
     )
     .offset(offset)
     .limit(limit)

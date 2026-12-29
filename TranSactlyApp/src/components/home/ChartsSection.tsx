@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
 import { SpendingCategory, EarningData } from '../../utils/dashboardCalculations';
-import { PermState } from '../../services/smsPermissions';
 import SpendingBreakdownCard from './SpendingBreakdownCard';
 import EarningVsSpendingCard from './EarningVsSpendingCard';
 import { useTheme } from '../../context/ThemeContext';
@@ -13,7 +12,6 @@ interface ChartsSectionProps {
   spendingCategories: SpendingCategory[];
   earningData: EarningData[];
   hasTransactions: boolean;
-  permState: PermState;
   transactionCount: number;
   homeData?: any;
 }
@@ -21,12 +19,11 @@ interface ChartsSectionProps {
 const ChartsSection: React.FC<ChartsSectionProps> = ({
   spendingCategories,
   earningData,
-  permState,
   transactionCount,
 }) => {
   const { theme } = useTheme();
 
-  const showRecentHeader = permState === 'granted' && transactionCount > 0;
+  const showRecentHeader = transactionCount > 0;
 
   const s = useMemo(
     () =>

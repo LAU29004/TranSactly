@@ -3,27 +3,8 @@ import { useRef, useEffect, useState } from "react";
 import styles from './feat.module.css'
 const features = [
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6">
-        <rect
-          x="2"
-          y="3"
-          width="20"
-          height="14"
-          rx="3"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-        />
-        <path
-          d="M6 8h12M6 12h8"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
     title: "AI Transaction Intelligence",
-    desc: "Automatically converts bank SMS into structured transactions with merchant detection, categorization, and spending insights.",
+    desc: "Explore six months of sample activity or enter your own income and expenses. Your account syncs across devices.",
     tag: "AI Engine",
     value: "95%+",
     change: "accuracy",
@@ -31,23 +12,6 @@ const features = [
   },
 
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6">
-        <path
-          d="M3 17l4-8 4 5 3-3 4 6"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M21 21H3"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
     title: "Smart Financial Analytics",
     desc: "Visualize spending trends, category breakdowns, monthly performance, savings rate, and top merchants in real time.",
     tag: "Analytics",
@@ -57,29 +21,6 @@ const features = [
   },
 
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6">
-        <path
-          d="M7 16.5A9.5 9.5 0 1 1 20.5 9"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M16 14l2 2 4-4"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M12 8v4l2 2"
-          stroke="#1A1033"
-          strokeLinecap="round"
-          strokeWidth="1.8"
-        />
-      </svg>
-    ),
     title: "AI Financial Assistant",
     desc: "Ask questions about your finances and receive personalized insights, spending summaries, and actionable recommendations.",
     tag: "Copilot",
@@ -89,26 +30,6 @@ const features = [
   },
 
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6">
-        <rect
-          x="2"
-          y="5"
-          width="20"
-          height="14"
-          rx="2"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-        />
-        <path d="M2 10h20" stroke="#1A1033" strokeWidth="1.8" />
-        <path
-          d="M6 15h4"
-          stroke="#1A1033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        />
-      </svg>
-    ),
     title: "Privacy & Security First",
     desc: "Protected with AES-256 encryption, secure authentication, and privacy-focused architecture for sensitive financial data.",
     tag: "Security",
@@ -118,7 +39,6 @@ const features = [
   },
 ];
 type Feature = {
-  icon: JSX.Element;
   title: string;
   desc: string;
   tag: string;
@@ -157,7 +77,7 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
     >
       {/* top row */}
       <div className={styles['feat-top']}>
-        <div className={styles['feat-icon-wrap']}>{f.icon}</div>
+        <div className={styles['feat-icon-wrap']}>{String(i + 1).padStart(2,"0")}</div>
         <div className={styles['feat-stat']}>
           <p className={styles['feat-stat-val']}>{f.value}</p>
           <p className={styles['feat-stat-sub']}>{f.change}</p>
@@ -184,7 +104,7 @@ export default function Features() {
         <div className={styles['feat-inner']}>
           {/* HEADER */}
           <div className={styles['feat-header']}>
-            <div className={styles['feat-eyebrow']}>◆ Features</div>
+            <div className={styles['feat-eyebrow']}>Features</div>
             <h2 className={styles['feat-headline']}>
               Powered by{" "}
               <span className={styles['feat-headline-accent']}>

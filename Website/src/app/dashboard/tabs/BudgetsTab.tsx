@@ -24,7 +24,7 @@ const labelStyle: React.CSSProperties = {
   fontSize: 9.5,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
-  color: "rgba(212,175,55,0.5)",
+  color: "var(--amber)",
   fontWeight: 700,
   display: "block",
   marginBottom: 7,
@@ -33,41 +33,41 @@ const inputStyle: React.CSSProperties = {
   width: "100%",
   background: "rgba(212,175,55,0.06)",
   border: "1.5px solid rgba(212,175,55,0.22)",
-  borderRadius: 9,
-  color: "#FFFCF0",
+  borderRadius: 14,
+  color: "var(--ivory)",
   fontSize: 13,
   fontFamily: "'Outfit',sans-serif",
   padding: "10px 13px",
   outline: "none",
   boxSizing: "border-box",
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 const primaryBtn: React.CSSProperties = {
   padding: "10px 22px",
-  borderRadius: 9,
+  borderRadius: 14,
   cursor: "pointer",
   fontFamily: "'Outfit',sans-serif",
   fontSize: 13,
   fontWeight: 700,
-  background: "#D4AF37",
+  background: "linear-gradient(120deg,#ffedbd,#efb554)",
   border: "2px solid #0A0E17",
   color: "#111724",
-  boxShadow: "3px 3px 0 #0A0E17",
+  boxShadow: "0 6px 20px #0002",
 };
 const ghostBtn: React.CSSProperties = {
   padding: "10px 20px",
-  borderRadius: 9,
+  borderRadius: 14,
   cursor: "pointer",
   fontFamily: "'Outfit',sans-serif",
   fontSize: 13,
   fontWeight: 600,
   background: "rgba(212,175,55,0.07)",
   border: "1.5px solid rgba(212,175,55,0.2)",
-  color: "rgba(255,252,240,0.6)",
+  color: "var(--subtle)",
 };
 
 const barColor = (pct: number) =>
-  pct >= 100 ? "#F87171" : pct >= 80 ? "#D4AF37" : "#6EE7A0";
+  pct >= 100 ? "#a12c42" : pct >= 80 ? "#88581a" : "#087457";
 
 // ─── Create modal ────────────────────────────────────────────────────────────
 
@@ -86,7 +86,7 @@ function BudgetFormModal({
   const [rows, setRows] = useState<BudgetCategoryLimit[]>([
     { category: categories[0] ?? "", limit: 0 },
   ]);
-  const [emailAlerts, setEmailAlerts] = useState(true);
+  const [emailAlerts, setEmailAlerts] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -100,7 +100,7 @@ function BudgetFormModal({
       return setError("Fill in name and dates.");
     if (new Date(end) <= new Date(start))
       return setError("End date must be after start date.");
-    if (total <= 0) return setError("Add at least one category limit.");
+    if (rows.some(r=>!r.category || r.limit<=0) || total <= 0) return setError("Add at least one category limit.");
     const cats = rows.map((r) => r.category);
     if (new Set(cats).size !== cats.length)
       return setError("Each category can only be added once.");
@@ -113,8 +113,8 @@ function BudgetFormModal({
         endDate: end,
         totalAmount: total,
         categories: rows,
-        alertThresholds: [80, 100],
-        emailAlerts: false,
+        alertThresholds: [50, 80, 100],
+        emailAlerts,
       });
       onCreated();
       onClose();
@@ -125,7 +125,7 @@ function BudgetFormModal({
   }
 
   return (
-    <div
+    <div role="dialog" aria-modal="true" aria-label="New budget"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -142,14 +142,14 @@ function BudgetFormModal({
     >
       <div
         style={{
-          background: "#111724",
+          background: "var(--bg-card)",
           border: "2px solid rgba(212,175,55,0.3)",
           borderRadius: 18,
           padding: "28px 30px",
-          width: 500,
+          width: "min(500px,94vw)",
           maxHeight: "90vh",
           overflowY: "auto",
-          boxShadow: "8px 8px 0 #0A0E17",
+          boxShadow: "0 24px 100px #0008",
           display: "flex",
           flexDirection: "column",
           gap: 18,
@@ -160,7 +160,7 @@ function BudgetFormModal({
             fontFamily: "'Syne',sans-serif",
             fontSize: 18,
             fontWeight: 800,
-            color: "#FFFCF0",
+            color: "var(--ivory)",
           }}
         >
           New Budget
@@ -205,7 +205,7 @@ function BudgetFormModal({
             {rows.map((r, i) => (
               <div key={i} style={{ display: "flex", gap: 8 }}>
                 <select
-                  style={{ ...inputStyle, flex: 1, colorScheme: "dark" }}
+                  style={{ ...inputStyle, flex: 1, colorScheme: "light" }}
                   value={r.category}
                   onChange={(e) => setRow(i, { category: e.target.value })}
                 >
@@ -213,7 +213,7 @@ function BudgetFormModal({
                     <option
                       key={c}
                       value={c}
-                      style={{ background: "#111724", color: "#FFFCF0" }}
+                      style={{ background: "var(--bg-card)", color: "var(--ivory)" }}
                     >
                       {c}
                     </option>
@@ -264,7 +264,7 @@ function BudgetFormModal({
             style={{
               marginTop: 12,
               fontSize: 13,
-              color: "#D4AF37",
+              color: "var(--champagne)",
               fontWeight: 700,
             }}
           >
@@ -278,7 +278,7 @@ function BudgetFormModal({
             gap: 10,
             alignItems: "center",
             fontSize: 13,
-            color: "rgba(255,252,240,0.7)",
+            color: "var(--subtle)",
             cursor: "pointer",
           }}
         >
@@ -287,10 +287,10 @@ function BudgetFormModal({
             checked={emailAlerts}
             onChange={(e) => setEmailAlerts(e.target.checked)}
           />
-          Show alerts at 80% and 100% of a limit
+          Email me at 80% and 100%, before the deadline and at close
         </label>
 
-        {error && <div style={{ color: "#F87171", fontSize: 12 }}>{error}</div>}
+        {error && <div style={{ color: "var(--expense-text)", fontSize: 12 }}>{error}</div>}
 
         <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
           <button onClick={onClose} style={ghostBtn}>
@@ -315,14 +315,14 @@ function PieCard({ title, data }: { title: string; data: CategoryPieItem[] }) {
   return (
     <div
       className={styles["stat-card"]}
-      style={{ flex: 1, minWidth: 280, height: 340 }}
+      style={{ flex: 1, minWidth: "min(280px,100%)", height: 340 }}
     >
       <div
         style={{
           fontFamily: "'Syne',sans-serif",
           fontSize: 14,
           fontWeight: 800,
-          color: "var(--white)",
+          color: "var(--ivory)",
           marginBottom: 8,
         }}
       >
@@ -330,12 +330,12 @@ function PieCard({ title, data }: { title: string; data: CategoryPieItem[] }) {
       </div>
       <ResponsiveContainer width="100%" height="88%">
         <PieChart>
-          <Pie
+          <Pie isAnimationActive={false}
             data={data}
             dataKey="value"
             nameKey="label"
-            innerRadius={55}
-            outerRadius={95}
+            innerRadius="48%"
+            outerRadius="83%"
             stroke="none"
           >
             {data.map((d) => (
@@ -367,7 +367,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <button
         onClick={onBack}
-        style={{ ...ghostBtn, alignSelf: "flex-start", color: "#111724" }}
+        style={{ ...ghostBtn, alignSelf: "flex-start", color: "var(--subtle)" }}
       >
         ← Back to budgets
       </button>
@@ -380,16 +380,16 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
               onBack();
             }
           }}
-          style={{ ...ghostBtn, alignSelf: "flex-start", color: "#B91C1C" }}
+          style={{ ...ghostBtn, alignSelf: "flex-start", color: "var(--expense-text)" }}
         >
           Delete budget
         </button>
       )}
 
       {failed && (
-        <div style={{ color: "#B91C1C" }}>Could not load this budget.</div>
+        <div style={{ color: "var(--expense-text)" }}>Could not load this budget.</div>
       )}
-      {!s && !failed && <div style={{ color: "#111724" }}>Loading…</div>}
+      {!s && !failed && <div>Loading…</div>}
 
       {s && (
         <>
@@ -399,7 +399,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                 fontFamily: "'Syne',sans-serif",
                 fontSize: 18,
                 fontWeight: 800,
-                color: "var(--white)",
+                color: "var(--ivory)",
               }}
             >
               {s.budget.name}
@@ -407,13 +407,19 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
             <div
               style={{
                 fontSize: 12,
-                color: "rgba(212,175,55,0.5)",
+                color: "var(--amber)",
                 margin: "4px 0 14px",
               }}
             >
               {s.budget.startDate} → {s.budget.endDate} · {s.daysLeft} days left
             </div>
 
+              <p>Remaining ₹{fmt(s.budget.totalAmount-s.totalSpent)}</p>
+              <label><input type="checkbox" checked={s.budget.emailAlerts} onChange={async e=>{
+                const value=e.target.checked
+                try {await budgetService.setAlerts(id,value);setS({...s,budget:{...s.budget,emailAlerts:value}})}
+                catch {setFailed(true)}
+              }}/> Email reminders</label>
               {s.categories
                 .filter((c) => c.percentUsed >= 80)
                 .map((c) => (
@@ -423,12 +429,12 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                       marginBottom: 8,
                       fontSize: 12,
                       fontWeight: 700,
-                      color: c.percentUsed >= 100 ? "#F87171" : "#D4AF37",
+                      color: c.percentUsed >= 100 ? "#a12c42" : "var(--champagne)",
                     }}
                   >
                     {c.percentUsed >= 100
-                      ? `⚠ ${c.category} is over its limit by Rs.${fmt(c.spent - c.limit)}`
-                      : `⚠ ${c.category} is at ${c.percentUsed}% of its limit`}
+                      ? `${c.category} is over its limit by Rs.${fmt(c.spent - c.limit)}`
+                      : `${c.category} is at ${c.percentUsed}% of its limit`}
                   </div>
                 ))}
 
@@ -437,7 +443,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                   display: "flex",
                   justifyContent: "space-between",
                   fontSize: 13,
-                  color: "rgba(255,252,240,0.7)",
+                  color: "var(--subtle)",
                   marginBottom: 6,
                 }}
               >
@@ -481,7 +487,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                     display: "flex",
                     justifyContent: "space-between",
                     fontSize: 12.5,
-                    color: "rgba(255,252,240,0.7)",
+                    color: "var(--subtle)",
                     marginBottom: 5,
                   }}
                 >
@@ -553,7 +559,7 @@ export default function BudgetsTab() {
   }, []);
 
   if (selectedId)
-    return <BudgetDetail id={selectedId} onBack={() => setSelectedId(null)} />;
+    return <BudgetDetail id={selectedId} onBack={() => {setSelectedId(null); load()}} />;
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -566,15 +572,15 @@ export default function BudgetsTab() {
           + New budget
         </button>
         {loadError && (
-          <div style={{ color: "#B91C1C", fontSize: 12, marginTop: 8 }}>
+          <div style={{ color: "var(--expense-text)", fontSize: 12, marginTop: 8 }}>
             {loadError}
           </div>
         )}
       </div>
 
-      {loading && <div style={{ color: "#111724" }}>Loading…</div>}
+      {loading && <div>Loading…</div>}
       {!loading && budgets.length === 0 && (
-        <div style={{ color: "#111724" }}>
+        <div className={styles.budgetEmpty}>
           No budgets yet. Create one to start tracking.
         </div>
       )}
@@ -582,13 +588,13 @@ export default function BudgetsTab() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(280px,100%), 1fr))",
           gap: 16,
         }}
       >
         {budgets.map((b) => (
           <div
-            key={b.id}
+            key={b.id} role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter" || e.key===" "){e.preventDefault();setSelectedId(b.id)}}}
             className={styles["stat-card"]}
             onClick={() => setSelectedId(b.id)}
             style={{ cursor: "pointer" }}
@@ -598,7 +604,7 @@ export default function BudgetsTab() {
                 fontFamily: "'Syne',sans-serif",
                 fontSize: 16,
                 fontWeight: 800,
-                color: "var(--white)",
+                color: "var(--ivory)",
               }}
             >
               {b.name}
@@ -606,7 +612,7 @@ export default function BudgetsTab() {
             <div
               style={{
                 fontSize: 11,
-                color: "rgba(212,175,55,0.5)",
+                color: "var(--amber)",
                 margin: "4px 0 12px",
               }}
             >
@@ -624,7 +630,7 @@ export default function BudgetsTab() {
                   fontFamily: "'Syne',sans-serif",
                   fontSize: 20,
                   fontWeight: 800,
-                  color: "var(--white)",
+                  color: "var(--ivory)",
                 }}
               >
                 Rs.{fmt(b.totalAmount)}
@@ -636,10 +642,10 @@ export default function BudgetsTab() {
                   textTransform: "uppercase",
                   color:
                     b.status === "exceeded"
-                      ? "#F87171"
+                      ? "#a12c42"
                       : b.status === "completed"
-                        ? "#6EE7A0"
-                        : "#D4AF37",
+                        ? "#087457"
+                        : "var(--champagne)",
                 }}
               >
                 {b.status}

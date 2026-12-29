@@ -30,8 +30,8 @@ const SecurityStatusCard: React.FC = () => {
 
   {
     icon: 'message-text-outline',
-    label: 'SMS PARSED',
-    value: 'Active',
+    label: 'INBOX ACCESS',
+    value: 'Off',
   },
 
   {
@@ -49,7 +49,7 @@ const SecurityStatusCard: React.FC = () => {
   {
     icon: 'sync',
     label: 'SYNC STATUS',
-    value: 'Live',
+    value: 'Account',
   },
 ];
 
@@ -69,7 +69,7 @@ const SecurityStatusCard: React.FC = () => {
       </View>
       <View style={styles.securityGrid}>
         {items.map(item => (
-          <View key={item.label} style={styles.securityItem}>
+          <View key={item.label} style={[styles.securityItem, {backgroundColor:theme.bgElevated,borderColor:theme.border}]}>
             <MaterialCommunityIcons
               name={item.icon}
               size={18}

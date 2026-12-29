@@ -17,87 +17,32 @@ const CATEGORY_PIE_COLORS = [
   "#D4AF37",
   "#FFD166",
   "#E09700",
-  "#8B6CD6",
+  "#6045a6",
   "#2C1D55",
 ];
 
 // ─── INSIGHT COMPONENTS HELPER MAPS ──────────────────────────────────────────
-const INSIGHT_ICON: Record<InsightType, React.ReactNode> = {
-  spending: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M8 1v2M8 13v2M3 8H1M15 8h-2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4" />
-      <circle cx="8" cy="8" r="3" />
-    </svg>
-  ),
-  subscription: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <rect x="2" y="3" width="12" height="10" rx="2" />
-      <path d="M2 6h12M5 9.5h3" />
-    </svg>
-  ),
-  savings: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M2 9l3.5-3.5L8 8l5.5-5.5M10 2.5h3.5V6" />
-    </svg>
-  ),
-  anomaly: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M8 1.5l6.5 11.5h-13L8 1.5z" strokeLinejoin="round" />
-      <path d="M8 6.5v3" strokeLinecap="round" />
-      <circle cx="8" cy="11.5" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  ),
-};
-
 const INSIGHT_ACcent: Record<
   InsightType,
   { fg: string; bg: string; border: string }
 > = {
   spending: {
-    fg: "#D4AF37",
+    fg: "var(--champagne)",
     bg: "rgba(212,175,55,0.12)",
     border: "rgba(212,175,55,0.28)",
   },
   subscription: {
-    fg: "#FFD166",
+    fg: "var(--champagne)",
     bg: "rgba(255,209,102,0.10)",
     border: "rgba(255,209,102,0.25)",
   },
   savings: {
-    fg: "#6EE7A0",
+    fg: "#087457",
     bg: "rgba(110,231,160,0.10)",
     border: "rgba(110,231,160,0.25)",
   },
   anomaly: {
-    fg: "#F87171",
+    fg: "#a12c42",
     bg: "rgba(248,113,113,0.10)",
     border: "rgba(248,113,113,0.25)",
   },
@@ -125,7 +70,7 @@ function CategoryPieChart({
             alignItems: "center",
             justifyContent: "center",
             height: 200,
-            color: "white",
+            color: "var(--ivory)",
             fontSize: 15,
             fontFamily: "'Outfit',sans-serif",
           }}
@@ -203,7 +148,7 @@ function CategoryPieChart({
                 />
               );
             })}
-            <circle cx={cx} cy={cy} r={42} fill="#111724" />
+            <circle cx={cx} cy={cy} r={42} fill="var(--bg-card)" />
           </svg>
 
           {/* ─── DYNAMIC centRAL HTML LABEL ─── */}
@@ -233,7 +178,7 @@ function CategoryPieChart({
                         fontFamily: "'Syne',sans-serif",
                         fontSize: 13,
                         fontWeight: 800,
-                        color: activeSeg.color,
+                        color: "var(--ivory)",
                         letterSpacing: "-0.02em",
                         textAlign: "center",
                       }}
@@ -243,7 +188,7 @@ function CategoryPieChart({
                     <div
                       style={{
                         fontSize: 11,
-                        color: "white",
+                        color: "var(--ivory)",
                         letterSpacing: "0.04em",
                         marginTop: 2,
                         textTransform: "uppercase",
@@ -268,7 +213,7 @@ function CategoryPieChart({
                       fontFamily: "'Syne',sans-serif",
                       fontSize: 15,
                       fontWeight: 800,
-                      color: "#FFFCF0",
+                      color: "var(--ivory)",
                       letterSpacing: "-0.03em",
                       textAlign: "center",
                     }}
@@ -278,7 +223,7 @@ function CategoryPieChart({
                   <div
                     style={{
                       fontSize: 8,
-                      color: "rgba(212,175,55,0.45)",
+                      color: "var(--amber)",
                       letterSpacing: "0.08em",
                       marginTop: 3,
                       textTransform: "uppercase",
@@ -300,7 +245,7 @@ function CategoryPieChart({
             display: "flex",
             flexDirection: "column",
             gap: 2,
-            minWidth: 140,
+            minWidth: "min(200px,100%)",
             flex: 1,
           }}
         >
@@ -316,7 +261,7 @@ function CategoryPieChart({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  padding: "6px 8px",
+                  gap: 8, flexWrap: "wrap", padding: "6px 8px",
                   fontSize: 12,
                   borderRadius: "6px",
                   cursor: "pointer",
@@ -331,7 +276,7 @@ function CategoryPieChart({
                     display: "flex",
                     alignItems: "center",
                     gap: 8,
-                    color: isSelected ? "var(--white)" : "rgba(255,252,240,0.5)",
+                    color: isSelected ? "var(--ivory)" : "var(--subtle)",
                     fontWeight: isSelected ? 600 : 400,
                   }}
                 >
@@ -347,10 +292,10 @@ function CategoryPieChart({
                   {seg.label}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontSize: 10.5, color: "rgba(212,175,55,0.4)" }}>
+                  <span style={{ fontSize: 10.5, color: "var(--amber)" }}>
                     {((seg.value / total) * 100).toFixed(0)}%
                   </span>
-                  <span style={{ color: "var(--white)", fontWeight: 600 }}>
+                  <span style={{ color: "var(--ivory)", fontWeight: 600 }}>
                     {showBalance ? `₹${seg.value.toLocaleString()}` : "••••"}
                   </span>
                 </div>
@@ -393,7 +338,7 @@ function MonthlyTrendLineChart({
             alignItems: "center",
             justifyContent: "center",
             height: 200,
-            color: "white",
+            color: "var(--ivory)",
             fontSize: 15,
             fontFamily: "'Outfit',sans-serif",
           }}
@@ -445,7 +390,7 @@ function MonthlyTrendLineChart({
           ))}
           <path d={areaPath} fill="url(#trendFill)" />
           <path
-            d={linePath}
+            className={styles.trend} pathLength={1} d={linePath}
             fill="none"
             stroke="#D4AF37"
             strokeWidth="2.5"
@@ -479,7 +424,7 @@ function MonthlyTrendLineChart({
                   fontFamily="'Outfit',sans-serif"
                   fontSize={isHovered ? "11" : "10"}
                   fontWeight="700"
-                  fill={isHovered ? "#D4AF37" : "#FFD166"}
+                  fill={isHovered ? "var(--champagne)" : "var(--ivory)"}
                   style={{ 
                     transition: "all 0.12s ease",
                     opacity: isHovered ? 1 : 0.75 
@@ -493,7 +438,7 @@ function MonthlyTrendLineChart({
                   textAnchor="middle"
                   fontFamily="'Outfit',sans-serif"
                   fontSize="10.5"
-                  fill={isHovered ? "rgba(212,175,55,0.8)" : "rgba(212,175,55,0.4)"}
+                  fill={isHovered ? "var(--champagne)" : "var(--subtle)"}
                   fontWeight={isHovered ? 600 : 400}
                 >
                   {p.label}
@@ -524,7 +469,7 @@ function IncomeExpenseBarChart({
             alignItems: "center",
             justifyContent: "center",
             height: 200,
-            color: "white",
+            color: "var(--ivory)",
             fontSize: 15,
             fontFamily: "'Outfit',sans-serif",
           }}
@@ -579,14 +524,14 @@ function IncomeExpenseBarChart({
             <div className={styles["chart-tooltip"]}>
               <div className={styles["tooltip-title"]}>{d.label}</div>
               <div className={styles["tooltip-row"]}>
-                <span style={{ color: "rgba(255,252,240,0.6)" }}>Income:</span>
+                <span style={{ color: "var(--subtle)" }}>Income:</span>
                 <span style={{ color: "var(--amber)", fontWeight: 700 }}>
                   {showBalance ? `₹${d.income.toLocaleString()}` : "••••"}
                 </span>
               </div>
               <div className={styles["tooltip-row"]}>
-                <span style={{ color: "rgba(255,252,240,0.6)" }}>Expense:</span>
-                <span style={{ color: "var(--white)", fontWeight: 700 }}>
+                <span style={{ color: "var(--subtle)" }}>Expense:</span>
+                <span style={{ color: "var(--ivory)", fontWeight: 700 }}>
                   {showBalance ? `₹${d.expense.toLocaleString()}` : "••••"}
                 </span>
               </div>
@@ -618,7 +563,7 @@ function IncomeExpenseBarChart({
                   borderRadius: "4px 4px 0 0",
                   minHeight: 4,
                   background:
-                    "linear-gradient(to top, rgba(44,29,85,0.5), rgba(44,29,85,0.95))",
+                    "linear-gradient(to top, #3c5b9c, #83a6ee)",
                   border: "1px solid rgba(212,175,55,0.15)",
                 }}
               />
@@ -626,7 +571,7 @@ function IncomeExpenseBarChart({
             <div
               style={{
                 fontSize: 10.5,
-                color: "rgba(212,175,55,0.4)",
+                color: "var(--amber)",
                 letterSpacing: "0.06em",
               }}
             >
@@ -641,7 +586,7 @@ function IncomeExpenseBarChart({
             display: "flex",
             alignItems: "center",
             gap: 6,
-            color: "rgba(255,252,240,0.35)",
+            color: "var(--muted)",
           }}
         >
           <div
@@ -659,7 +604,7 @@ function IncomeExpenseBarChart({
             display: "flex",
             alignItems: "center",
             gap: 6,
-            color: "rgba(255,252,240,0.35)",
+            color: "var(--muted)",
           }}
         >
           <div
@@ -667,7 +612,7 @@ function IncomeExpenseBarChart({
               width: 10,
               height: 3,
               borderRadius: 2,
-              background: "var(--navy2)",
+              background: "#83a6ee",
             }}
           />{" "}
           Expense
@@ -693,7 +638,7 @@ function TopMerchantsBarChart({
             alignItems: "center",
             justifyContent: "center",
             height: 200,
-            color: "white",
+            color: "var(--ivory)",
             fontSize: 15,
             fontFamily: "'Outfit',sans-serif",
           }}
@@ -721,8 +666,8 @@ function TopMerchantsBarChart({
                 fontSize: 12,
               }}
             >
-              <span style={{ color: "rgba(255,252,240,0.5)" }}>{d.label}</span>
-              <span style={{ color: "var(--white)", fontWeight: 600 }}>
+              <span style={{ color: "var(--subtle)" }}>{d.label}</span>
+              <span style={{ color: "var(--ivory)", fontWeight: 600 }}>
                 {showBalance ? `₹${d.value.toFixed(2)}` : "••••"}
               </span>
             </div>
@@ -810,28 +755,13 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 8,
-              flexShrink: 0,
-              background: accent.bg,
-              border: `1.5px solid ${accent.border}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: accent.fg,
-            }}
-          >
-            {INSIGHT_ICON[insight.type]}
-          </div>
+
           <div
             style={{
               fontFamily: "'Syne',sans-serif",
               fontSize: 13,
               fontWeight: 800,
-              color: "var(--white)",
+              color: "var(--ivory)",
               letterSpacing: "-0.01em",
             }}
           >
@@ -844,8 +774,8 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         style={{
           fontSize: 12,
           lineHeight: 1.6,
-          color: "rgba(255,252,240,0.45)",
-          paddingLeft: 40,
+          color: "var(--muted)",
+          marginTop: 8,
         }}
       >
         {insight.description}
@@ -874,7 +804,7 @@ function AIInsightsPanel({ insights }: { insights: AIInsight[] }) {
         <span
           style={{
             fontSize: 11,
-            color: "rgba(212,175,55,0.4)",
+            color: "var(--amber)",
             fontFamily: "'Outfit',sans-serif",
           }}
         >
@@ -895,21 +825,21 @@ function AIClassificationMonitor({ data }: { data: any }) {
 
   const trendIcon = (dir: string) => {
     if (dir === "up")
-      return <span style={{ color: "#6EE7A0", fontSize: 11 }}>↑</span>;
+      return <span style={{ color: "#087457", fontSize: 11 }}>↑</span>;
     if (dir === "down")
       return (
-        <span style={{ color: "rgba(255,100,100,0.8)", fontSize: 11 }}>↓</span>
+        <span style={{ color: "var(--expense-text)", fontSize: 11 }}>↓</span>
       );
     return (
-      <span style={{ color: "rgba(212,175,55,0.35)", fontSize: 11 }}>→</span>
+      <span style={{ color: "var(--amber)", fontSize: 11 }}>→</span>
     );
   };
 
   const trendColor = (dir: string) =>
     dir === "up"
-      ? "#6EE7A0"
+      ? "#087457"
       : dir === "down"
-        ? "rgba(255,100,100,0.8)"
+        ? "var(--expense-text)"
         : "rgba(212,175,55,0.35)";
 
   // Color palette cycling for bars
@@ -943,7 +873,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
           style={{
             fontSize: 40,
             fontWeight: 800,
-            color: "var(--white)",
+            color: "var(--ivory)",
             lineHeight: 1,
           }}
         >
@@ -969,7 +899,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
           fontSize: 11,
           letterSpacing: "0.1em",
           textTransform: "uppercase",
-          color: "rgba(212,175,55,0.45)",
+          color: "var(--amber)",
           fontFamily: "'Outfit',sans-serif",
           fontWeight: 700,
           marginBottom: 24,
@@ -1018,7 +948,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
                     style={{
                       fontSize: 12.5,
                       fontFamily: "'Outfit',sans-serif",
-                      color: "rgba(255,252,240,0.75)",
+                      color: "var(--subtle)",
                       fontWeight: 500,
                     }}
                   >
@@ -1043,7 +973,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
                       fontSize: 12.5,
                       fontFamily: "'Outfit',sans-serif",
                       fontWeight: 700,
-                      color: "var(--white)",
+                      color: "var(--ivory)",
                       minWidth: 38,
                       textAlign: "right",
                     }}
@@ -1093,7 +1023,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
             fontSize: 10.5,
             letterSpacing: "0.1em",
             textTransform: "uppercase",
-            color: "rgba(212,175,55,0.35)",
+            color: "var(--amber)",
             fontFamily: "'Outfit',sans-serif",
             fontWeight: 700,
           }}
@@ -1104,7 +1034,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
           style={{
             fontSize: 11,
             fontFamily: "'Outfit',sans-serif",
-            color: "rgba(212,175,55,0.45)",
+            color: "var(--amber)",
           }}
         >
           Top:{" "}
@@ -1140,45 +1070,45 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
   > = {
     semantic_ai: {
       label: "Semantic AI",
-      color: "#D4AF37",
+      color: "var(--champagne)",
       bg: "rgba(212,175,55,0.12)",
     },
     person_rule: {
       label: "Person Rule",
-      color: "#6EE7A0",
+      color: "#087457",
       bg: "rgba(110,231,160,0.12)",
     },
     credit_rule: {
       label: "Credit Rule",
-      color: "rgba(148,130,255,1)",
+      color: "#6045A6",
       bg: "rgba(148,130,255,0.12)",
     },
     keyword_rule: {
       label: "Keyword Rule",
-      color: "rgba(96,200,255,1)",
+      color: "#105982",
       bg: "rgba(96,200,255,0.12)",
     },
     merchant_prior: {
       label: "Merchant Prior",
-      color: "rgba(255,168,96,1)",
+      color: "#934511",
       bg: "rgba(255,168,96,0.12)",
     },
   };
   const getSource = (s: string) =>
     sourceMeta[s] ?? {
       label: s,
-      color: "rgba(255,252,240,0.4)",
+      color: "var(--muted)",
       bg: "rgba(255,255,255,0.06)",
     };
 
   const confColor = (c: number) =>
-    c >= 90 ? "#6EE7A0" : c >= 60 ? "#D4AF37" : "rgba(255,100,100,0.8)";
+    c >= 90 ? "#087457" : c >= 60 ? "var(--champagne)" : "var(--expense-text)";
   const confBarColor = (c: number) =>
     c >= 90
       ? "rgba(110,231,160,0.75)"
       : c >= 60
         ? "rgba(212,175,55,0.8)"
-        : "rgba(255,100,100,0.7)";
+        : "var(--expense-text)";
 
   const handleFilter = (fn: () => void) => {
     fn();
@@ -1217,7 +1147,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
 
   const pillStyle = (
     active: boolean,
-    color = "#D4AF37",
+    color = "var(--champagne)",
   ): React.CSSProperties => ({
     padding: "4px 11px",
     borderRadius: 20,
@@ -1227,15 +1157,15 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
     fontFamily: "'Outfit',sans-serif",
     fontWeight: active ? 700 : 400,
     border: `1.5px solid ${active ? color : "rgba(212,175,55,0.18)"}`,
-    background: active ? `${color}22` : "rgba(212,175,55,0.04)",
-    color: active ? color : "rgba(255,252,240,0.38)",
+    background: active ? "var(--amber-soft)" : "rgba(212,175,55,0.04)",
+    color: active ? color : "var(--subtle)",
   });
 
   const colHdrStyle: React.CSSProperties = {
     fontSize: 9.5,
     letterSpacing: "0.12em",
     textTransform: "uppercase",
-    color: "rgba(212,175,55,0.4)",
+    color: "var(--amber)",
     fontWeight: 700,
     fontFamily: "'Outfit',sans-serif",
   };
@@ -1262,7 +1192,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
           <div
             style={{
               fontSize: 11,
-              color: "rgba(212,175,55,0.38)",
+              color: "var(--amber)",
               fontFamily: "'Outfit',sans-serif",
             }}
           >
@@ -1276,11 +1206,11 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               value: `${avgConf}%`,
               color: confColor(avgConf),
             },
-            { label: "High ≥90", value: highConf, color: "#6EE7A0" },
+            { label: "High ≥90", value: highConf, color: "#087457" },
             {
               label: "Low <60",
               value: lowConf,
-              color: "rgba(255,100,100,0.8)",
+              color: "var(--expense-text)",
             },
           ].map((k) => (
             <div
@@ -1306,7 +1236,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               <div
                 style={{
                   fontSize: 9.5,
-                  color: "rgba(212,175,55,0.38)",
+                  color: "var(--amber)",
                   fontFamily: "'Outfit',sans-serif",
                   marginTop: 2,
                 }}
@@ -1349,7 +1279,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
             background: "rgba(212,175,55,0.07)",
             border: `1.5px solid ${search ? "rgba(212,175,55,0.5)" : "rgba(212,175,55,0.2)"}`,
             borderRadius: 8,
-            color: "#FFFCF0",
+            color: "var(--ivory)",
             fontSize: 12,
             fontFamily: "'Outfit',sans-serif",
             padding: "8px 30px 8px 32px",
@@ -1366,7 +1296,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               transform: "translateY(-50%)",
               background: "none",
               border: "none",
-              color: "rgba(212,175,55,0.5)",
+              color: "var(--amber)",
               cursor: "pointer",
               fontSize: 16,
               lineHeight: 1,
@@ -1456,7 +1386,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
             style={{
               textAlign: "center",
               padding: "32px 0",
-              color: "white",
+              color: "var(--ivory)",
               fontSize: 15,
               fontFamily: "'Outfit',sans-serif",
             }}
@@ -1503,7 +1433,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                       justifyContent: "center",
                       fontSize: 11,
                       fontWeight: 700,
-                      color: "#D4AF37",
+                      color: "var(--champagne)",
                     }}
                   >
                     {m.merchant.charAt(0).toUpperCase()}
@@ -1511,7 +1441,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                   <span
                     style={{
                       fontSize: 12.5,
-                      color: "rgba(255,252,240,0.8)",
+                      color: "var(--subtle)",
                       fontFamily: "'Outfit',sans-serif",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -1526,7 +1456,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                 <div
                   style={{
                     fontSize: 12,
-                    color: "rgba(255,252,240,0.5)",
+                    color: "var(--subtle)",
                     fontFamily: "'Outfit',sans-serif",
                   }}
                 >
@@ -1542,7 +1472,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                       fontWeight: 600,
                       color: src.color,
                       background: src.bg,
-                      border: `1px solid ${src.color}30`,
+                      border: "1px solid var(--line)",
                       borderRadius: 20,
                       padding: "2px 8px",
                       whiteSpace: "nowrap",
@@ -1603,12 +1533,12 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
           <span
             style={{
               fontSize: 11,
-              color: "rgba(212,175,55,0.38)",
+              color: "var(--amber)",
               fontFamily: "'Outfit',sans-serif",
             }}
           >
             {filtered.length} results · page{" "}
-            <span style={{ color: "#D4AF37", fontWeight: 700 }}>
+            <span style={{ color: "var(--champagne)", fontWeight: 700 }}>
               {safePage}
             </span>{" "}
             of {totalPages}
@@ -1640,7 +1570,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
                   fontWeight: 600,
                   background: "rgba(212,175,55,0.07)",
                   border: "1.5px solid rgba(212,175,55,0.22)",
-                  color: btn.disabled ? "rgba(212,175,55,0.2)" : "#D4AF37",
+                  color: btn.disabled ? "var(--subtle)" : "var(--champagne)",
                   opacity: btn.disabled ? 0.5 : 1,
                   cursor: btn.disabled ? "not-allowed" : "pointer",
                 }}
@@ -1691,7 +1621,7 @@ export default function AnalyticsTab({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+          gridTemplateColumns: "repeat(auto-fit,minmax(min(210px,100%),1fr))",
           gap: 14,
           marginBottom: 24,
         }}
@@ -1707,7 +1637,7 @@ export default function AnalyticsTab({
                 fontSize: 9.5,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
-                color: "rgba(212,175,55,0.45)",
+                color: "var(--amber)",
                 fontWeight: 700,
                 marginBottom: 10,
               }}
@@ -1719,7 +1649,7 @@ export default function AnalyticsTab({
                 fontFamily: "'Syne',sans-serif",
                 fontSize: 20,
                 fontWeight: 800,
-                color: "var(--white)",
+                color: "var(--ivory)",
                 letterSpacing: "-0.03em",
               }}
             >
@@ -1731,7 +1661,7 @@ export default function AnalyticsTab({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1.6fr",
+          gridTemplateColumns: "var(--panels, 1fr 1.6fr)",
           gap: 18,
           marginBottom: 18,
         }}
@@ -1746,7 +1676,7 @@ export default function AnalyticsTab({
         />
       </div>
       <div
-        style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 18 }}
+        style={{ display: "grid", gridTemplateColumns: "var(--panels, 1.4fr 1fr)", gap: 18 }}
       >
         <IncomeExpenseBarChart
           data={analytics.data.incomeExpense}
@@ -1760,7 +1690,7 @@ export default function AnalyticsTab({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr",
+          gridTemplateColumns: "var(--panels,1fr 1fr)",
           gap: 18,
           marginTop: 18,
         }}

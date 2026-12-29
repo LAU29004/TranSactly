@@ -16,6 +16,7 @@ function browser() {
     storage.set('auth_token', 'synthetic')
     storage.set('refresh_token', 'fixture')
   }
+  const server = new Map()
   function page() {
     const events = {}
     const window = { addEventListener: (name, cb) => events[name] = cb, location: { replace() {} } }
@@ -43,8 +44,19 @@ function browser() {
       post: async () => { handlers.calls++; throw Error('denied') },
     }
     imports.axios = {default: axios}
+    imports['./Api.client'] = {default: {
+      defaults: {headers:{common:{}}},
+      post: async (url, data) => {
+        assert.equal(url, '/finance/budgets?mode=manual')
+        server.set(auth.accountId(), [data])
+        return {data}
+      },
+      get: async () => ({data:{budgets:server.get(auth.accountId()) || []}})
+    }}
+    const service = load('services/budgetService')
+    service.setLedger({mode:'manual'})
     return {auth, events, handlers, env, api: load('services/Api.client'),
-      budgets: load('services/budgetService').budgetService}
+      budgets: service.budgetService}
   }
   return {login, page, storage}
 }

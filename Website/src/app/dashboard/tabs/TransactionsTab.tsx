@@ -44,7 +44,7 @@ const calNavStyle: React.CSSProperties = {
   background: "none",
   border: "1.5px solid rgba(212,175,55,0.25)",
   borderRadius: 6,
-  color: "#D4AF37",
+  color: "var(--champagne)",
   fontSize: 16,
   width: 28,
   height: 28,
@@ -74,10 +74,10 @@ function YearSelector({
         top: "100%",
         left: "50%",
         transform: "translateX(-50%)",
-        background: "#2C1D55",
+        background: "var(--bg-card)",
         border: "1.5px solid rgba(212,175,55,0.35)",
         borderRadius: 10,
-        boxShadow: "6px 6px 0 #0A0E17",
+        boxShadow: "0 24px 60px #0007",
         zIndex: 200,
         padding: 8,
         minWidth: 120,
@@ -106,7 +106,7 @@ function YearSelector({
                   ? "1px solid rgba(212,175,55,0.5)"
                   : "1px solid transparent",
               borderRadius: 6,
-              color: y === year ? "#D4AF37" : "rgba(255,252,240,0.7)",
+              color: y === year ? "var(--champagne)" : "var(--subtle)",
               fontSize: 12,
               fontFamily: "'Outfit',sans-serif",
               fontWeight: y === year ? 700 : 400,
@@ -158,10 +158,10 @@ function MonthYearPicker({
         top: "calc(100% + 4px)",
         left: "50%",
         transform: "translateX(-50%)",
-        background: "#2C1D55",
+        background: "var(--bg-card)",
         border: "2px solid rgba(212,175,55,0.3)",
         borderRadius: 12,
-        boxShadow: "6px 6px 0 #0A0E17",
+        boxShadow: "0 24px 60px #0007",
         zIndex: 300,
         padding: 14,
         minWidth: 240,
@@ -186,7 +186,7 @@ function MonthYearPicker({
             background: "rgba(212,175,55,0.1)",
             border: "1px solid rgba(212,175,55,0.3)",
             borderRadius: 6,
-            color: "#FFFCF0",
+            color: "var(--ivory)",
             fontSize: 13,
             fontFamily: "'Syne',sans-serif",
             fontWeight: 700,
@@ -196,7 +196,7 @@ function MonthYearPicker({
           }}
         >
           {years.map((y) => (
-            <option key={y} value={y} style={{ background: "#111724" }}>
+            <option key={y} value={y} style={{ background: "var(--bg-card)" }}>
               {y}
             </option>
           ))}
@@ -235,7 +235,7 @@ function MonthYearPicker({
                 border: active
                   ? "1.5px solid rgba(212,175,55,0.55)"
                   : "1.5px solid transparent",
-                color: active ? "#D4AF37" : "rgba(255,252,240,0.6)",
+                color: active ? "var(--champagne)" : "var(--subtle)",
               }}
             >
               {m}
@@ -303,12 +303,12 @@ function Calendar({
   return (
     <div
       style={{
-        background: "#2C1D55",
+        background: "var(--bg-card)",
         border: "2px solid rgba(212,175,55,0.3)",
         borderRadius: 12,
         padding: 16,
-        boxShadow: "6px 6px 0 #0A0E17",
-        minWidth: 280,
+        boxShadow: "0 24px 60px #0007",
+        minWidth: "min(280px,80vw)",
       }}
     >
       {/* Month/Year Header */}
@@ -342,7 +342,7 @@ function Calendar({
               fontFamily: "'Syne',sans-serif",
               fontWeight: 800,
               fontSize: 13,
-              color: "#FFFCF0",
+              color: "var(--ivory)",
             }}
           >
             {monthName}&nbsp;
@@ -354,7 +354,7 @@ function Calendar({
                 setShowMonthYearPicker(false);
               }}
               style={{
-                color: "#D4AF37",
+                color: "var(--champagne)",
                 textDecoration: "underline dotted",
                 textUnderlineOffset: 3,
                 cursor: "pointer",
@@ -362,7 +362,7 @@ function Calendar({
             >
               {calYear}
             </span>
-            <span style={{ color: "rgba(212,175,55,0.5)", fontSize: 10 }}>
+            <span style={{ color: "var(--amber)", fontSize: 10 }}>
               ▾
             </span>
           </button>
@@ -398,7 +398,7 @@ function Calendar({
       <div
         style={{
           fontSize: 10.5,
-          color: "rgba(212,175,55,0.4)",
+          color: "var(--amber)",
           marginBottom: 8,
           fontFamily: "'Outfit',sans-serif",
         }}
@@ -420,7 +420,7 @@ function Calendar({
             style={{
               fontSize: 9.5,
               textAlign: "center",
-              color: "rgba(212,175,55,0.4)",
+              color: "var(--amber)",
               fontWeight: 700,
               letterSpacing: "0.06em",
               padding: "4px 0",
@@ -447,7 +447,7 @@ function Calendar({
           );
 
           let bg = "none";
-          let color = "rgba(255,252,240,0.55)";
+          let color = "var(--subtle)";
           let radius = "6px";
           let fw: number | string = 400;
           let outline = "none";
@@ -466,11 +466,11 @@ function Calendar({
             bg = isConfirmedRange
               ? "rgba(212,175,55,0.14)"
               : "rgba(212,175,55,0.07)";
-            color = "#FFD166";
+            color = "var(--champagne)";
             radius = "0";
           } else if (isHovered && dateFrom && !dateTo) {
             bg = "rgba(212,175,55,0.1)";
-            color = "#D4AF37";
+            color = "var(--champagne)";
           }
 
           if (isToday && !isStart && !isEnd) {
@@ -530,7 +530,7 @@ function Calendar({
               background: "rgba(212,175,55,0.08)",
               border: "1px solid rgba(212,175,55,0.2)",
               borderRadius: 6,
-              color: "rgba(255,252,240,0.5)",
+              color: "var(--subtle)",
               padding: "5px 10px",
               cursor: "pointer",
             }}
@@ -545,7 +545,7 @@ function Calendar({
               fontSize: 11,
               fontFamily: "'Outfit',sans-serif",
               fontWeight: 600,
-              color: "rgba(255,100,100,0.7)",
+              color: "var(--expense-text)",
               background: "rgba(255,100,100,0.08)",
               border: "1px solid rgba(255,100,100,0.2)",
               borderRadius: 6,
@@ -621,7 +621,7 @@ function CalendarPicker({
             : "rgba(212,175,55,0.08)",
           border: `1.5px solid ${hasRange ? "rgba(212,175,55,0.55)" : "rgba(212,175,55,0.28)"}`,
           borderRadius: 8,
-          color: "#FFFCF0",
+          color: "var(--ivory)",
           fontSize: 12,
           fontFamily: "'Outfit',sans-serif",
           padding: "8px 12px",
@@ -683,7 +683,7 @@ function SearchBar({
           fontSize: 9.5,
           letterSpacing: "0.12em",
           textTransform: "uppercase",
-          color: "rgba(212,175,55,0.5)",
+          color: "var(--amber)",
           fontWeight: 700,
         }}
       >
@@ -718,7 +718,7 @@ function SearchBar({
             background: "rgba(212,175,55,0.08)",
             border: `1.5px solid ${value ? "rgba(212,175,55,0.55)" : "rgba(212,175,55,0.28)"}`,
             borderRadius: 8,
-            color: "#FFFCF0",
+            color: "var(--ivory)",
             fontSize: 12,
             fontFamily: "'Outfit',sans-serif",
             padding: "8px 12px 8px 32px",
@@ -734,7 +734,7 @@ function SearchBar({
               right: 8,
               background: "none",
               border: "none",
-              color: "rgba(212,175,55,0.5)",
+              color: "var(--amber)",
               cursor: "pointer",
               fontSize: 14,
               lineHeight: 1,
@@ -756,14 +756,14 @@ const filterLabelStyle: React.CSSProperties = {
   fontSize: 9.5,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
-  color: "rgba(212,175,55,0.5)",
+  color: "var(--amber)",
   fontWeight: 700,
 };
 const selectStyle: React.CSSProperties = {
   background: "rgba(212,175,55,0.08)",
   border: "1.5px solid rgba(212,175,55,0.28)",
   borderRadius: 8,
-  color: "#FFFCF0",
+  color: "var(--ivory)",
   fontSize: 12,
   fontFamily: "'Outfit',sans-serif",
   padding: "8px 12px",
@@ -807,12 +807,11 @@ function FilterBar({
   return (
     <div
       style={{
-        background: "#111724",
-        border: "2px solid rgba(212,175,55,0.22)",
+        background: "var(--panel)", border: "var(--stroke)",
         borderRadius: 14,
         padding: "18px 20px",
         marginBottom: 18,
-        boxShadow: "4px 4px 0 #0A0E17",
+        boxShadow: "0 12px 30px #0002",
       }}
     >
       <div
@@ -841,7 +840,7 @@ function FilterBar({
               <option
                 key={c}
                 value={c}
-                style={{ background: "#111724", color: "#FFFCF0" }}
+                style={{ background: "var(--bg-card)", color: "var(--ivory)" }}
               >
                 {c}
               </option>
@@ -873,7 +872,7 @@ function FilterBar({
                     background: active
                       ? "rgba(212,175,55,0.2)"
                       : "rgba(212,175,55,0.05)",
-                    color: active ? "#D4AF37" : "rgba(255,252,240,0.4)",
+                    color: active ? "var(--champagne)" : "var(--subtle)",
                   }}
                 >
                   {label}
@@ -907,7 +906,7 @@ function FilterBar({
           <span
             style={{
               fontSize: 11,
-              color: "rgba(212,175,55,0.5)",
+              color: "var(--amber)",
               whiteSpace: "nowrap",
             }}
           >
@@ -928,7 +927,7 @@ function FilterBar({
                 fontSize: 11,
                 fontFamily: "'Outfit',sans-serif",
                 fontWeight: 600,
-                color: "rgba(255,100,100,0.7)",
+                color: "var(--expense-text)",
                 background: "rgba(255,100,100,0.08)",
                 border: "1px solid rgba(255,100,100,0.2)",
                 borderRadius: 6,
@@ -939,7 +938,7 @@ function FilterBar({
                 gap: 4,
               }}
             >
-              ✕ Clear filters
+              Clear filters
             </button>
           )}
         </div>
@@ -983,7 +982,7 @@ function Pagination({
           fontWeight: 600,
           background: "rgba(212,175,55,0.07)",
           border: "1.5px solid rgba(212,175,55,0.22)",
-          color: page === 1 ? "rgba(212,175,55,0.25)" : "#D4AF37",
+          color: page === 1 ? "var(--subtle)" : "var(--champagne)",
           opacity: page === 1 ? 0.5 : 1,
         }}
       >
@@ -994,12 +993,12 @@ function Pagination({
         style={{
           fontSize: 12,
           fontFamily: "'Outfit',sans-serif",
-          color: "rgba(255,252,240,0.5)",
+          color: "var(--subtle)",
         }}
       >
-        Page <span style={{ color: "#D4AF37", fontWeight: 700 }}>{page}</span>{" "}
+        Page <span style={{ color: "var(--champagne)", fontWeight: 700 }}>{page}</span>{" "}
         of{" "}
-        <span style={{ color: "#FFFCF0", fontWeight: 600 }}>{totalPages}</span>
+        <span style={{ color: "var(--ivory)", fontWeight: 600 }}>{totalPages}</span>
       </span>
 
       <button
@@ -1014,7 +1013,7 @@ function Pagination({
           fontWeight: 600,
           background: "rgba(212,175,55,0.07)",
           border: "1.5px solid rgba(212,175,55,0.22)",
-          color: page === totalPages ? "rgba(212,175,55,0.25)" : "#D4AF37",
+          color: page === totalPages ? "var(--subtle)" : "var(--champagne)",
           opacity: page === totalPages ? 0.5 : 1,
         }}
       >
@@ -1060,18 +1059,18 @@ function TxCard({ tx }: { tx: Transaction }) {
               flexShrink: 0,
             }}
           >
-            {tx.icon}
+            {tx.name.trim().charAt(0).toUpperCase()}
           </div>
           <div>
             <div
-              style={{ color: "var(--white)", fontSize: 13, fontWeight: 600 }}
+              style={{ color: "var(--ivory)", fontSize: 13, fontWeight: 600 }}
             >
               {tx.name}
             </div>
             <div
               style={{
                 fontSize: 10,
-                color: "rgba(212,175,55,0.38)",
+                color: "var(--amber)",
                 marginTop: 1,
               }}
             >
@@ -1084,7 +1083,7 @@ function TxCard({ tx }: { tx: Transaction }) {
             style={{
               fontWeight: 700,
               fontSize: 14,
-              color: tx.amount > 0 ? "var(--amber3)" : "rgba(255,252,240,0.6)",
+              color: tx.amount > 0 ? "var(--champagne)" : "var(--subtle)",
             }}
           >
             {tx.amount > 0 ? "+" : ""}₹{Math.abs(tx.amount).toFixed(2)}
@@ -1099,14 +1098,14 @@ function TxCard({ tx }: { tx: Transaction }) {
                 tx.type === "credit"
                   ? "rgba(80,220,120,0.12)"
                   : "rgba(212,175,55,0.1)",
-              color: tx.type === "credit" ? "#6EE7A0" : "var(--amber3)",
+              color: tx.type === "credit" ? "#087457" : "var(--champagne)",
             }}
           >
             {tx.type}
           </span>
         </div>
       </div>
-      <div style={{ fontSize: 11, color: "rgba(212,175,55,0.45)" }}>
+      <div style={{ fontSize: 11, color: "var(--amber)" }}>
         <span
           style={{
             background: "rgba(212,175,55,0.08)",
@@ -1393,7 +1392,7 @@ function exportTransactionsPDF(
   const dropdownItemStyle: React.CSSProperties = {
     background: "none",
     border: "none",
-    color: "rgba(255,252,240,0.8)",
+    color: "var(--subtle)",
     fontFamily: "'Outfit',sans-serif",
     fontSize: 12,
     padding: "8px 14px",
@@ -1429,7 +1428,7 @@ function exportTransactionsPDF(
                 style={{
                   fontSize: 11,
                   fontWeight: 400,
-                  color: "rgba(212,175,55,0.4)",
+                  color: "var(--amber)",
                   marginLeft: 10,
                   fontFamily: "'Outfit',sans-serif",
                 }}
@@ -1457,7 +1456,7 @@ function exportTransactionsPDF(
                 <path d="M8 2v9M4 8l4 4 4-4M2 14h12" />
               </svg>
               Export As
-              <span style={{ fontSize: 10, color: "rgba(212,175,55,0.6)" }}>
+              <span style={{ fontSize: 10, color: "var(--champagne)" }}>
                 ▾
               </span>
             </button>
@@ -1469,10 +1468,10 @@ function exportTransactionsPDF(
                   top: "calc(100% + 6px)",
                   right: 0,
                   zIndex: 150,
-                  background: "#2C1D55",
+                  background: "var(--bg-card)",
                   border: "1.5px solid rgba(212,175,55,0.3)",
                   borderRadius: 10,
-                  boxShadow: "4px 4px 0 #0A0E17",
+                  boxShadow: "0 12px 30px #0002",
                   padding: "6px 0",
                   minWidth: 130,
                   display: "flex",
@@ -1487,11 +1486,11 @@ function exportTransactionsPDF(
                   style={dropdownItemStyle}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = "rgba(212,175,55,0.1)";
-                    e.currentTarget.style.color = "#D4AF37";
+                    e.currentTarget.style.color = "var(--champagne)";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "none";
-                    e.currentTarget.style.color = "rgba(255,252,240,0.8)";
+                    e.currentTarget.style.color = "var(--subtle)";
                   }}
                 >
                   Export CSV
@@ -1504,11 +1503,11 @@ function exportTransactionsPDF(
                   style={dropdownItemStyle}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = "rgba(212,175,55,0.1)";
-                    e.currentTarget.style.color = "#D4AF37";
+                    e.currentTarget.style.color = "var(--champagne)";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "none";
-                    e.currentTarget.style.color = "rgba(255,252,240,0.8)";
+                    e.currentTarget.style.color = "var(--subtle)";
                   }}
                 >
                   Export Excel
@@ -1521,11 +1520,11 @@ function exportTransactionsPDF(
                   style={dropdownItemStyle}
                   onMouseEnter={(e) => {
                     e.currentTarget.style.background = "rgba(212,175,55,0.1)";
-                    e.currentTarget.style.color = "#D4AF37";
+                    e.currentTarget.style.color = "var(--champagne)";
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = "none";
-                    e.currentTarget.style.color = "rgba(255,252,240,0.8)";
+                    e.currentTarget.style.color = "var(--subtle)";
                   }}
                 >
                   Export PDF
@@ -1547,7 +1546,7 @@ function exportTransactionsPDF(
             <div
               style={{
                 fontSize: 14,
-                color: "rgba(255,252,240,0.25)",
+                color: "var(--muted)",
                 marginTop: 12,
                 fontFamily: "'Outfit',sans-serif",
               }}
@@ -1614,9 +1613,9 @@ function exportTransactionsPDF(
                             fontSize: 14,
                           }}
                         >
-                          {tx.icon}
+                          {tx.name.trim().charAt(0).toUpperCase()}
                         </div>
-                        <span style={{ color: "var(--white)", fontSize: 13 }}>
+                        <span style={{ color: "var(--ivory)", fontSize: 13 }}>
                           {tx.name}
                         </span>
                       </div>
@@ -1624,7 +1623,7 @@ function exportTransactionsPDF(
                     <td>
                       <span className={styles["tx-cat"]}>{tx.category}</span>
                     </td>
-                    <td style={{ fontSize: 11, color: "rgba(212,175,55,0.38)" }}>
+                    <td style={{ fontSize: 11, color: "var(--amber)" }}>
                       {tx.date}
                     </td>
                     <td style={{ textAlign: "right" }}>
@@ -1634,8 +1633,8 @@ function exportTransactionsPDF(
                           fontSize: 13.5,
                           color:
                             tx.amount > 0
-                              ? "var(--amber3)"
-                              : "rgba(255,252,240,0.6)",
+                              ? "var(--champagne)"
+                              : "var(--subtle)",
                         }}
                       >
                         {tx.amount > 0 ? "+" : ""}₹
@@ -1653,7 +1652,7 @@ function exportTransactionsPDF(
                               ? "rgba(80,220,120,0.12)"
                               : "rgba(212,175,55,0.1)",
                           color:
-                            tx.type === "credit" ? "#6EE7A0" : "var(--amber3)",
+                            tx.type === "credit" ? "#087457" : "var(--champagne)",
                         }}
                       >
                         {tx.type}
@@ -1703,32 +1702,32 @@ function exportTransactionsPDF(
                 .reduce((s, t) => s + t.amount, 0);
               return (
                 <>
-                  <span style={{ color: "rgba(212,175,55,0.4)" }}>
+                  <span style={{ color: "var(--amber)" }}>
                     Net:{" "}
                     <span
                       style={{
                         fontWeight: 700,
                         color:
-                          net >= 0 ? "var(--amber3)" : "rgba(255,100,100,0.8)",
+                          net >= 0 ? "var(--champagne)" : "var(--expense-text)",
                       }}
                     >
                       {net >= 0 ? "+" : ""}₹{Math.abs(net).toFixed(2)}
                     </span>
                   </span>
-                  <span style={{ color: "rgba(212,175,55,0.4)" }}>
+                  <span style={{ color: "var(--amber)" }}>
                     Total out:{" "}
                     <span
                       style={{
                         fontWeight: 700,
-                        color: "rgba(255,252,240,0.6)",
+                        color: "var(--subtle)",
                       }}
                     >
                       ₹{out.toFixed(2)}
                     </span>
                   </span>
-                  <span style={{ color: "rgba(212,175,55,0.4)" }}>
+                  <span style={{ color: "var(--amber)" }}>
                     Total in:{" "}
-                    <span style={{ fontWeight: 700, color: "var(--amber3)" }}>
+                    <span style={{ fontWeight: 700, color: "var(--champagne)" }}>
                       +₹{ins.toFixed(2)}
                     </span>
                   </span>

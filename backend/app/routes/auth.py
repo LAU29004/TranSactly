@@ -98,6 +98,10 @@ def google_login(
                 google_user["picture"],
             )
 
+        if user.email != google_user["email"]:
+            user.email = google_user["email"]
+            db.commit()
+
         access_token = (
             create_access_token(
                 user.id

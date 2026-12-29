@@ -2,6 +2,7 @@
 from decimal import Decimal
 
 from app.config.settings import settings
+from app.services.finance_scope import storage_zone
 from app.db.session import SessionLocal
 from app.services.financial.engine import FinancialEngine, Filters, safe
 from app.services.subscriptions.subscriptions_service import get_user_subscriptions
@@ -25,7 +26,7 @@ def execute(principal, name, args, *, check_anomaly=False):
                               for r in rows[:20]],
         }
 
-    if not settings.TRANSACTION_STORAGE_TIMEZONE:
+    if not (storage_zone.get() or settings.TRANSACTION_STORAGE_TIMEZONE):
         raise StorageZoneRequired
     period = args.period()
     result = {"period": {"start_date": args.start_date.isoformat(),
@@ -36,7 +37,7 @@ def execute(principal, name, args, *, check_anomaly=False):
 
 def financial_result(principal, name, filters, result, limit, check_anomaly):
     with SessionLocal() as db:
-        engine = FinancialEngine(db, principal, legacy_zone=settings.TRANSACTION_STORAGE_TIMEZONE)
+        engine = FinancialEngine(db, principal, legacy_zone=(storage_zone.get() or settings.TRANSACTION_STORAGE_TIMEZONE))
         if name == "get_income":
             income = engine.aggregate("income", filters)
             return dict(result, income=str(income.result), credits=income.count)

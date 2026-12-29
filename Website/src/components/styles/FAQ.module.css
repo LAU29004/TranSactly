@@ -246,4 +246,17 @@
   }
   .faqStepTop { margin-bottom: 12px; }
   .faqStepLine { display: none; }
+}.faqSection {background:linear-gradient(#f0f5fa,#fbfaf6)}
+.faqDotField,.faqRule,.faqHeadingAccent:after,.faqStepLine,.faqItem[hidden] {display:none}
+.faqList {display:flex;flex-direction:column;margin:0 auto 40px;max-width:800px;gap:0}
+.faqItem {width:100%;flex-direction:row;border-top:1px solid #ffffff20;padding:30px 0;gap:22px}
+.faqStepTop {width:auto;align-items:start}
+.faqStepNumber {background:#efc77e14;box-shadow:none;color:var(--champagne);border:1px solid #efc77e66}
+.faqBody,.faqBody:hover {background:none;box-shadow:none;border:none;transform:none;padding:0}
+.faqQuestion {font-size:22px;color:var(--ivory);letter-spacing:-.03em}
+.faqAnswer {font-size:16px;color:var(--subtle)}
+.faqNextBtn,.faqNextBtn:hover {background:white;box-shadow:none;border:1px solid var(--line);border-radius:32px;color:var(--champagne)}
+@media(prefers-reduced-motion:no-preference){
+ .faqItemVisible {animation:appear .6s ease both}
+ @keyframes appear {from {opacity:0;transform:translateY(25px)}}
 }

@@ -1,3 +1,4 @@
+from app.services.finance_scope import mode
 from app.models.ai_chat import (
     AIChatMessage,
 )
@@ -13,7 +14,7 @@ def create_chat_message(
 ):
     message = AIChatMessage(
         user_id=user_id,
-        role=role,
+        role="demo:" + role if mode.get() == "demo" else role,
         content=content,
     )
 

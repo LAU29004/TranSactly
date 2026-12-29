@@ -16,30 +16,22 @@ import {
   RefreshControl,
   TouchableOpacity,
   Alert,
-  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import RNFS from 'react-native-fs';
 import Share from 'react-native-share';
 import { Buffer } from 'buffer';
-import { parseSMSIntoTransactions } from '../services/readSms';
 import { type InsightObject, type ComparisonPeriod } from '../utils/insights';
 import TransactionCard from '../components/TransactionCard';
-import { useTransactions } from '../context/TransactionContext';
+import { useLedger } from '../context/LedgerContext';
 import { useTheme } from '../context/ThemeContext';
 import { downloadExcel } from '../services/api/exportApi';
-import {
-  checkSmsPermission,
-  requestSmsPermission,
-  type PermState,
-} from '../services/smsPermissions';
 import { fetchHomeData } from '../services/api/homeApi';
 import { fetchInsights } from '../services/api/insightsApi';
 import HomeHeader from '../components/home/HomeHeader';
 import AIInsightsSection from '../components/home/AIInsightsSection';
 import ChartsSection from '../components/home/ChartsSection';
-import FloatingActionButton from '../components/home/FloatingActionButton';
 import EmptyState from '../components/home/EmptyState';
 import SecurityStatusCard from '../components/home/SecurityStatusCard';
 import { Space, Font } from '../theme';
@@ -78,14 +70,14 @@ const getDateRange = (period: ComparisonPeriod) => {
 const HomeScreen: React.FC = () => {
   const { theme } = useTheme();
   const navigation = useNavigation<any>();
-  const { transactions, setTransactions } = useTransactions();
+  const {state,refresh} = useLedger();
 
   const [homeData, setHomeData] = useState<any>(null);
   const [insightsData, setInsightsData] = useState<any>(null);
-  const [permState, setPermState] = useState<PermState>('checking');
   const [comparisonPeriod, setComparisonPeriod] =
     useState<ComparisonPeriod>('month');
   const [page, setPage] = useState(1);
+  useEffect(()=>{setPage(1)},[state.revision]);
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
@@ -146,11 +138,11 @@ const HomeScreen: React.FC = () => {
   // so only one request goes out.
   useEffect(() => {
     loadHomeData(comparisonPeriod, page);
-  }, [comparisonPeriod, page, loadHomeData]);
+  }, [comparisonPeriod, page, loadHomeData, state.revision, state.today]);
 
   useEffect(() => {
     loadInsights(comparisonPeriod);
-  }, [comparisonPeriod, loadInsights]);
+  }, [comparisonPeriod, loadInsights,state.revision,state.today]);
 
   const handlePeriodChange = useCallback((period: ComparisonPeriod) => {
     setComparisonPeriod(period);
@@ -159,13 +151,14 @@ const HomeScreen: React.FC = () => {
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
+    await refresh();
     setPage(1);
     await Promise.all([
       loadHomeData(comparisonPeriod, 1),
       loadInsights(comparisonPeriod),
     ]);
     setRefreshing(false);
-  }, [comparisonPeriod, loadHomeData, loadInsights]);
+  }, [comparisonPeriod, loadHomeData, loadInsights, refresh]);
 
   const handleEndReached = useCallback(() => {
     if (loadingMore || initialLoading || !homeData?.pagination?.hasMore) return;
@@ -196,41 +189,6 @@ const HomeScreen: React.FC = () => {
       );
     }
   }, [comparisonPeriod]);
-
-  /* ───────────── SMS + permissions ───────────── */
-
-  useEffect(() => {
-    const init = async () => {
-      const state = await checkSmsPermission();
-      if (state === 'idle') {
-        setPermState(await requestSmsPermission());
-      } else {
-        setPermState(state);
-      }
-    };
-    init();
-  }, []);
-
-  useEffect(() => {
-    if (permState !== 'granted' || transactions.length > 0) return;
-    (async () => {
-      try {
-        const parsed = await parseSMSIntoTransactions();
-        if (parsed.length > 0) setTransactions(parsed);
-      } catch (e) {
-        // SMS parsing failure should not block the dashboard
-      }
-    })();
-  }, [permState]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const handleRequestPermission = useCallback(async () => {
-    if (permState === 'denied') {
-      Linking.openSettings();
-      return;
-    }
-    setPermState('checking');
-    setPermState(await requestSmsPermission());
-  }, [permState]);
 
   /* ───────────── Entrance animation ───────────── */
 
@@ -329,14 +287,19 @@ const HomeScreen: React.FC = () => {
     () => (
       <View>
         <HomeHeader
+          sourceLabel={state.mode==="demo"?"Demo · Simulated transactions":"Manual · Your own entries"}
           dashboardStats={dashboardStats}
           homeData={homeData}
           heroFade={heroFade}
           heroSlide={heroSlide}
           onExportExcel={handleExportExcel}
+          onReports={() => navigation.navigate('Filter')}
+          onChat={() => navigation.navigate('Chat')}
+          onProfile={() => navigation.navigate('Profile')}
           periodLabel={PERIOD_LABEL[comparisonPeriod]}
         />
 
+        <TouchableOpacity accessibilityRole="button" style={{padding:14,margin:16,borderRadius:16,backgroundColor:theme.accentMuted}} onPress={()=>navigation.navigate("Money")}><Text style={[Font.labelL,{textAlign:"center",color:theme.gold}]}>{state.mode==="demo"?"Switch mode or set a budget":"Add a transaction or set a budget"}</Text></TouchableOpacity>
         {hasError && (
           <TouchableOpacity
             onPress={handleRefresh}
@@ -364,12 +327,14 @@ const HomeScreen: React.FC = () => {
           earningData={earningData}
           homeData={homeData}
           hasTransactions={txCount > 0}
-          permState={permState}
+
           transactionCount={txCount}
         />
       </View>
     ),
     [
+      navigation,
+      state.mode,
       dashboardStats,
       homeData,
       heroFade,
@@ -383,21 +348,16 @@ const HomeScreen: React.FC = () => {
       spendingCategories,
       earningData,
       txCount,
-      permState,
+
       theme,
     ],
   );
 
   const footer = useMemo(() => {
-    if (permState !== 'granted') {
-      return (
-        <EmptyState permState={permState} onRequest={handleRequestPermission} />
-      );
-    }
     if (!initialLoading && txCount === 0) {
       return (
         <EmptyState
-          message="No transactions found in your SMS inbox yet."
+          message="No entries for this period. Open Money to add a transaction."
           icon="inbox-outline"
         />
       );
@@ -415,17 +375,17 @@ const HomeScreen: React.FC = () => {
       </View>
     );
   }, [
-    permState,
+
     initialLoading,
     txCount,
     loadingMore,
     theme,
-    handleRequestPermission,
+
   ]);
 
   /* ───────────── Render ───────────── */
 
-  const showSpinner = permState === 'checking' || (initialLoading && !homeData);
+  const showSpinner = (initialLoading && !homeData);
 
   if (showSpinner && !hasError) {
     return (
@@ -464,8 +424,6 @@ const HomeScreen: React.FC = () => {
         maxToRenderPerBatch={5}
         updateCellsBatchingPeriod={50}
       />
-
-      <FloatingActionButton onPress={() => navigation.navigate('Chat')} />
     </SafeAreaView>
   );
 };
@@ -475,7 +433,7 @@ export default HomeScreen;
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { paddingBottom: 96 },
+  content: { paddingBottom: Space.lg },
   loadingMore: { paddingVertical: Space.lg },
   errorBanner: {
     marginHorizontal: Space.lg,

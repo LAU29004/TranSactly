@@ -4,8 +4,8 @@ import styles from "./styles/Testimonials.module.css";
 const testimonials = [
   {
     quote: "AI Transaction Intelligence",
-    body: "Automatically converts bank SMS into structured transactions with merchant detection, category prediction, and intelligent financial analysis.",
-    name: "SMS Processing",
+    body: "Track income and expenses by merchant, date and category across mobile and web.",
+    name: "Transactions",
     role: "AI Engine",
     initials: "AI",
     color: "#F5A800",
@@ -66,31 +66,15 @@ export default function Testimonials() {
         <div className={styles.tGrid}>
           {testimonials.map((t, i) => (
             <div key={i} className={styles.tCard}>
-              <div
-                className={styles.tQuoteMark}
-                style={{ color: t.color, opacity: 0.45 }}
-              >
-                "
-              </div>
+
 
               <p className={styles.tQuoteTitle}>{t.quote}</p>
               <p className={styles.tBody}>{t.body}</p>
 
-              <div className={styles.tStars}>
-                {Array.from({ length: 5 }).map((_, si) => (
-                  <svg
-                    key={si}
-                    className={styles.tStar}
-                    viewBox="0 0 12 12"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M6 1l1.4 2.8L10.5 4.3l-2.2 2.1.5 3-2.8-1.5L3.2 9.4l.5-3L1.5 4.3l3.1-.5z" />
-                  </svg>
-                ))}
-              </div>
+
 
               <div className={styles.tAuthor}>
-                <div className={styles.tAvatar} style={{ background: t.color }}>
+                <div className={styles.tAvatar}>
                   {t.initials}
                 </div>
                 <div>

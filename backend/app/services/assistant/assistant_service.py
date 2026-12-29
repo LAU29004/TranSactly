@@ -8,6 +8,8 @@ import re
 from groq import GroqError
 
 from app.db.session import SessionLocal
+from app.services.finance_scope import mode
+from app.services.finance import plans, summary
 from app.utils import telemetry
 from app.repositories.chat_history_repository import create_chat_message
 from app.services.financial.periods import zone
@@ -139,6 +141,17 @@ def format_response(text, results, mobile):
 def answer(principal, question, *, mobile):
     results = []
     today = datetime.now(zone(TZ)).date()
+    if mode.get() and re.search(r"\bbudgets?\b", question, re.I):
+        with SessionLocal() as db:
+            records = [summary(db, b, today) for b in plans(db, principal.id, mode.get())]
+        lines = []
+        for row in records[:12]:
+            b = row["budget"]
+            left = row["remaining"]
+            lines.append(f"{b['name']} · ₹{row['totalSpent']:,.2f} spent of ₹{b['totalAmount']:,.2f}, "
+                         f"₹{abs(left):,.2f} {'remaining' if left >= 0 else 'over budget'}. Ends {b['endDate']}.")
+        text = "\n".join(lines) or "No budgets in this mode yet. Create one under Budgets."
+        return persist(principal, question, text, format_response(text, [], mobile))
     try:
         if live_enabled():
             telemetry.mode("model")
@@ -160,6 +173,13 @@ def answer(principal, question, *, mobile):
         text = verified_reply(text, results, today)
     with telemetry.timed("response_formatting"):
         response = format_response(text, results, mobile)
+    return persist(principal, question, text, response)
+
+
+def persist(principal, question, text, response):
+    if mode.get() == "demo":
+        text = "Demo data · " + text
+        response["text"] = text
     with telemetry.timed("history_persistence"), SessionLocal() as db:
         # Commit both sides of the exchange in the same transaction.
         create_chat_message(db, principal.id, "user", question, commit=False)

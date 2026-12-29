@@ -74,6 +74,10 @@ def export_transactions_excel(
                 ),
             ])
 
+            # User-entered merchant labels are text, never spreadsheet formulas.
+            ws.cell(index + 1, 2).data_type = "s"
+            ws.cell(index + 1, 3).data_type = "s"
+
         output = BytesIO()
 
         wb.save(output)

@@ -1,8 +1,10 @@
 "use client";
 
+import {LedgerBar} from "@/components/Ledger";
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "../Dashboard.module.css";
+import Orbit from "@/components/Orbit";
 import Sidebar from "../../../components/Sidebar";
 import AIAssistantWidget from "../assistant/AIAssistantWidget";
 import { auth } from "@/utils/auth";
@@ -31,56 +33,15 @@ function AssistantContent() {
         }}
       />
 
-      <main className={styles["db-main"]}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: 28,
-          }}
-        >
-          <div>
-            <div
-              style={{
-                fontFamily: "'Syne',sans-serif",
-                fontSize: 26,
-                fontWeight: 800,
-                color: "var(--navy)",
-                lineHeight: 1.1,
-                letterSpacing: "-0.035em",
-                position: "relative",
-                display: "inline-block",
-                paddingBottom: 8,
-              }}
-            >
-              AI Assistant
-              <span
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  bottom: 0,
-                  width: "60%",
-                  height: 4,
-                  background: "var(--ink)",
-                  borderRadius: 3,
-                }}
-              />
-            </div>
-            <div
-              style={{
-                fontSize: 12,
-                color: "rgb(14,9,32)",
-                marginTop: 10,
-                letterSpacing: "0.04em",
-              }}
-            >
-              Your full conversation history with stored context
-            </div>
+      <main className={styles["db-main"]} data-scroll>
+        <header className={styles.topbar}>
+          <div className={styles.pageTitle}>
+            <Orbit />
+            <div><h1>AI Assistant</h1><p>Ask about spending, savings or remaining budgets</p></div>
           </div>
-        </div>
-
-        <div style={{ maxWidth: 720 }}>
+        </header>
+        <LedgerBar/>
+        <div className={styles.chat}>
           <AIAssistantWidget
             initialPrompt={initialPrompt}
             userName={user?.name ?? ""}
@@ -94,7 +55,7 @@ function AssistantContent() {
 // 2. Default export wrapper component adding the Next.js production boundary
 export default function AIAssistantPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 24, color: "var(--navy)" }}>Loading assistant dashboard...</div>}>
+    <Suspense fallback={<div style={{ padding: 24, color: "var(--ivory)" }}>Loading assistant dashboard...</div>}>
       <AssistantContent />
     </Suspense>
   );

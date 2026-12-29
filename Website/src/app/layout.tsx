@@ -7,7 +7,7 @@ import GoogleProvider from "../components/GoogleProvider";
 export const metadata: Metadata = {
   title: "centfluence — Understand Your Finances Automatically",
   description:
-    "centfluence transforms bank SMS into real-time financial intelligence, AI insights, smart categorization, and spending forecasts.",
+    "centfluence turns your transactions into real-time financial intelligence, AI insights, smart categorization, and spending forecasts.",
 
   icons: {
     icon: "/favicon.ico",

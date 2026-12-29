@@ -23,9 +23,9 @@ interface ThemeContextValue {
 const THEME_STORAGE_KEY = '@transactly_theme_mode';
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: DarkColors,
-  isDark: true,
-  mode: 'dark',
+  theme: LightColors,
+  isDark: false,
+  mode: 'light',
   setMode: async () => {},
   toggleTheme: async () => {},
 });
@@ -33,7 +33,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [mode, setModeState] = useState<ThemeMode>('dark');
+  const [mode, setModeState] = useState<ThemeMode>('light');
   const [systemScheme, setSystemScheme] = useState<ColorSchemeName>(
     Appearance.getColorScheme() || 'dark',
   );

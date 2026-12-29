@@ -1,6 +1,9 @@
+from fastapi.concurrency import run_in_threadpool
+from app.models.finance import Workspace
+from app.services.finance_scope import mode, storage_zone
 from time import time
 
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from jose import JWTError, jwt
 
@@ -33,10 +36,25 @@ def authenticated_user(token: str, purpose: str) -> User:
         user = db.get(User, int(subject))
         if user is None:
             raise denied
+        ws = db.get(Workspace, user.id) if purpose == "access" else None
+        user.ledger = ws.mode if ws else "manual"
+        user.ledger_zone = ("Asia/Kolkata" if ws and (ws.mode == "demo" or not ws.legacy)
+                            else settings.TRANSACTION_STORAGE_TIMEZONE)
         return user
 
 
-def get_current_user(
+async def get_current_user(
+    request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(security),
 ) -> User:
-    return authenticated_user(credentials.credentials if credentials else "", "access")
+    principal = await run_in_threadpool(authenticated_user, credentials.credentials if credentials else "", "access")
+    expected = request.headers.get("X-Ledger-Mode")
+    if expected and expected != principal.ledger:
+        raise HTTPException(409, "Account mode changed. Refresh your data.")
+    scope = mode.set(principal.ledger)
+    tz = storage_zone.set(principal.ledger_zone)
+    try:
+        yield principal
+    finally:
+        storage_zone.reset(tz)
+        mode.reset(scope)

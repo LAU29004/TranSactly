@@ -4,3 +4,6 @@ scripts/budgets.json
 scripts/.mail-state.json
 scripts/previews/
 .env.mailer
+
+/public/Centfluence-*.apk
+*.tsbuildinfo

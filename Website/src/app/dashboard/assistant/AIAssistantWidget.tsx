@@ -226,19 +226,19 @@ export default function AIAssistantWidget({
                   fontWeight: 800,
                   background:
                     msg.role === "user" ? "rgba(212,175,55,0.18)" : "#D4AF37",
-                  color: msg.role === "user" ? "#D4AF37" : "#0A0E17",
+                  color: msg.role === "user" ? "var(--champagne)" : "#0A0E17",
                   border:
                     msg.role === "user"
                       ? "1.5px solid rgba(212,175,55,0.3)"
                       : "none",
                 }}
               >
-                {msg.role === "user" ? userInitials : "✦"}
+                {msg.role === "user" ? userInitials : "AI"}
               </div>
               <span
                 style={{
                   fontSize: 10,
-                  color: "rgba(212,175,55,0.35)",
+                  color: "var(--amber)",
                   fontFamily: "'Outfit',sans-serif",
                 }}
               >
@@ -262,7 +262,7 @@ export default function AIAssistantWidget({
                     ? "1.5px solid rgba(212,175,55,0.28)"
                     : "1.5px solid rgba(212,175,55,0.1)",
                 color:
-                  msg.role === "user" ? "#FFFCF0" : "rgba(255,252,240,0.55)",
+                  msg.role === "user" ? "var(--ivory)" : "var(--subtle)",
                 borderTopRightRadius: msg.role === "user" ? 3 : 10,
                 borderTopLeftRadius: msg.role === "assistant" ? 3 : 10,
               }}
@@ -295,7 +295,7 @@ export default function AIAssistantWidget({
                 color: "#0A0E17",
               }}
             >
-              ✦
+              AI
             </div>
             <div
               style={{
@@ -335,7 +335,7 @@ export default function AIAssistantWidget({
               fontSize: 10,
               letterSpacing: "0.08em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.4)",
+              color: "var(--amber)",
               marginBottom: 10,
               fontWeight: 700,
             }}
@@ -367,7 +367,7 @@ export default function AIAssistantWidget({
                   border: "1px solid rgba(212,175,55,0.12)",
                   borderRadius: 999,
                   padding: "7px 12px",
-                  color: "rgba(255,252,240,0.65)",
+                  color: "var(--subtle)",
                   fontSize: 11,
                   fontFamily: "'Outfit',sans-serif",
                   fontWeight: 600,
@@ -401,7 +401,7 @@ export default function AIAssistantWidget({
               background: "rgba(212,175,55,0.06)",
               border: "1.5px solid rgba(212,175,55,0.22)",
               borderRadius: 8,
-              color: "#FFFCF0",
+              color: "var(--ivory)",
               fontSize: 12.5,
               fontFamily: "'Outfit',sans-serif",
               padding: "10px 14px",
@@ -426,7 +426,7 @@ export default function AIAssistantWidget({
                   ? "rgba(212,175,55,0.15)"
                   : "#D4AF37",
               color:
-                !input.trim() || isThinking ? "rgba(26,16,51,0.4)" : "#0A0E17",
+                !input.trim() || isThinking ? "var(--subtle)" : "#0A0E17",
               border: "none",
               borderRadius: 8,
               padding: "0 18px",
@@ -435,7 +435,7 @@ export default function AIAssistantWidget({
               fontFamily: "'Outfit',sans-serif",
               cursor: !input.trim() || isThinking ? "default" : "pointer",
               boxShadow:
-                !input.trim() || isThinking ? "none" : "2px 2px 0 #0A0E17",
+                !input.trim() || isThinking ? "none" : "0 4px 18px #edc47721",
               whiteSpace: "nowrap",
             }}
           >

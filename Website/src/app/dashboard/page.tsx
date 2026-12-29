@@ -1,4 +1,5 @@
 "use client";
+import { LedgerBar } from "@/components/Ledger";
 import { useState, useMemo, useRef, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { auth } from "@/utils/auth";
@@ -29,6 +30,7 @@ import {
 
 // ─── Sub-components (API-driven versions) ────────────────────────────────────
 import AIAssistantTrigger from "./assistant/AIAssistantTrigger";
+import Orbit from "@/components/Orbit";
 import Sidebar, { type Tab } from "../../components/Sidebar";
 import OverviewTab from "../dashboard/tabs/OverviewTab";
 import TransactionsTab from "./tabs/TransactionsTab";
@@ -60,28 +62,13 @@ function PeriodChips({
 }) {
   const periods: Period[] = ["month", "6months", "1year"];
   return (
-    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+    <div className={styles.periods} role="group" aria-label="Reporting period">
       {periods.map((p) => {
         const active = activePeriod === p;
         return (
           <button
-            key={p}
+            key={p} aria-pressed={active}
             onClick={() => onChange(p)}
-            style={{
-              padding: "6px 16px",
-              borderRadius: 20,
-              cursor: "pointer",
-              fontFamily: "'Outfit',sans-serif",
-              fontSize: 12,
-              fontWeight: 700,
-              transition: "all 0.18s",
-              border: active
-                ? "1px solid rgba(212,175,55,0.4)"
-                : "1px solid #1E293B",
-              background: active ? "rgba(212,175,55,0.15)" : "#111724",
-              color: active ? "#D4AF37" : "#94A3B8",
-              boxShadow: active ? "none" : "none",
-            }}
           >
             {PERIOD_LABELS[p]}
           </button>
@@ -93,82 +80,27 @@ function PeriodChips({
 
 // ─── INSIGHT COMPONENTS ──────────────────────────────────────────────────────
 
-const INSIGHT_ICON: Record<InsightType, React.ReactNode> = {
-  spending: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M8 1v2M8 13v2M3 8H1M15 8h-2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4" />
-      <circle cx="8" cy="8" r="3" />
-    </svg>
-  ),
-  subscription: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <rect x="2" y="3" width="12" height="10" rx="2" />
-      <path d="M2 6h12M5 9.5h3" />
-    </svg>
-  ),
-  savings: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M2 9l3.5-3.5L8 8l5.5-5.5M10 2.5h3.5V6" />
-    </svg>
-  ),
-  anomaly: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M8 1.5l6.5 11.5h-13L8 1.5z" strokeLinejoin="round" />
-      <path d="M8 6.5v3" strokeLinecap="round" />
-      <circle cx="8" cy="11.5" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  ),
-};
-
 const INSIGHT_ACcent: Record<
   InsightType,
   { fg: string; bg: string; border: string }
 > = {
   spending: {
-    fg: "#D4AF37",
+    fg: "var(--champagne)",
     bg: "rgba(212,175,55,0.12)",
     border: "rgba(212,175,55,0.28)",
   },
   subscription: {
-    fg: "#FFD166",
+    fg: "var(--champagne)",
     bg: "rgba(255,209,102,0.10)",
     border: "rgba(255,209,102,0.25)",
   },
   savings: {
-    fg: "#6EE7A0",
+    fg: "#087457",
     bg: "rgba(110,231,160,0.10)",
     border: "rgba(110,231,160,0.25)",
   },
   anomaly: {
-    fg: "#F87171",
+    fg: "#a12c42",
     bg: "rgba(248,113,113,0.10)",
     border: "rgba(248,113,113,0.25)",
   },
@@ -231,28 +163,13 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 8,
-              flexShrink: 0,
-              background: accent.bg,
-              border: `1.5px solid ${accent.border}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: accent.fg,
-            }}
-          >
-            {INSIGHT_ICON[insight.type]}
-          </div>
+
           <div
             style={{
               fontFamily: "'Syne',sans-serif",
               fontSize: 13,
               fontWeight: 800,
-              color: "var(--white)",
+              color: "var(--ivory)",
               letterSpacing: "-0.01em",
             }}
           >
@@ -265,8 +182,8 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         style={{
           fontSize: 12,
           lineHeight: 1.6,
-          color: "rgba(255,252,240,0.45)",
-          paddingLeft: 40,
+          color: "var(--subtle)",
+          marginTop: 8,
         }}
       >
         {insight.description}
@@ -281,7 +198,7 @@ const modalLabelStyle: React.CSSProperties = {
   fontSize: 9.5,
   letterSpacing: "0.12em",
   textTransform: "uppercase",
-  color: "rgba(212,175,55,0.5)",
+  color: "var(--subtle)",
   fontWeight: 700,
   display: "block",
   marginBottom: 7,
@@ -291,7 +208,7 @@ const modalInputStyle: React.CSSProperties = {
   background: "rgba(212,175,55,0.06)",
   border: "1px solid #1E293B",
   borderRadius: 9,
-  color: "#FFFCF0",
+  color: "var(--ivory)",
   fontSize: 13,
   fontFamily: "'Outfit',sans-serif",
   padding: "10px 13px",
@@ -335,7 +252,7 @@ function GoalCard({
             cursor: "pointer",
             background: "rgba(212,175,55,0.08)",
             border: "1.5px solid rgba(212,175,55,0.2)",
-            color: "rgba(212,175,55,0.55)",
+            color: "var(--subtle)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -363,7 +280,7 @@ function GoalCard({
             cursor: "pointer",
             background: "rgba(255,80,80,0.07)",
             border: "1.5px solid rgba(255,80,80,0.2)",
-            color: "rgba(255,120,120,0.55)",
+            color: "var(--expense-text)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -405,14 +322,14 @@ function GoalCard({
               flexShrink: 0,
             }}
           >
-            {goal.icon}
+            {goal.title.charAt(0)}
           </div>
           <div
             style={{
               fontFamily: "'Syne',sans-serif",
               fontSize: 16,
               fontWeight: 800,
-              color: "var(--white)",
+              color: "var(--ivory)",
               letterSpacing: "-0.02em",
               paddingRight: 64,
             }}
@@ -423,7 +340,7 @@ function GoalCard({
         <div
           style={{
             fontSize: 11,
-            color: "rgba(212,175,55,0.45)",
+            color: "var(--subtle)",
             paddingLeft: 40,
           }}
         >
@@ -444,7 +361,7 @@ function GoalCard({
               fontSize: 9.5,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.45)",
+              color: "var(--subtle)",
               fontWeight: 700,
               marginBottom: 6,
             }}
@@ -456,7 +373,7 @@ function GoalCard({
               fontFamily: "'Syne',sans-serif",
               fontSize: 22,
               fontWeight: 800,
-              color: complete ? "var(--amber3)" : "var(--white)",
+              color: complete ? "var(--champagne)" : "var(--ivory)",
               letterSpacing: "-0.03em",
             }}
           >
@@ -469,7 +386,7 @@ function GoalCard({
               fontSize: 9.5,
               letterSpacing: "0.12em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.45)",
+              color: "var(--subtle)",
               fontWeight: 700,
               marginBottom: 6,
             }}
@@ -481,7 +398,7 @@ function GoalCard({
               fontFamily: "'Syne',sans-serif",
               fontSize: 15,
               fontWeight: 700,
-              color: "rgba(255,252,240,0.55)",
+              color: "var(--subtle)",
               letterSpacing: "-0.02em",
             }}
           >
@@ -506,7 +423,7 @@ function GoalCard({
               width: `${pct}%`,
               borderRadius: 6,
               background: complete
-                ? "linear-gradient(to right, #4CAF7D, #6EE7A0)"
+                ? "linear-gradient(to right, #4CAF7D, #087457)"
                 : "linear-gradient(to right, #E09700, #D4AF37)",
               transition: "width 0.4s ease",
             }}
@@ -525,14 +442,14 @@ function GoalCard({
               fontFamily: "'Syne',sans-serif",
               fontSize: 13,
               fontWeight: 800,
-              color: complete ? "#6EE7A0" : "var(--amber3)",
+              color: complete ? "#087457" : "var(--champagne)",
               letterSpacing: "-0.01em",
             }}
           >
             {pct}% complete
           </span>
-          <span style={{ fontSize: 11, color: "rgba(255,252,240,0.35)" }}>
-            {complete ? "Goal reached 🎉" : `$${fmtMoney(remaining)} to go`}
+          <span style={{ fontSize: 11, color: "var(--subtle)" }}>
+            {complete ? "Goal reached" : `$${fmtMoney(remaining)} to go`}
           </span>
         </div>
       </div>
@@ -541,7 +458,7 @@ function GoalCard({
           style={{
             fontSize: 11.5,
             lineHeight: 1.6,
-            color: "rgba(255,252,240,0.4)",
+            color: "var(--subtle)",
             paddingTop: 12,
             borderTop: "1px solid rgba(212,175,55,0.08)",
           }}
@@ -553,9 +470,7 @@ function GoalCard({
   );
 }
 
-const ICON_OPTIONS = [
-  "🎯", "💻", "✈️", "🏠", "🛟", "🚗", "📱", "💪", "🎓", "💍", "🌴", "🎸",
-];
+const ICON_OPTIONS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 function GoalFormModal({
   initial,
@@ -569,7 +484,7 @@ function GoalFormModal({
   title: string;
 }) {
   const [title, setTitle] = useState(initial?.title ?? "");
-  const [icon, setIcon] = useState(initial?.icon ?? "🎯");
+  const [icon, setIcon] = useState(initial?.icon ?? "G");
   const [target, setTarget] = useState(String(initial?.target ?? ""));
   const [current, setCurrent] = useState(String(initial?.current ?? ""));
   const [deadline, setDeadline] = useState(initial?.deadline ?? "");
@@ -611,12 +526,12 @@ function GoalFormModal({
     >
       <div
         style={{
-          background: "#111724",
+          background: "#ffffff",
           border: "2px solid rgba(212,175,55,0.3)",
           borderRadius: 18,
           padding: "28px 30px",
           width: 480,
-          boxShadow: "8px 8px 0 #0A0E17",
+          boxShadow: "0 24px 64px #152d4e26",
           display: "flex",
           flexDirection: "column",
           gap: 20,
@@ -634,7 +549,7 @@ function GoalFormModal({
               fontFamily: "'Syne',sans-serif",
               fontSize: 18,
               fontWeight: 800,
-              color: "#FFFCF0",
+              color: "var(--ivory)",
               letterSpacing: "-0.03em",
             }}
           >
@@ -649,7 +564,7 @@ function GoalFormModal({
               width: 30,
               height: 30,
               cursor: "pointer",
-              color: "rgba(255,252,240,0.5)",
+              color: "var(--subtle)",
               fontSize: 16,
               display: "flex",
               alignItems: "center",
@@ -660,7 +575,7 @@ function GoalFormModal({
           </button>
         </div>
         <div>
-          <label style={modalLabelStyle}>Choose Icon</label>
+          <label style={modalLabelStyle}>Choose initial</label>
           <div
             style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}
           >
@@ -757,7 +672,7 @@ function GoalFormModal({
               fontSize: 9.5,
               letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "rgba(212,175,55,0.4)",
+              color: "var(--subtle)",
               fontWeight: 700,
               marginBottom: 8,
             }}
@@ -779,14 +694,14 @@ function GoalFormModal({
                 borderRadius: 5,
                 background:
                   pct >= 100
-                    ? "linear-gradient(to right,#4CAF7D,#6EE7A0)"
+                    ? "linear-gradient(to right,#4CAF7D,#087457)"
                     : "linear-gradient(to right,#E09700,#D4AF37)",
                 transition: "width 0.3s ease",
               }}
             />
           </div>
           <div
-            style={{ fontSize: 11, color: "rgba(212,175,55,0.5)", marginTop: 6 }}
+            style={{ fontSize: 11, color: "var(--subtle)", marginTop: 6 }}
           >
             {pct}% complete · ${fmtMoney(Math.max(0, t - c))} remaining
           </div>
@@ -810,7 +725,7 @@ function GoalFormModal({
               fontWeight: 600,
               background: "rgba(212,175,55,0.07)",
               border: "1.5px solid rgba(212,175,55,0.2)",
-              color: "rgba(255,252,240,0.45)",
+              color: "var(--subtle)",
             }}
           >
             Cancel
@@ -826,9 +741,9 @@ function GoalFormModal({
               fontSize: 13,
               fontWeight: 700,
               background: canSave ? "#D4AF37" : "rgba(212,175,55,0.2)",
-              border: "2px solid #0A0E17",
-              color: canSave ? "#111724" : "rgba(255,252,240,0.25)",
-              boxShadow: canSave ? "3px 3px 0 #0A0E17" : "none",
+              border: "1px solid var(--line)",
+              color: canSave ? "#111724" : "var(--subtle)",
+              boxShadow: canSave ? "0 4px 12px #152d4e16" : "none",
             }}
           >
             Save
@@ -872,16 +787,16 @@ function LoggedOut({ onBack }: { onBack: () => void }) {
         onClick={onBack}
         style={{
           marginTop: 8,
-          background: "#111724",
-          color: "#D4AF37",
+          background: "#ffffff",
+          color: "var(--champagne)",
           fontFamily: "'Outfit',sans-serif",
           fontSize: 13,
           fontWeight: 700,
           padding: "10px 24px",
           borderRadius: 8,
-          border: "2px solid #0A0E17",
+          border: "1px solid var(--line)",
           cursor: "pointer",
-          boxShadow: "3px 3px 0 #0A0E17",
+          boxShadow: "0 4px 12px #152d4e16",
         }}
       >
         ← Back to login
@@ -900,6 +815,15 @@ export default function DashboardPageWrapper() {
   );
 }
 
+const headings: Record<Tab, [string,string]> = {
+  overview: ["Welcome Back","Your AI Financial Copilot"],
+  transactions: ["Transactions","All your recent financial activity"],
+  analytics: ["Analytics","Trends, patterns, and deeper financial insights"],
+  budgets: ["Budgets","Set spending limits and track them by category"],
+  subscriptions: ["Subscriptions","Track recurring payments and renewal schedules"],
+  assistant: ["AI Assistant","Your full conversation history with stored context"]
+}
+
 function DashboardPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -914,33 +838,14 @@ function DashboardPage() {
   ];
   
   const [activeTab, setActiveTab] = useState<Tab>("overview");
+  const [firstName,setFirstName]=useState("")
+  useEffect(()=>{setFirstName(localStorage.getItem("user_name")?.trim().split(/\s+/)[0] || "")},[])
+  const mainPanel = useRef<HTMLElement>(null);
+  useEffect(()=>{mainPanel.current?.scrollTo({top:0})},[activeTab])
   const [showBalance, setShowBalance] = useState(true);
   const [loggedOut, setLoggedOut] = useState(false);
   const [activePeriod, setActivePeriod] = useState<Period>("month");
   
-  // New state container variable for handling the app download sync popup
-  const [showSyncPopup, setShowSyncPopup] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem("auth_token");
-    if (!token) {
-      router.replace("/login");
-    }
-  }, [router]);
-
-  // Handle detection of new user query parameter parameter strings
-  useEffect(() => {
-    if (searchParams.get("new") === "true") {
-      setShowSyncPopup(true);
-      
-      // Clear "?new=true" from route bar elegantly without causing reload
-      const params = new URLSearchParams(searchParams.toString());
-      params.delete("new");
-      const currentTab = params.get("tab") || "overview";
-      router.replace(`/dashboard?tab=${currentTab}`, { scroll: false });
-    }
-  }, [searchParams, router]);
-
   // ── API calls ───────────────────────────────────────────────────────────────
   const dashboard = useDashboard(activePeriod); // overview tab
   const transactions = useTransactions(); // transactions tab
@@ -982,113 +887,37 @@ function DashboardPage() {
         }}
       />
 
-      <main className={styles["db-main"]}>
-        {/* ── Page header ── */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            marginBottom: 28,
-          }}
-        >
-          <div>
-            <div
-              style={{
-                fontFamily: "'Syne',sans-serif",
-                fontSize: 26,
-                fontWeight: 800,
-                color: "var(--navy)",
-                lineHeight: 1.1,
-                letterSpacing: "-0.035em",
-                position: "relative",
-                display: "inline-block",
-                paddingBottom: 8,
-              }}
-            >
-{activeTab === "overview"
-  ? "Welcome Back, Alex"
-  : activeTab === "transactions"
-    ? "Transactions"
-    : activeTab === "analytics"
-      ? "Analytics"
-      : activeTab === "budgets"
-        ? "Budgets"
-        : "Subscriptions"}
-              <span
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  bottom: 0,
-                  width: "60%",
-                  height: 4,
-                  background: "var(--ink)",
-                  borderRadius: 3,
-                }}
-              />
-            </div>
-            <div
-              style={{
-                fontSize: 12,
-                color: "rgb(14,9,32)",
-                marginTop: 10,
-                letterSpacing: "0.04em",
-              }}
-            >
-{activeTab === "overview"
-  ? "Your AI Financial Copilot"
-  : activeTab === "transactions"
-    ? "All your recent financial activity"
-    : activeTab === "analytics"
-      ? "Trends, patterns, and deeper financial insights"
-      : activeTab === "budgets"
-        ? "Set spending limits and track them by category"
-        : "Track recurring payments and renewal schedules"}
+      <main ref={mainPanel} data-scroll className={styles["db-main"]}>
+        <header className={styles.topbar}>
+          <div className={styles.pageTitle}>
+            <Orbit pose={validTabs.indexOf(activeTab)} />
+            <div>
+              <h1 key={activeTab}>{headings[activeTab][0]}{activeTab==="overview" && firstName ? ", "+firstName : ""}</h1>
+              <p>{headings[activeTab][1]}</p>
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div className={styles.tools}>
             {(activeTab === "overview" || activeTab === "analytics") && (
               <>
                 <AIAssistantTrigger />
-                <div
-                  style={{
-                    width: 1,
-                    height: 28,
-                    background: "rgba(26,16,51,0.2)",
-                  }}
-                />
+
                 <PeriodChips
                   activePeriod={activePeriod}
                   onChange={setActivePeriod}
                 />
-                <div
-                  style={{
-                    width: 1,
-                    height: 28,
-                    background: "rgba(26,16,51,0.2)",
-                  }}
-                />
+
                 <button
-                  className="btn-secondary"
+                  className={styles["btn-secondary"]}
                   onClick={() => setShowBalance(!showBalance)}
                 >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                  >
-                    <circle cx="8" cy="8" r="3" />
-                    <path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z" />
-                  </svg>
-                  {showBalance ? "Hide" : "Show"}
+                  {showBalance ? "Hide balance" : "Show balance"}
                 </button>
               </>
             )}
           </div>
-        </div>
+        </header>
+        <LedgerBar budgets={activeTab==="budgets"}/>
+        <div className={styles.tabContent} key={activeTab}>
 
         {/* ════════ OVERVIEW ════════ */}
         {activeTab === "overview" && (
@@ -1120,153 +949,9 @@ function DashboardPage() {
 
         {/* ════════ BUDGETS ════════ */}
 {activeTab === "budgets" && <BudgetsTab />}
+        </div>
       </main>
 
-      {/* ════════ AUTOMATED BANK LIVE SYNC POPUP MODAL ════════ */}
-      {showSyncPopup && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 1000,
-            background: "rgba(14,9,32,0.72)",
-            backdropFilter: "blur(4px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              background: "#111724", // Matching backend profile/modal setup container color
-              border: "2px solid rgba(212,175,55,0.3)",
-              borderRadius: 18,
-              padding: "32px",
-              width: "420px",
-              maxWidth: "90%",
-              boxShadow: "8px 8px 0 #0A0E17",
-              textAlign: "center",
-              position: "relative",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 16,
-            }}
-          >
-            {/* SVG Cross Dismiss Icon Button */}
-            <button
-              onClick={() => setShowSyncPopup(false)}
-              style={{
-                position: "absolute",
-                top: 14,
-                right: 14,
-                background: "rgba(212,175,55,0.08)",
-                border: "1.5px solid rgba(212,175,55,0.2)",
-                borderRadius: 8,
-                width: 30,
-                height: 30,
-                cursor: "pointer",
-                color: "rgba(255,252,240,0.5)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                transition: "all 0.2s",
-              }}
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-
-            <h2
-              style={{
-                fontFamily: "'Syne',sans-serif",
-                fontSize: 20,
-                fontWeight: 800,
-                color: "#FFFCF0",
-                letterSpacing: "-0.02em",
-                marginTop: 8,
-              }}
-            >
-              Sync Your Transactions
-            </h2>
-            
-            <p
-              style={{
-                fontFamily: "'Outfit',sans-serif",
-                fontSize: 13,
-                lineHeight: 1.5,
-                color: "rgba(255,252,240,0.6)",
-                padding: "0 8px",
-              }}
-            >
-              Scan this QR code to download our mobile app and setup secure, live automatic synchronization for your bank statement lines.
-            </p>
-
-            <div
-              style={{
-                background: "rgba(212,175,55,0.05)",
-                border: "1.5px solid rgba(212,175,55,0.2)",
-                borderRadius: 12,
-                padding: "16px",
-                marginTop: 8,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <QRCode
-                value="https://github.com/LAU29004/TranSactly/releases/download/v1.0.0/CentFluence-v1.0.0.apk"
-                size={220}
-              />
-              Scan QR to Download for Android
-              <div className={styles.demoNotice}>
-                Due to Google Play Service restrictions, the app demo video is
-                only available below.{" "}
-                <a
-                  href="https://drive.google.com/file/d/1FsbMqtaUgaHRyhQf4GXgGETUT0OEIRNV/view?usp=drive_link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Watch Demo Video
-                </a>
-              </div>
-            </div>
-
-            <button
-              onClick={() => setShowSyncPopup(false)}
-              style={{
-                marginTop: 12,
-                width: "100%",
-                padding: "12px 24px",
-                borderRadius: 9,
-                fontFamily: "'Outfit',sans-serif",
-                fontSize: 13,
-                fontWeight: 700,
-                background: "#D4AF37",
-                border: "2px solid #0A0E17",
-                color: "#111724",
-                cursor: "pointer",
-                boxShadow: "3px 3px 0 #0A0E17",
-                transition: "transform 0.1s ease",
-              }}
-            >
-              Got it, let's explore
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
-

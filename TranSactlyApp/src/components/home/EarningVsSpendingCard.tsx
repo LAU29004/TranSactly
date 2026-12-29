@@ -12,36 +12,7 @@ import { useTheme } from '../../context/ThemeContext';
 
 const { width: SCREEN_W } = Dimensions.get('window');
 
-// ── Design Tokens ──────────────────────────────────────────────────────────────
-const C = {
-  background:    '#0A0E17',
-  card:          '#111724',
-  surface:       '#182030',
-  border:        '#1E293B',
-  borderLight:   '#334155',
-
-  gold:          '#D4AF37',
-  goldLight:     '#F3E5AB',
-  goldMuted:     'rgba(212, 175, 55, 0.12)',
-
-  success:       '#10B981',
-  successMuted:  'rgba(16, 185, 129, 0.12)',
-  danger:        '#F43F5E',
-  dangerMuted:   'rgba(244, 63, 94, 0.12)',
-
-  textPrimary:   '#F8FAFC',
-  textSecondary: '#94A3B8',
-  textMuted:     '#64748B',
-
-  // Chart-specific: emerald for income, champagne gold for spending
-  barEarnings:   '#10B981',   // emerald — income
-  barEarningsGrad: '#34D399', // emerald gradient tip
-  barSpending:   '#D4AF37',   // champagne gold — spending
-  barSpendingGrad: '#F3E5AB', // gold gradient tip
-
-  // Axis rule
-  rule:          '#1E293B',
-};
+import type {ThemeColors} from '../../theme';
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 const formatK = (v: number): string =>
@@ -59,6 +30,8 @@ interface EarningVsSpendingCardProps {
 // ── Component ──────────────────────────────────────────────────────────────────
 const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) => {
   const { theme } = useTheme();
+  const C = theme;
+  const s = useMemo(() => createStyles(theme), [theme]);
   const [activeBar, setActiveBar] = useState<{
     index:  number;
     value:  number;
@@ -99,7 +72,7 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
             ),
         },
       ]),
-    [data],
+    [data,theme],
   );
 
   const maxVal = useMemo(
@@ -323,9 +296,9 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
 export default EarningVsSpendingCard;
 
 // ── Styles ─────────────────────────────────────────────────────────────────────
-const s = StyleSheet.create({
+const createStyles = (C: ThemeColors) => StyleSheet.create({
   card: {
-    backgroundColor: C.card,
+    backgroundColor: C.bgCard,
     borderRadius:    20,
     borderWidth:     1,
     borderColor:     C.border,
@@ -377,7 +350,7 @@ const s = StyleSheet.create({
     flexDirection:   'row',
     alignItems:      'center',
     gap:             8,
-    backgroundColor: C.surface,
+    backgroundColor: C.bgElevated,
     borderWidth:     1,
     borderRadius:    14,
     paddingVertical: 10,
@@ -448,7 +421,7 @@ const s = StyleSheet.create({
     flexDirection:   'row',
     alignItems:      'center',
     gap:             8,
-    backgroundColor: C.surface,
+    backgroundColor: C.bgElevated,
     borderWidth:     1,
     borderRadius:    12,
     paddingVertical: 8,

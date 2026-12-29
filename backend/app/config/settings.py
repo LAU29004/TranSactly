@@ -17,6 +17,13 @@ class Settings(BaseSettings):
     MAX_RANGE_DAYS: int = Field(36600, gt=0)
     AI_TIMEOUT_SECONDS: float = Field(20, gt=0)
 
+    BUDGET_EMAIL_ENABLED: bool | None = None
+    SMTP_HOST: str = ""
+    SMTP_PORT: int = 587
+    SMTP_USER: str = ""
+    SMTP_PASSWORD: str = Field(default="", repr=False)
+    SMTP_FROM: str = ""
+
     APP_NAME: str
     API_VERSION: str
     MODEL_NAME: str

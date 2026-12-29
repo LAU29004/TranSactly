@@ -1,0 +1,307 @@
+.studio {
+  --amber: var(--champagne);
+  --panel: linear-gradient(140deg, #fff, #f9fbfe 78%);
+  --stroke: 1px solid var(--line);
+  --muted: var(--subtle);
+  --ease: cubic-bezier(0.2, 0.72, 0.24, 1);
+  background: var(--canvas);
+  color: var(--ivory);
+  min-height: 100svh;
+  font-family: var(--font-body), sans-serif;
+  color-scheme: light;
+}
+.studio :is(button, input, select, textarea, a) {
+  font-family: inherit;
+  transition: background-color 0.22s, color 0.22s, border-color 0.22s,
+    translate 0.25s var(--ease), box-shadow 0.22s;
+}
+.studio :is(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid #ffda92;
+  outline-offset: 4px;
+}
+.studio :is(button, a):active {
+  scale: 0.99;
+}
+.studio button:disabled {
+  cursor: not-allowed;
+}
+.studio :is(input, textarea, select):focus {
+  border-color: var(--champagne)80 !important;
+  box-shadow: 0 0 0 4px #edc47712;
+}
+.studio option {
+  background: var(--bg-card);
+  color: var(--ivory);
+}
+.studio-page {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(108px, 10vw, 155px) var(--gutter) 80px;
+  background: radial-gradient(
+      ellipse 57% 640px at 80% 26%,
+      #f4e7cf,
+      transparent
+    ),
+    var(--canvas);
+}
+.orbit {
+  pointer-events: none;
+  aspect-ratio: 1;
+  position: absolute;
+  width: min(48vw, 660px);
+  right: 1%;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: -1;
+}
+.orbit canvas {
+  width: 100%;
+  height: 100%;
+}
+.orbit:empty {
+  background: url('/orbit.webp') center/contain no-repeat;
+}
+.studio-page:has(.contact-panel) {
+  display: flex;
+  align-items: center;
+}
+.contact-panel {
+  width: min(48%, 540px);
+}
+.contact-panel h1,
+.studio-page section h2,
+.studio[data-route='budgets'] h1 {
+  font: 550 clamp(40px, 5vw, 74px) / 1.05 var(--font-body), sans-serif;
+  letter-spacing: -0.048em;
+  color: var(--ivory);
+  margin-block: 20px;
+  text-wrap: balance;
+}
+.contact-panel h1 span,
+.studio-page section h2 span,
+.contact-panel strong {
+  color: var(--champagne);
+}
+.contact-panel p,
+.studio-page section h2 ~ p {
+  color: var(--subtle);
+  font: 400 17px/1.65 var(--font-body), sans-serif;
+  max-width: 480px;
+}
+.contact-panel p {
+  margin-bottom: 34px;
+}
+.gold-action,
+.studio[data-route='budgets'] main button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 13px 25px;
+  border-radius: 40px;
+  color: #15120c;
+  font-size: 14px;
+  font-weight: 650;
+  background: linear-gradient(110deg, #ffebbb, #edb554);
+  box-shadow: inset 0 1px white, 0 10px 36px #efbb541e;
+}
+.recovery {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.studio-page:has(section) > .orbit,
+.studio[data-route='budgets'] .orbit {
+  width: min(32vw, 370px);
+  top: 240px;
+  right: 10%;
+}
+.studio-page :is(#features, #testimonials, #cta) {
+  background: none;
+  padding: 0;
+  overflow: visible;
+}
+.studio-page #cta {
+  max-width: 720px;
+}
+.studio-page #cta h2 {
+  font-size: clamp(36px, 4vw, 54px);
+}
+.studio-page #cta svg {
+  border-radius: 20px;
+  background: white;
+  padding: 14px;
+  box-sizing: content-box;
+  max-width: 80%;
+}
+.studio[data-route='cta'] .orbit {
+  top: 50%;
+}
+.studio[data-route='budgets'] .studio-page > :not(.orbit) {
+  max-width: min(760px, 60%);
+}
+.studio[data-route='budgets'] main :is(form, li, .budget-pie, .budget-summary),
+.studio[data-route='budgets'] main.budget-summary {
+  background: var(--panel);
+  border: var(--stroke);
+  border-radius: 22px;
+  padding: 24px;
+  margin-block: 20px;
+}
+.studio[data-route='budgets'] :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border: var(--stroke);
+  border-radius: 12px;
+  color: var(--ivory);
+  padding: 12px;
+}
+.studio[data-route='budgets'] form button[type='button'] {
+  background: #ffffff08;
+  color: var(--amber);
+  box-shadow: none;
+  border: var(--stroke);
+}
+.studio[data-route='budgets'] li a {
+  color: var(--champagne);
+  font-weight: 600;
+  display: block;
+  font-size: 20px;
+}
+.studio[data-route='budgets'] main strong {
+  padding: 12px;
+}
+.budget-pies {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.budget-pie {
+  min-width: 0;
+  height: 370px;
+}
+.budget-pie h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--champagne);
+}
+.studio .recharts-default-tooltip {
+  background: #fff !important;
+  border: var(--stroke) !important;
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  .studio-page {
+    padding: 88px var(--gutter) 54px;
+  }
+  .studio-page:has(.contact-panel) {
+    flex-direction: column;
+    justify-content: center;
+  }
+  .studio-page > .orbit,
+  .studio-page:has(section) > .orbit,
+  .studio[data-route='budgets'] .orbit,
+  .studio[data-route='cta'] .orbit {
+    position: relative;
+    top: auto;
+    right: auto;
+    translate: none;
+    margin: 0 auto;
+    width: min(64vw, 276px);
+  }
+  .studio[data-route='budgets'] .orbit {
+    width: 135px;
+  }
+  .contact-panel {
+    width: 100%;
+    text-align: center;
+  }
+  .contact-panel :is(img, p) {
+    margin-inline: auto;
+  }
+  .recovery {
+    justify-content: center;
+  }
+  .budget-pies {
+    grid-template-columns: 1fr;
+  }
+}
+@keyframes studioEnter {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 18px, -24px) rotateX(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes studioFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-page > :not(.orbit),
+  .studio[data-route='budgets'] :is(form, li),
+  .studio [role='dialog'] > div {
+    animation: studioEnter 0.58s var(--ease);
+  }
+  .studio-app {
+    animation: studioFade 0.32s ease;
+  }
+  .studio :is(button:not(:disabled), a):hover {
+    translate: 0 -1px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.studio) {
+    scroll-behavior: auto;
+  }
+  .studio *,
+  .studio *::before,
+  .studio *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 900px) {
+  .studio[data-route='budgets'] .studio-page > :not(.orbit) {
+    max-width: 100%;
+  }
+}
+.studio .budget-summary {
+  overflow-wrap: anywhere;
+}
+.studio .budget-summary a {
+  color: var(--champagne);
+}
+.studio .budget-summary p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.studio-page :is(#features, #testimonials) h2 {
+  max-width: 720px;
+}
+.studio .budget-pies {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio .budget-summary [data-progress] {
+    transform-origin: left;
+    animation: budgetProgress 0.65s var(--ease);
+  }
+  @keyframes budgetProgress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

@@ -10,9 +10,10 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { getUser } from '../../services/auth/userStorage';
 import { DashboardStats } from '../../utils/dashboardCalculations';
-import SMSSourceBadge from './SMSSourceBadge';
+import LinearGradient from 'react-native-linear-gradient';
+import Svg, { Path } from 'react-native-svg';
 import { useTheme } from '../../context/ThemeContext';
-import { Space, Radius, Font, Shadow } from '../../theme';
+import { Space, Radius, Font } from '../../theme';
 
 const clamp = (v: number, min = 0, max = 100): number =>
   Math.min(max, Math.max(min, Number.isFinite(v) ? v : 0));
@@ -47,23 +48,32 @@ function formatFullDate(): string {
 }
 
 interface HomeHeaderProps {
+  sourceLabel?:string;
   dashboardStats: DashboardStats;
   homeData?: any;
   heroFade: Animated.Value;
   heroSlide: Animated.Value;
+  onReports: () => void;
+  onChat: () => void;
+  onProfile: () => void;
   onExportExcel: () => void;
   /** e.g. "in the last month" */
   periodLabel?: string;
 }
 
 const HomeHeader: React.FC<HomeHeaderProps> = ({
+  sourceLabel,
   dashboardStats,
   homeData,
   heroFade,
   heroSlide,
   onExportExcel,
+  onReports,
+  onChat,
+  onProfile,
   periodLabel = 'in the last month',
 }) => {
+  const [hidden, setHidden] = useState(false);
   const [user, setUser] = useState<any>(null);
   const { theme, isDark, toggleTheme } = useTheme();
 
@@ -113,7 +123,12 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
       {/* Top bar */}
       <View style={s.topBar}>
         <View style={s.topLeft}>
-          <View style={[s.avatar, { backgroundColor: theme.accentMuted }]}>
+          <TouchableOpacity
+            onPress={onProfile}
+            accessibilityRole="button"
+            accessibilityLabel="Open profile"
+            style={[s.avatar, { backgroundColor: theme.accentMuted }]}
+          >
             {user?.photo ? (
               <Image source={{ uri: user.photo }} style={s.avatarImg} />
             ) : (
@@ -121,7 +136,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
                 {initial}
               </Text>
             )}
-          </View>
+          </TouchableOpacity>
 
           <View style={s.greetingCol}>
             <Text style={[s.date, { color: theme.textMuted }]}>
@@ -163,24 +178,66 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         style={[
           s.hero,
           { backgroundColor: theme.heroBg },
-          isDark ? Shadow.gold : Shadow.soft,
+
           { opacity: heroFade, transform: [{ translateY: heroSlide }] },
         ]}
       >
-        <Text style={[s.heroLabel, { color: theme.heroTextMuted }]}>
-          Spent {periodLabel}
-        </Text>
-
-        <View style={s.amountRow}>
-          <Text style={[s.currency, { color: theme.heroTextMuted }]}>₹</Text>
-          <Text style={[s.amountInt, { color: theme.heroText }]}>
-            {intFormatted}
-          </Text>
-          <Text style={[s.amountDec, { color: theme.heroTextMuted }]}>
-            .{decPart}
-          </Text>
+        <LinearGradient
+          colors={[theme.heroGradStart, theme.heroGradEnd]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.absoluteFill}
+        />
+        <View pointerEvents="none" style={s.waves}>
+          <Svg width="100%" height="100%" viewBox="0 0 200 140">
+            {Array.from({ length: 16 }, (_, i) => (
+              <Path
+                key={i}
+                d={`M0 ${130 + i * 3} Q90 ${143 - i * 4} 135 ${
+                  70 - i * 3
+                } T220 ${20 + i * 4}`}
+                fill="none"
+                stroke={theme.heroText}
+                strokeOpacity={0.12}
+              />
+            ))}
+          </Svg>
         </View>
-
+        <View style={s.titleRow}>
+          <Text style={[s.heroLabel, { color: theme.heroText }]}>
+            Spent {periodLabel}
+          </Text>
+          <TouchableOpacity
+            style={s.eye}
+            accessibilityRole="button"
+            accessibilityLabel={
+              hidden ? 'Show summary amounts' : 'Hide summary amounts'
+            }
+            onPress={() => setHidden(v => !v)}
+          >
+            <MaterialCommunityIcons
+              name={hidden ? 'eye-off-outline' : 'eye-outline'}
+              color={theme.heroText}
+              size={21}
+            />
+          </TouchableOpacity>
+        </View>
+        <Text
+          adjustsFontSizeToFit
+          numberOfLines={1}
+          style={[s.amountInt, { color: theme.heroText }]}
+        >
+          {hidden ? (
+            '₹ ••••'
+          ) : (
+            <>
+              ₹{intFormatted}
+              <Text style={[s.amountDec, { color: theme.heroTextMuted }]}>
+                .{decPart}
+              </Text>
+            </>
+          )}
+        </Text>
         <View style={[s.healthPill, { backgroundColor: theme.heroPill }]}>
           <View style={[s.healthDot, { backgroundColor: healthDot }]} />
           <Text style={[s.healthText, { color: theme.heroText }]}>
@@ -217,15 +274,20 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
                   Income
                 </Text>
                 <Text style={[s.legendValue, { color: theme.heroText }]}>
-                  {formatCompactINR(income)}
+                  {hidden ? '••••' : formatCompactINR(income)}
                 </Text>
               </View>
               <View style={s.legendRight}>
                 <Text style={[s.legendLabel, { color: theme.heroTextMuted }]}>
                   Saved
                 </Text>
-                <Text style={[s.legendValue, { color: theme.heroSaved }]}>
-                  {formatCompactINR(savings)}
+                <Text
+                  style={[
+                    s.legendValue,
+                    { color: savings < 0 ? theme.heroAlert : theme.heroSaved },
+                  ]}
+                >
+                  {hidden ? '••••' : formatCompactINR(savings)}
                 </Text>
               </View>
             </View>
@@ -233,27 +295,53 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         )}
       </Animated.View>
 
-      {/* Source + export live on the page, not inside the hero */}
-      <View style={s.metaRow}>
-        <SMSSourceBadge />
-        <TouchableOpacity
-          style={[
-            s.exportButton,
-            { backgroundColor: theme.accentMuted, borderColor: theme.accentBorder },
-          ]}
-          onPress={onExportExcel}
-          activeOpacity={0.75}
-          accessibilityRole="button"
-          accessibilityLabel="Export transactions to Excel"
-        >
-          <MaterialCommunityIcons
-            name="file-excel-outline"
-            size={16}
-            color={theme.accent}
-          />
-          <Text style={[s.exportText, { color: theme.accent }]}>Export</Text>
-        </TouchableOpacity>
+      <View style={s.shortcuts}>
+        {[
+          {
+            label: 'Reports',
+            icon: 'chart-timeline-variant',
+            press: onReports,
+            bg: theme.infoMuted,
+            color: theme.info,
+          },
+          {
+            label: 'Ask AI',
+            icon: 'message-processing-outline',
+            press: onChat,
+            bg: theme.accentMuted,
+            color: theme.accent,
+          },
+          {
+            label: 'Export',
+            icon: 'file-download-outline',
+            press: onExportExcel,
+            bg: theme.creditBg,
+            color: theme.credit,
+          },
+        ].map(item => (
+          <TouchableOpacity
+            key={item.label}
+            accessibilityRole="button"
+            accessibilityLabel={item.label}
+            onPress={item.press}
+            style={s.shortcut}
+          >
+            <View style={[s.circle, { backgroundColor: item.bg }]}>
+              <MaterialCommunityIcons
+                name={item.icon}
+                size={25}
+                color={item.color}
+              />
+            </View>
+            <Text style={[Font.labelL, { color: theme.textPrimary }]}>
+              {item.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
       </View>
+      <Text style={[s.source, { color: theme.textMuted }]}>
+        {sourceLabel}
+      </Text>
     </>
   );
 };
@@ -304,15 +392,29 @@ const s = StyleSheet.create({
     padding: Space.xxl,
     overflow: 'hidden',
   },
-  heroLabel: { ...Font.labelL },
-  amountRow: {
+
+  waves: { position: 'absolute', right: -22, top: 8, width: 195, height: 142 },
+  titleRow: {
     flexDirection: 'row',
-    alignItems: 'baseline',
-    marginTop: Space.sm,
-    marginBottom: Space.lg,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: -10,
   },
-  currency: { fontSize: 24, fontWeight: '500', marginRight: 4 },
-  amountInt: { ...Font.numXL, fontSize: 44, ...Font.tabular },
+  eye: {
+    width: 46,
+    height: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: -10,
+  },
+  heroLabel: { ...Font.bodyM, flex: 1, fontWeight: '600' },
+  amountInt: {
+    ...Font.tabular,
+    fontSize: 42,
+    fontWeight: '600',
+    letterSpacing: -1.3,
+    marginBottom: 14,
+  },
   amountDec: { fontSize: 22, fontWeight: '500', ...Font.tabular },
 
   healthPill: {
@@ -344,22 +446,18 @@ const s = StyleSheet.create({
   legendLabel: { ...Font.caption },
   legendValue: { ...Font.displayS, ...Font.tabular, marginTop: 2 },
 
-  metaRow: {
+  shortcuts: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: Space.lg,
-    paddingTop: Space.md,
-    paddingBottom: Space.xs,
+    marginHorizontal: Space.lg,
+    marginTop: Space.xl,
   },
-  exportButton: {
-    flexDirection: 'row',
+  shortcut: { flex: 1, alignItems: 'center', gap: 8 },
+  circle: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: Radius.full,
-    borderWidth: 1,
+    justifyContent: 'center',
   },
-  exportText: { ...Font.labelL, fontWeight: '600' },
+  source: { ...Font.caption, textAlign: 'center', marginTop: 14 },
 });

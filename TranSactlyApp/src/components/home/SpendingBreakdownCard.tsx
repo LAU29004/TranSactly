@@ -110,7 +110,7 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
           </View>
           <Text style={[s.emptyTitle, { color: theme.textPrimary }]}>No Spending Data</Text>
           <Text style={[s.emptySubtitle, { color: theme.textSecondary }]}>
-            Transactions will appear here once your SMS inbox is scanned.
+            Use Money to record an expense or explore Demo mode.
           </Text>
         </View>
       </View>
@@ -181,11 +181,11 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
                 </Text>
 
                 <View style={s.barRight}>
-                  <Text style={[s.barAmount, { color: cat.color }]}>
+                  <Text style={[s.barAmount, { color: theme.textPrimary }]}>
                     {formatCurrency(cat.amount)}
                   </Text>
                   <View style={[s.percentBadge, { backgroundColor: cat.color + '18' }]}>
-                    <Text style={[s.percentText, { color: cat.color }]}>
+                    <Text style={[s.percentText, { color: theme.textPrimary }]}>
                       {cat.percent}%
                     </Text>
                   </View>

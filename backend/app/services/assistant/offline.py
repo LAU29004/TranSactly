@@ -5,6 +5,7 @@ from decimal import Decimal
 import re
 
 from app.config.settings import settings
+from app.services.finance_scope import storage_zone
 from app.utils import telemetry
 from app.services.financial.engine import Filters, SPENDING
 from app.services.financial.periods import DAY
@@ -90,7 +91,7 @@ def bounds(q, today):
         return today - today.weekday() * DAY, today
     if "quarter" in q:
         return today.replace(month=1 + (today.month - 1) // 3 * 3, day=1), today
-    if "month" not in q and not settings.TRANSACTION_STORAGE_TIMEZONE:
+    if "month" not in q and not (storage_zone.get() or settings.TRANSACTION_STORAGE_TIMEZONE):
         return None
     return today.replace(day=1), today
 

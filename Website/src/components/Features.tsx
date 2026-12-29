@@ -1,29 +1,18 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
+import Image from "next/image";
 import styles from "./styles/Features.module.css";
 
 const features = [
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
-        <rect x="2" y="3" width="20" height="14" rx="3" stroke="#1A1033" strokeWidth="1.8" />
-        <path d="M6 8h12M6 12h8" stroke="#1A1033" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    ),
     title: "AI Transaction Intelligence",
-    desc: "Automatically converts bank SMS into structured transactions with merchant detection, categorization, and spending insights.",
+    desc: "Explore six months of sample activity or enter your own income and expenses. Your account syncs across devices.",
     tag: "AI Engine",
     value: "95%+",
     change: "accuracy",
     positive: true,
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
-        <path d="M3 17l4-8 4 5 3-3 4 6" stroke="#1A1033" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M21 21H3" stroke="#1A1033" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    ),
     title: "Smart Financial Analytics",
     desc: "Visualize spending trends, category breakdowns, monthly performance, savings rate, and top merchants in real time.",
     tag: "Analytics",
@@ -32,13 +21,6 @@ const features = [
     positive: true,
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
-        <path d="M7 16.5A9.5 9.5 0 1 1 20.5 9" stroke="#1A1033" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M16 14l2 2 4-4" stroke="#1A1033" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M12 8v4l2 2" stroke="#1A1033" strokeLinecap="round" strokeWidth="1.8" />
-      </svg>
-    ),
     title: "AI Financial Assistant",
     desc: "Ask questions about your finances and receive personalized insights, spending summaries, and actionable recommendations.",
     tag: "Copilot",
@@ -47,13 +29,6 @@ const features = [
     positive: true,
   },
   {
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
-        <rect x="2" y="5" width="20" height="14" rx="2" stroke="#1A1033" strokeWidth="1.8" />
-        <path d="M2 10h20" stroke="#1A1033" strokeWidth="1.8" />
-        <path d="M6 15h4" stroke="#1A1033" strokeWidth="1.8" strokeLinecap="round" />
-      </svg>
-    ),
     title: "Privacy & Security First",
     desc: "Protected with AES-256 encryption, secure authentication, and privacy-focused architecture for sensitive financial data.",
     tag: "Security",
@@ -64,7 +39,6 @@ const features = [
 ];
 
 type Feature = {
-  icon: React.ReactElement;
   title: string;
   desc: string;
   tag: string;
@@ -103,7 +77,7 @@ function FeatureCard({ f, i }: { f: Feature; i: number }) {
     >
       {/* top row */}
       <div className={styles.featTop}>
-        <div className={styles.featIconWrap}>{f.icon}</div>
+        <div className={styles.featIconWrap}>{String(i + 1).padStart(2,"0")}</div>
         <div className={styles.featStat}>
           <p className={styles.featStatVal}>{f.value}</p>
           <p className={styles.featStatSub}>{f.change}</p>
@@ -128,7 +102,7 @@ export default function Features() {
 
         {/* HEADER */}
         <div className={styles.featHeader}>
-          <div className={styles.featEyebrow}>◆ Features</div>
+          <div className={styles.featEyebrow}>Features</div>
           <h2 className={styles.featHeadline}>
             Powered by{" "}
             <span className={styles.featHeadlineAccent}>Financial Intelligence</span>
@@ -138,6 +112,7 @@ export default function Features() {
             financial insights, and secure money management — all in one
             platform.
           </p>
+          <div className={styles.study}><Image src="/coin-study.png" alt="" fill sizes="(max-width:920px) 90vw, 520px" quality={86} /></div>
         </div>
 
         {/* GRID */}

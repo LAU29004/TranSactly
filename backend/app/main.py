@@ -82,7 +82,31 @@ from app.middleware.request_logging import RequestLogging
 from app.utils import telemetry
 from fastapi.responses import JSONResponse
 
-app = FastAPI()
+from contextlib import asynccontextmanager, suppress
+import asyncio
+from app.routes.finance import router as finance_router
+from app.services.budget_mail import worker, enabled, configure_mail
+from app.models.finance import TABLES
+from app.db.session import SessionLocal
+
+
+@asynccontextmanager
+async def lifespan(app):
+    with SessionLocal() as db:
+        Base.metadata.create_all(db.get_bind(), tables=TABLES)
+    configure_mail()
+    task = asyncio.create_task(worker()) if enabled() else None
+    try:
+        yield
+    finally:
+        if task:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(finance_router)
 
 
 @app.exception_handler(RequestValidationError)

@@ -18,10 +18,10 @@ const DashboardMockup = () => (
       {/* greeting row */}
       <div className={styles.dbGreeting}>
         <div>
-          <p className={styles.dbGreetingSub}>Good evening 👋</p>
+          <p className={styles.dbGreetingSub}>Good evening</p>
           <p className={styles.dbGreetingTitle}>Financial Summary</p>
         </div>
-        <div className={styles.dbAvatar}>💳</div>
+
       </div>
 
       {/* balance card */}
@@ -44,13 +44,13 @@ const DashboardMockup = () => (
       {/* transactions */}
       <p className={styles.dbSectionTitle}>Recent Transactions</p>
       {[
-        { icon: "🛒", name: "Swiggy",        date: "Today",     amt: "-₹67.40",  pos: false },
-        { icon: "☕", name: "Airtel",         date: "Yesterday", amt: "-₹500.80", pos: false },
-        { icon: "💼", name: "Salary Credit",  date: "Dec 1",     amt: "+44,200",  pos: true  },
+        { name: "Swiggy",        date: "Today",     amt: "-₹67.40",  pos: false },
+        { name: "Airtel",         date: "Yesterday", amt: "-₹500.80", pos: false },
+        { name: "Salary Credit",  date: "Dec 1",     amt: "+44,200",  pos: true  },
       ].map((t, i) => (
         <div key={i} className={styles.dbTx}>
           <div className={styles.dbTxLeft}>
-            <div className={styles.dbTxIcon}>{t.icon}</div>
+            <div className={styles.dbTxIcon}>{t.name.charAt(0)}</div>
             <div>
               <p className={styles.dbTxName}>{t.name}</p>
               <p className={styles.dbTxDate}>{t.date}</p>
@@ -218,13 +218,13 @@ export default function AppShowcase() {
             transition: "opacity 0.65s ease, transform 0.65s ease",
           }}
         >
-          <div className={styles.scEyebrow}>◆ App Experience</div>
+          <div className={styles.scEyebrow}>App Experience</div>
           <h2 className={styles.scHeadline}>
             A powerful AI financial{" "}
             <span className={styles.scHeadlineAccent}>intelligence platform</span>
           </h2>
           <p className={styles.scSub}>
-            Transform bank SMS into actionable financial insights, track
+            Turn transactions into actionable financial insights, track
             spending automatically, and understand your money with AI-powered
             analytics.
           </p>
@@ -249,7 +249,7 @@ export default function AppShowcase() {
               >
                 {/* TEXT */}
                 <div className={styles.scText}>
-                  <div className={styles.scTabBadge}>◆ {tab.eyebrow}</div>
+                  <div className={styles.scTabBadge}>{tab.eyebrow}</div>
                   <h3 className={styles.scTitle}>{tab.title}</h3>
                   <p className={styles.scDesc}>{tab.desc}</p>
                   {/* <a href="/features" className={styles.scLink}>

@@ -44,7 +44,7 @@ def classify(direction: str, category: str, intent: str, source: str) -> str:
     for label, kind in (("reversal","reversals"), ("refund","refunds"), ("transfer","transfers")):
         if label in labels:
             return kind
-    if direction == "credit" and (i == "salary" or (c == "income" and source == "confirmed")):
+    if direction == "credit" and (i == "salary" or (c == "income" and source in ("confirmed", "demo", "manual"))):
         return "income"
     if direction == "debit" and c in SPENDING and i != "salary":
         return "expenses"

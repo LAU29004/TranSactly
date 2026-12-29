@@ -23,11 +23,11 @@ export function LoadingState({ rows = 4, label = 'Loading…' }: LoadingStatePro
         >
           <style>{`@keyframes ls-spin { to { transform: rotate(360deg); } }`}</style>
           <circle cx="8" cy="8" r="6" fill="none" stroke="rgba(255,252,240,0.2)" strokeWidth="2" />
-          <path d="M8 2 A6 6 0 0 1 14 8" fill="none" stroke="#FFFCF0" strokeWidth="2" strokeLinecap="round" />
+          <path d="M8 2 A6 6 0 0 1 14 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
         <span style={{
           fontSize: 11, fontFamily: "'Outfit',sans-serif", fontWeight: 600,
-          color: 'rgba(245,168,0,0.45)', letterSpacing: '0.06em',
+          color: 'var(--amber)', letterSpacing: '0.06em',
         }}>
           {label}
         </span>
@@ -44,7 +44,7 @@ function SkeletonRow({ opacity = 1 }: { opacity?: number }) {
   return (
     <div style={{
       height: 60, borderRadius: 12,
-      background: 'rgba(245,168,0,0.06)',
+      background: 'var(--bg-elevated)',
       border: '1.5px solid rgba(245,168,0,0.1)',
       overflow: 'hidden',
       opacity,
@@ -86,10 +86,10 @@ export function ErrorState({ error, onRetry, label = 'Failed to load data' }: Er
       <div style={{
         width: 44, height: 44, borderRadius: 12,
         background: 'rgba(248,113,113,0.1)',
-        border: '2px solid black',
+        border: '2px solid #ff949435',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}>
-        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="black" strokeWidth="1.8" strokeLinecap="round">
+        <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="#ff9b9b" strokeWidth="1.8" strokeLinecap="round">
           <path d="M8 1.5l6.5 11.5h-13L8 1.5z" strokeLinejoin="round" />
           <path d="M8 6.5v3" />
           <circle cx="8" cy="11.5" r="0.6" fill="#F87171" stroke="none" />
@@ -99,12 +99,12 @@ export function ErrorState({ error, onRetry, label = 'Failed to load data' }: Er
       <div style={{ textAlign: 'center' }}>
         <div style={{
           fontFamily: "'Syne',sans-serif", fontSize: 14, fontWeight: 800,
-          color: '#FFFCF0', letterSpacing: '-0.02em', marginBottom: 6,
+          color: 'var(--ivory)', letterSpacing: '-0.02em', marginBottom: 6,
         }}>
           {label}
         </div>
         <div style={{
-          fontSize: 13, color: 'white', fontWeight: 'bolder',
+          fontSize: 13, color: 'var(--subtle)', fontWeight: 400,
           fontFamily: "'Outfit',sans-serif", lineHeight: 1.5,
         }}>
           {error.status > 0 ? `Error ${error.status} — ` : ''}{error.message}
@@ -119,8 +119,8 @@ export function ErrorState({ error, onRetry, label = 'Failed to load data' }: Er
             padding: '9px 18px', borderRadius: 9, cursor: 'pointer',
             fontFamily: "'Outfit',sans-serif", fontSize: 12.5, fontWeight: 700,
             background: 'rgba(248,113,113,0.1)',
-            border: '1.5px solid black',
-            color: 'white', transition: 'all 0.15s',
+            border: '1.5px solid #ff949435',
+            color: 'var(--expense-text)', transition: 'all 0.15s',
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = 'rgba(248,113,113,0.18)'
@@ -129,7 +129,7 @@ export function ErrorState({ error, onRetry, label = 'Failed to load data' }: Er
             e.currentTarget.style.background = 'rgba(248,113,113,0.1)'
           }}
         >
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M13.5 8A5.5 5.5 0 1 1 8 2.5c2 0 3.7.9 4.8 2.3M14 2v4h-4" />
           </svg>
           Retry

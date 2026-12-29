@@ -29,7 +29,7 @@ def get_user_chat_history(
                     m.id,
 
                     "role":
-                    m.role,
+                    m.role.removeprefix("demo:"),
 
                     "content":
                     m.content,

@@ -10,7 +10,7 @@ import CTA from '@/components/CTA'
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0A0F0D]">
+    <main className="landing min-h-screen bg-[var(--canvas)]">
       <Hero />
       <StatsBar />
       <Features />

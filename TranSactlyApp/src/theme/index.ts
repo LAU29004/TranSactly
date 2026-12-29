@@ -1,17 +1,3 @@
-// ─── Centfluence / TranSactly Design Tokens ─────────────────────────────────
-// Identity: obsidian + champagne gold, kept from the original theme.
-// What changed is the shades:
-//   • Gold is a real ramp (goldLight → gold → goldDark) instead of one flat value.
-//   • Light-mode gold is darkened so gold text passes contrast on white.
-//   • Surfaces step up evenly (bg → bgSurface → bgCard → bgElevated).
-//   • Muted text is lifted so captions stay readable on dark surfaces.
-//   • Light mode uses a warm paper background instead of cool grey.
-//
-// Where gold is used: the brand accent, the active state, and the hero card.
-// Green is only money in. Rose is only money out and alerts.
-//
-// Hero card: gold card with obsidian text in dark mode, obsidian card with
-// cream text in light mode. It is the one bold element on the Home screen.
 import { StatusBarStyle, TextStyle } from 'react-native';
 
 export interface ThemeColors {
@@ -92,54 +78,54 @@ export interface ThemeColors {
 
 export const DarkColors: ThemeColors = {
   // Surfaces: even steps of lightness
-  bg:            '#080C14',
-  bgSurface:     '#0E1420',
-  bgCard:        '#101725',
-  bgElevated:    '#182134',
-  bgInput:       '#0B111C',
+  bg:            '#080F1B',
+  bgSurface:     '#0E1929',
+  bgCard:        '#132135',
+  bgElevated:    '#1D3048',
+  bgInput:       '#101C2E',
   bgGlass:       'rgba(255, 255, 255, 0.04)',
   bgGlassHeavy:  'rgba(16, 23, 37, 0.88)',
 
   // Gradients
-  cardGradStart: '#141D30',
-  cardGradEnd:   '#0C1220',
-  heroGradStart: '#E3C77F',
-  heroGradEnd:   '#B8943F',
-  goldGradStart: '#EBD59A',
-  goldGradEnd:   '#A8883A',
+  cardGradStart: '#192B42',
+  cardGradEnd:   '#101D30',
+  heroGradStart: '#FFEDCB',
+  heroGradEnd:   '#E5B979',
+  goldGradStart: '#FFE6BA',
+  goldGradEnd:   '#B78342',
   cardBorderHighlight: 'rgba(255, 255, 255, 0.08)',
 
   // Borders
-  border:        '#1F2A3D',
-  borderLight:   '#182235',
-  borderActive:  '#D6B25E',
-  borderGold:    'rgba(214, 178, 94, 0.30)',
+  border:        '#283950',
+  borderLight:   '#203147',
+  borderActive:  '#F1CC91',
+  borderGold:    'rgba(241, 204, 145, 0.30)',
   borderGreen:   'rgba(52, 199, 142, 0.30)',
 
   // Accent
-  accent:        '#D6B25E',
-  accentMuted:   'rgba(214, 178, 94, 0.12)',
-  accentBorder:  'rgba(214, 178, 94, 0.28)',
+  accent:        '#F1CC91',
+  accentMuted:   'rgba(241, 204, 145, 0.12)',
+  accentBorder:  'rgba(241, 204, 145, 0.28)',
 
   // Gold ramp
-  gold:          '#D6B25E',
-  goldLight:     '#EBD59A',
-  goldDark:      '#A8883A',
-  goldMuted:     'rgba(214, 178, 94, 0.12)',
-  goldBorder:    'rgba(214, 178, 94, 0.28)',
+  gold:          '#F1CC91',
+  goldLight:     '#FFE6BA',
+  goldDark:      '#B78342',
+  goldMuted:     'rgba(241, 204, 145, 0.12)',
+  goldBorder:    'rgba(241, 204, 145, 0.28)',
 
   // Money in
-  credit:        '#34C78E',
+  credit:        '#65DAB6',
   creditBg:      'rgba(52, 199, 142, 0.12)',
-  creditText:    '#34C78E',
-  success:       '#34C78E',
+  creditText:    '#65DAB6',
+  success:       '#65DAB6',
   successMuted:  'rgba(52, 199, 142, 0.12)',
 
   // Money out
-  debit:         '#F2677A',
+  debit:         '#FF98A2',
   debitBg:       'rgba(242, 103, 122, 0.12)',
-  debitText:     '#F2677A',
-  danger:        '#F2677A',
+  debitText:     '#FF98A2',
+  danger:        '#FF98A2',
   dangerMuted:   'rgba(242, 103, 122, 0.30)',
 
   warning:       '#F5B544',
@@ -148,30 +134,30 @@ export const DarkColors: ThemeColors = {
   infoMuted:     'rgba(91, 184, 245, 0.12)',
 
   // Text: warm off-white pairs with the gold
-  textPrimary:   '#F4F1E8',
-  textSecondary: '#A3ADBF',
-  textMuted:     '#7C889E',
+  textPrimary:   '#FAF8F3',
+  textSecondary: '#BDCBDE',
+  textMuted:     '#99ACC4',
   textDisabled:  '#38445A',
   textInverse:   '#14100A',
-  textGold:      '#D6B25E',
-  textGreen:     '#34C78E',
+  textGold:      '#F1CC91',
+  textGreen:     '#65DAB6',
 
   // Tab bar
-  tabBar:        '#0A0F19',
-  tabBarActive:  '#D6B25E',
-  tabBarInactive:'#7C889E',
-  tabBg:         '#0A0F19',
-  tabActive:     '#D6B25E',
-  tabInactive:   '#7C889E',
+  tabBar:        '#101C2D',
+  tabBarActive:  '#F1CC91',
+  tabBarInactive:'#99ACC4',
+  tabBg:         '#101C2D',
+  tabActive:     '#F1CC91',
+  tabInactive:   '#99ACC4',
 
   // Charts
-  barEarnings:   '#34C78E',
-  barSpending:   '#D6B25E',
+  barEarnings:   '#65DAB6',
+  barSpending:   '#F1CC91',
   chartGrid:     'rgba(31, 42, 61, 0.55)',
 
   // Hero: gold card, obsidian text
-  heroBg:        '#D9B863',
-  heroText:      '#17120A',
+  heroBg:        '#F1CF99',
+  heroText:      '#152134',
   heroTextMuted: 'rgba(23, 18, 10, 0.66)',
   heroTrack:     'rgba(23, 18, 10, 0.16)',
   heroPill:      'rgba(23, 18, 10, 0.10)',
@@ -183,93 +169,93 @@ export const DarkColors: ThemeColors = {
 };
 
 export const LightColors: ThemeColors = {
-  // Surfaces: warm paper
-  bg:            '#F6F4EE',
+  // Surfaces: pearl blue
+  bg:            '#FBFAF6',
   bgSurface:     '#FFFFFF',
   bgCard:        '#FFFFFF',
-  bgElevated:    '#FBFAF6',
-  bgInput:       '#EFECE3',
+  bgElevated:    '#F8FAFE',
+  bgInput:       '#E6EDF6',
   bgGlass:       'rgba(0, 0, 0, 0.02)',
   bgGlassHeavy:  'rgba(255, 255, 255, 0.92)',
 
   // Gradients
   cardGradStart: '#FFFFFF',
-  cardGradEnd:   '#FAF8F2',
-  heroGradStart: '#1B2138',
-  heroGradEnd:   '#12172A',
+  cardGradEnd:   '#F5F8FC',
+  heroGradStart: '#FFE9AF',
+  heroGradEnd:   '#EFB456',
   goldGradStart: '#D2AC4F',
-  goldGradEnd:   '#8C6710',
+  goldGradEnd:   '#88581A',
   cardBorderHighlight: 'rgba(255, 255, 255, 0.95)',
 
   // Borders
-  border:        '#E7E2D4',
-  borderLight:   '#EFEBDF',
-  borderActive:  '#8C6710',
-  borderGold:    'rgba(140, 103, 16, 0.28)',
+  border:        '#D8E2EE',
+  borderLight:   '#E6EDF5',
+  borderActive:  '#815513',
+  borderGold:    'rgba(129, 85, 19, 0.28)',
   borderGreen:   'rgba(11, 138, 94, 0.28)',
 
   // Accent (darkened so gold text is readable on white)
-  accent:        '#8C6710',
-  accentMuted:   'rgba(140, 103, 16, 0.10)',
-  accentBorder:  'rgba(140, 103, 16, 0.26)',
+  accent:        '#815513',
+  accentMuted:   'rgba(129, 85, 19, 0.10)',
+  accentBorder:  'rgba(129, 85, 19, 0.26)',
 
   // Gold ramp
-  gold:          '#8C6710',
-  goldLight:     '#B58A1E',
+  gold:          '#815513',
+  goldLight:     '#815513',
   goldDark:      '#6B4E0B',
-  goldMuted:     'rgba(140, 103, 16, 0.10)',
-  goldBorder:    'rgba(140, 103, 16, 0.26)',
+  goldMuted:     'rgba(129, 85, 19, 0.10)',
+  goldBorder:    'rgba(129, 85, 19, 0.26)',
 
   // Money in
-  credit:        '#0B8A5E',
+  credit:        '#087352',
   creditBg:      'rgba(11, 138, 94, 0.10)',
-  creditText:    '#0B8A5E',
-  success:       '#0B8A5E',
+  creditText:    '#087352',
+  success:       '#087352',
   successMuted:  'rgba(11, 138, 94, 0.10)',
 
   // Money out
-  debit:         '#D0364F',
+  debit:         '#AE2543',
   debitBg:       'rgba(208, 54, 79, 0.09)',
-  debitText:     '#D0364F',
-  danger:        '#D0364F',
+  debitText:     '#AE2543',
+  danger:        '#AE2543',
   dangerMuted:   'rgba(208, 54, 79, 0.26)',
 
-  warning:       '#B7791F',
+  warning:       '#84520F',
   warningBg:     'rgba(183, 121, 31, 0.10)',
-  info:          '#1A78C2',
+  info:          '#175F9C',
   infoMuted:     'rgba(26, 120, 194, 0.10)',
 
   // Text
-  textPrimary:   '#18150D',
-  textSecondary: '#524C3D',
-  textMuted:     '#857E6C',
-  textDisabled:  '#CFC9B8',
+  textPrimary:   '#142940',
+  textSecondary: '#405672',
+  textMuted:     '#4D617A',
+  textDisabled:  '#586A7F',
   textInverse:   '#FFFFFF',
-  textGold:      '#8C6710',
-  textGreen:     '#0B8A5E',
+  textGold:      '#815513',
+  textGreen:     '#087352',
 
   // Tab bar
   tabBar:        '#FFFFFF',
-  tabBarActive:  '#8C6710',
-  tabBarInactive:'#857E6C',
+  tabBarActive:  '#815513',
+  tabBarInactive:'#586D85',
   tabBg:         '#FFFFFF',
-  tabActive:     '#8C6710',
-  tabInactive:   '#857E6C',
+  tabActive:     '#815513',
+  tabInactive:   '#586D85',
 
   // Charts
-  barEarnings:   '#0B8A5E',
-  barSpending:   '#8C6710',
+  barEarnings:   '#087352',
+  barSpending:   '#815513',
   chartGrid:     'rgba(231, 226, 212, 0.9)',
 
-  // Hero: obsidian card, cream text
-  heroBg:        '#12172A',
-  heroText:      '#F8F3E3',
-  heroTextMuted: 'rgba(248, 243, 227, 0.68)',
-  heroTrack:     'rgba(248, 243, 227, 0.16)',
-  heroPill:      'rgba(248, 243, 227, 0.10)',
-  heroSaved:     '#5EE9B5',
-  heroWarn:      '#FFC857',
-  heroAlert:     '#FF8A80',
+  // Champagne spending summary
+  heroBg: '#F9D893',
+  heroText: '#10263E',
+  heroTextMuted: '#435067',
+  heroTrack: 'rgba(23, 40, 60, 0.15)',
+  heroPill: 'rgba(255, 255, 255, 0.42)',
+  heroSaved: '#006047',
+  heroWarn: '#764309',
+  heroAlert: '#A32239',
 
   statusBarStyle: 'dark-content',
 };
@@ -339,5 +325,5 @@ export const Shadow = {
   // Warm, soft lift for light-mode surfaces
   soft: { shadowColor: '#1A1408', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.10, shadowRadius: 18, elevation: 4 },
   // Champagne glow, used under the hero card in dark mode
-  gold: { shadowColor: '#D6B25E', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.22, shadowRadius: 18, elevation: 6 },
+  gold: { shadowColor: '#F1CC91', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.22, shadowRadius: 18, elevation: 6 },
 } as const;

@@ -1,3 +1,5 @@
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import {LightColors} from '../theme';
 import React, { useState, useRef } from 'react';
 import {
   View,
@@ -17,27 +19,27 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 // Theme
 // ─────────────────────────────────────────────
 const C = {
-  bg: '#0A0E17',
-  card: '#111724',
-  cardBorder: '#1E293B',
-  gold: '#D4AF37',
-  goldDim: 'rgba(212, 175, 55, 0.10)',
-  goldBorder: 'rgba(212, 175, 55, 0.25)',
-  goldBorderStrong: 'rgba(212, 175, 55, 0.45)',
-  purple: '#8B5CF6',
+  bg: LightColors.bg,
+  card: LightColors.bgCard,
+  cardBorder: LightColors.border,
+  gold: LightColors.gold,
+  goldDim: 'rgba(241, 204, 145, 0.10)',
+  goldBorder: 'rgba(241, 204, 145, 0.25)',
+  goldBorderStrong: 'rgba(241, 204, 145, 0.45)',
+  purple: '#6950BA',
   purpleDim: 'rgba(139, 92, 246, 0.10)',
   purpleMid: 'rgba(139, 92, 246, 0.25)',
-  green: '#10B981',
+  green: LightColors.credit,
   greenDim: 'rgba(16, 185, 129, 0.10)',
   greenMid: 'rgba(16, 185, 129, 0.25)',
-  blue: '#38BDF8',
+  blue: LightColors.info,
   blueDim: 'rgba(56, 189, 248, 0.10)',
   red: '#F43F5E',
-  textPrimary: '#F8FAFC',
-  textSecondary: '#94A3B8',
-  textMuted: '#64748B',
-  textDim: '#475569',
-  dotInactive: '#1E293B',
+  textPrimary: LightColors.textPrimary,
+  textSecondary: LightColors.textSecondary,
+  textMuted: LightColors.textMuted,
+  textDim: LightColors.textSecondary,
+  dotInactive: LightColors.border,
 } as const;
 
 const R = { sm: 8, md: 12, lg: 16, xl: 20, pill: 999 } as const;
@@ -87,7 +89,7 @@ const HeroWelcome: React.FC = () => {
       <Animated.View style={[heroStyles.mainCard, { transform: [{ translateY: float }] }]}>
         <View style={heroStyles.cardTopRow}>
           <View style={heroStyles.cardLogoMark}>
-            <Text style={{ fontSize: 18 }}>⚡</Text>
+            <Icon size={18} color={C.gold} name="chart-line"/>
           </View>
           <View>
             <Text style={heroStyles.cardTitle}>centfluence</Text>
@@ -106,7 +108,7 @@ const HeroWelcome: React.FC = () => {
 
       {/* Floating chip — income */}
       <Animated.View style={[heroStyles.chipGreen, { transform: [{ translateY: Animated.multiply(float, -0.6) }] }]}>
-        <Text style={{ fontSize: 13 }}>📈</Text>
+        <Icon size={13} color={C.gold} name="trending-up"/>
         <View>
           <Text style={heroStyles.chipLabel}>Income</Text>
           <Text style={heroStyles.chipVal}>+₹52,000</Text>
@@ -115,7 +117,7 @@ const HeroWelcome: React.FC = () => {
 
       {/* Floating chip — AI */}
       <Animated.View style={[heroStyles.chipPurple, { transform: [{ translateY: Animated.multiply(float, 0.4) }] }]}>
-        <Text style={{ fontSize: 13 }}>✨</Text>
+        <Icon size={13} color={C.gold} name="chart-donut"/>
         <Text style={heroStyles.chipAI}>AI Active</Text>
       </Animated.View>
 
@@ -165,9 +167,9 @@ const HeroAI: React.FC = () => {
 
       {/* SMS bubble */}
       <View style={heroStyles.smsBubble}>
-        <Text style={heroStyles.smsBankTag}>📩  HDFC Bank</Text>
+        <Text style={heroStyles.smsBankTag}>Demo transaction</Text>
         <Text style={heroStyles.smsText}>
-          Rs.1,850.00 debited from A/c XX8821 at Swiggy on 11-06-26.
+          Food · Swiggy · ₹1,850
         </Text>
       </View>
 
@@ -175,7 +177,7 @@ const HeroAI: React.FC = () => {
       <View style={heroStyles.pipeRow}>
         <View style={heroStyles.pipeArrow} />
         <Animated.View style={[heroStyles.aiBrain, { transform: [{ scale: pulse }] }]}>
-          <Text style={{ fontSize: 26 }}>🧠</Text>
+          <Icon size={26} color={C.gold} name="text-box-search-outline"/>
         </Animated.View>
         <View style={heroStyles.pipeArrow} />
       </View>
@@ -184,7 +186,7 @@ const HeroAI: React.FC = () => {
       <Animated.View style={[heroStyles.extractStack, { opacity: fadeIn, transform: [{ translateY: slideIn }] }]}>
         {[
           { label: 'Merchant', value: 'Swiggy', color: C.textSecondary },
-          { label: 'Category', value: '🍔  Food & Dining', color: C.textSecondary },
+          { label: 'Category', value: 'Food & Dining', color: C.textSecondary },
           { label: 'Amount', value: '−₹1,850', color: C.red },
           { label: 'Date', value: '11 Jun 2026', color: C.textSecondary },
         ].map((row) => (
@@ -215,10 +217,10 @@ const HeroSecurity: React.FC = () => {
       {/* Orbit ring */}
       <Animated.View style={[heroStyles.orbitRing, { transform: [{ rotate: spin }] }]}>
         {[
-          { top: -14, left: '50%', ml: -14, icon: '🔒' },
-          { top: '50%', right: -14, mt: -14, icon: '🛡️' },
-          { bottom: -14, left: '50%', ml: -14, icon: '🔐' },
-          { top: '50%', left: -14, mt: -14, icon: '✅' },
+          { top: -14, left: '50%', ml: -14, icon: 'lock-outline' },
+          { top: '50%', right: -14, mt: -14, icon: 'shield-outline' },
+          { bottom: -14, left: '50%', ml: -14, icon: 'key-outline' },
+          { top: '50%', left: -14, mt: -14, icon: 'check' },
         ].map((node, i) => (
           <View
             key={i}
@@ -234,21 +236,21 @@ const HeroSecurity: React.FC = () => {
               },
             ]}
           >
-            <Text style={{ fontSize: 14 }}>{node.icon}</Text>
+            <Icon size={14} color={C.gold} name={node.icon}/>
           </View>
         ))}
       </Animated.View>
 
       {/* centre shield */}
       <View style={heroStyles.shieldcenter}>
-        <Text style={{ fontSize: 36 }}>🛡️</Text>
+        <Icon size={36} color={C.gold} name="shield-check-outline"/>
         <Text style={heroStyles.shieldLabel}>Secured</Text>
       </View>
 
       {/* Device sync row */}
       <View style={heroStyles.syncRow}>
         <View style={heroStyles.syncChip}>
-          <Text style={{ fontSize: 18 }}>📱</Text>
+          <Icon size={18} color={C.gold} name="cellphone"/>
           <Text style={heroStyles.syncChipLabel}>Mobile</Text>
         </View>
         <View style={heroStyles.syncDashes}>
@@ -257,7 +259,7 @@ const HeroSecurity: React.FC = () => {
           ))}
         </View>
         <View style={[heroStyles.syncChip, { borderColor: C.goldBorderStrong }]}>
-          <Text style={{ fontSize: 18 }}>🔐</Text>
+          <Icon size={18} color={C.gold} name="lock-outline"/>
           <Text style={heroStyles.syncChipLabel}>Encrypted</Text>
         </View>
         <View style={heroStyles.syncDashes}>
@@ -266,7 +268,7 @@ const HeroSecurity: React.FC = () => {
           ))}
         </View>
         <View style={heroStyles.syncChip}>
-          <Text style={{ fontSize: 18 }}>🖥️</Text>
+          <Icon size={18} color={C.gold} name="monitor"/>
           <Text style={heroStyles.syncChipLabel}>Web</Text>
         </View>
       </View>
@@ -287,7 +289,7 @@ const slides: SlideData[] = [
     eyebrow: 'WELCOME TO centfluence',
     headline: 'Your money,\n',
     headlineAccent: 'finally intelligent.',
-    body: 'Automatic SMS tracking. AI categorization. Real-time insights. Everything your bank should tell you — but never does.',
+    body: 'Start with six months of simulated activity. Switch to Manual to record your own income and expenses.',
     cta: "Get Started — It's Free",
     ctaTextColor: C.bg,
     microcopy: 'No credit card required  ·  Setup in 60 seconds',
@@ -299,12 +301,12 @@ const slides: SlideData[] = [
     accentMid: C.purpleMid,
     hero: <HeroAI />,
     eyebrow: 'AI FINANCIAL INTELLIGENCE',
-    headline: 'Every SMS becomes\n',
+    headline: 'Every entry becomes\n',
     headlineAccent: 'a financial insight.',
-    body: 'Grant one-time permission. Our AI reads every bank alert, extracts transactions, and builds your complete spending picture — automatically.',
+    body: 'Ask the assistant about spending, savings and budget deadlines using the transactions in your active mode.',
     cta: 'See How It Works',
     ctaTextColor: '#FFFFFF',
-    microcopy: 'Reads SMS only  ·  Never accesses banking apps',
+    microcopy: 'No inbox or bank access required',
   },
   {
     key: 'security',
@@ -315,7 +317,7 @@ const slides: SlideData[] = [
     eyebrow: 'BANK-GRADE SECURITY',
     headline: 'Your data stays\n',
     headlineAccent: 'yours. Always.',
-    body: 'Zero credentials. AES-256 encryption. Google OAuth login. We see your patterns — never your passwords.',
+    body: 'Sign in with Google to sync your transactions and budgets across mobile and web.',
     cta: 'Continue with Google',
     ctaTextColor: '#FFFFFF',
     microcopy: 'By continuing you agree to our Terms & Privacy Policy',
@@ -376,7 +378,7 @@ const TranSactlyOnboarding: React.FC = () => {
 
   return (
     <SafeAreaView style={s.safe} edges={['bottom']}>
-      <StatusBar barStyle="light-content" backgroundColor={C.bg} />
+      <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
 
       <FlatList<SlideData>
         ref={flatListRef}
@@ -631,7 +633,7 @@ const s = StyleSheet.create({
   bottomNav: {
     backgroundColor: C.bg,
     borderTopWidth: 1,
-    borderTopColor: '#151D2B',
+    borderTopColor: LightColors.border,
     paddingHorizontal: 24,
     paddingTop: 14,
     paddingBottom: 16,

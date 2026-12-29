@@ -63,8 +63,8 @@ function PeriodChips({
               border: active
                 ? "1px solid rgba(212,175,55,0.4)"
                 : "1px solid #1E293B",
-              background: active ? "rgba(212,175,55,0.15)" : "#111724",
-              color: active ? "#D4AF37" : "#94A3B8",
+              background: active ? "rgba(212,175,55,0.15)" : "var(--bg-card)",
+              color: active ? "var(--champagne)" : "#94A3B8",
               boxShadow: active ? "none" : "none",
             }}
           >
@@ -78,82 +78,27 @@ function PeriodChips({
 
 // ─── INSIGHT COMPONENTS (unchanged) ──────────────────────────────────────────
 
-const INSIGHT_ICON: Record<InsightType, React.ReactNode> = {
-  spending: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M8 1v2M8 13v2M3 8H1M15 8h-2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4" />
-      <circle cx="8" cy="8" r="3" />
-    </svg>
-  ),
-  subscription: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <rect x="2" y="3" width="12" height="10" rx="2" />
-      <path d="M2 6h12M5 9.5h3" />
-    </svg>
-  ),
-  savings: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M2 9l3.5-3.5L8 8l5.5-5.5M10 2.5h3.5V6" />
-    </svg>
-  ),
-  anomaly: (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-    >
-      <path d="M8 1.5l6.5 11.5h-13L8 1.5z" strokeLinejoin="round" />
-      <path d="M8 6.5v3" strokeLinecap="round" />
-      <circle cx="8" cy="11.5" r="0.6" fill="currentColor" stroke="none" />
-    </svg>
-  ),
-};
-
 const INSIGHT_ACcent: Record<
   InsightType,
   { fg: string; bg: string; border: string }
 > = {
   spending: {
-    fg: "#D4AF37",
+    fg: "var(--champagne)",
     bg: "rgba(212,175,55,0.12)",
     border: "rgba(212,175,55,0.28)",
   },
   subscription: {
-    fg: "#FFD166",
+    fg: "var(--champagne)",
     bg: "rgba(255,209,102,0.10)",
     border: "rgba(255,209,102,0.25)",
   },
   savings: {
-    fg: "#6EE7A0",
+    fg: "#087457",
     bg: "rgba(110,231,160,0.10)",
     border: "rgba(110,231,160,0.25)",
   },
   anomaly: {
-    fg: "#F87171",
+    fg: "#a12c42",
     bg: "rgba(248,113,113,0.10)",
     border: "rgba(248,113,113,0.25)",
   },
@@ -216,28 +161,13 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div
-            style={{
-              width: 30,
-              height: 30,
-              borderRadius: 8,
-              flexShrink: 0,
-              background: accent.bg,
-              border: `1.5px solid ${accent.border}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: accent.fg,
-            }}
-          >
-            {INSIGHT_ICON[insight.type]}
-          </div>
+
           <div
             style={{
               fontFamily: "'Syne',sans-serif",
               fontSize: 13,
               fontWeight: 800,
-              color: "var(--white)",
+              color: "var(--ivory)",
               letterSpacing: "-0.01em",
             }}
           >
@@ -250,8 +180,8 @@ function AIInsightCard({ insight }: { insight: AIInsight }) {
         style={{
           fontSize: 12,
           lineHeight: 1.6,
-          color: "rgba(255,252,240,0.45)",
-          paddingLeft: 40,
+          color: "var(--muted)",
+          marginTop: 8,
         }}
       >
         {insight.description}
@@ -280,7 +210,7 @@ function AIInsightsPanel({ insights }: { insights: AIInsight[] }) {
         <span
           style={{
             fontSize: 11,
-            color: "rgba(212,175,55,0.4)",
+            color: "var(--amber)",
             fontFamily: "'Outfit',sans-serif",
           }}
         >
@@ -380,7 +310,7 @@ export default function OverviewTab({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(4,minmax(0,1fr))",
+              gridTemplateColumns: "repeat(auto-fit,minmax(min(210px,100%),1fr))",
               gap: 14,
               marginBottom: 24,
             }}
@@ -389,22 +319,10 @@ export default function OverviewTab({
               <div key={i} className={styles["stat-card"]}>
                 <div
                   style={{
-                    position: "absolute",
-                    top: 16,
-                    right: 16,
-                    fontSize: 18,
-                    opacity: 0.15,
-                    color: "var(--amber)",
-                  }}
-                >
-                  {card.icon}
-                </div>
-                <div
-                  style={{
                     fontSize: 9.5,
                     letterSpacing: "0.12em",
                     textTransform: "uppercase",
-                    color: "rgba(212,175,55,0.45)",
+                    color: "var(--amber)",
                     fontWeight: 700,
                     marginBottom: 10,
                   }}
@@ -416,7 +334,7 @@ export default function OverviewTab({
                     fontFamily: "'Syne',sans-serif",
                     fontSize: 22,
                     fontWeight: 800,
-                    color: "var(--white)",
+                    color: "var(--ivory)",
                     lineHeight: 1.2,
                     letterSpacing: "-0.03em",
                   }}
@@ -426,7 +344,7 @@ export default function OverviewTab({
                 <div
                   style={{
                     fontSize: 11,
-                    color: "rgba(255,252,240,0.35)",
+                    color: "var(--muted)",
                     marginTop: 8,
                     display: "flex",
                     alignItems: "center",
@@ -447,7 +365,7 @@ export default function OverviewTab({
                   <span
                     style={{
                       color:
-                        card.subType === "gold" ? "var(--amber3)" : undefined,
+                        card.subType === "gold" ? "var(--champagne)" : undefined,
                       fontSize: 10.5,
                     }}
                   >
@@ -464,7 +382,7 @@ export default function OverviewTab({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1fr 1.9fr",
+              gridTemplateColumns: "var(--panels, 1fr 1.9fr)",
               gap: 18,
               marginBottom: 20,
             }}
@@ -543,7 +461,7 @@ export default function OverviewTab({
                               fontFamily: "'Syne',sans-serif",
                               fontSize: 16,
                               fontWeight: 800,
-                              color: 'white',
+                              color: 'var(--ivory)',
                               letterSpacing: "-0.02em",
                               textAlign: "center",
                             }}
@@ -553,7 +471,7 @@ export default function OverviewTab({
                           <div
                             style={{
                               fontSize: 10.5,
-                              color: "white",
+                              color: "var(--ivory)",
                               letterSpacing: "0.06em",
                               marginTop: 2,
                               textTransform: "uppercase",
@@ -575,7 +493,7 @@ export default function OverviewTab({
                             fontFamily: "'Syne',sans-serif",
                             fontSize: 18,
                             fontWeight: 800,
-                            color: "var(--white)",
+                            color: "var(--ivory)",
                             letterSpacing: "-0.03em",
                           }}
                         >
@@ -584,7 +502,7 @@ export default function OverviewTab({
                         <div
                           style={{
                             fontSize: 9,
-                            color: "rgba(212,175,55,0.4)",
+                            color: "var(--amber)",
                             letterSpacing: "0.08em",
                             marginTop: 3,
                             textTransform: "uppercase",
@@ -635,8 +553,8 @@ export default function OverviewTab({
                           display: "flex",
                           alignItems: "center",
                           color: isSelected
-                            ? "var(--white)"
-                            : "rgba(255,252,240,0.45)",
+                            ? "var(--ivory)"
+                            : "var(--subtle)",
                           fontWeight: isSelected ? 600 : 400,
                         }}
                       >
@@ -651,7 +569,7 @@ export default function OverviewTab({
                         />
                         {seg.label}
                       </div>
-                      <div style={{ color: "var(--white)", fontWeight: 600 }}>
+                      <div style={{ color: "var(--ivory)", fontWeight: 600 }}>
                         {showBalance ? seg.amount : "••••"}
                       </div>
                     </div>
@@ -680,7 +598,7 @@ export default function OverviewTab({
                     fontSize: 10,
                     fontFamily: "'Outfit',sans-serif",
                     fontWeight: 600,
-                    color: "rgba(212,175,55,0.5)",
+                    color: "var(--amber)",
                     background: "rgba(212,175,55,0.08)",
                     border: "1px solid rgba(212,175,55,0.18)",
                     borderRadius: 20,
@@ -722,7 +640,7 @@ export default function OverviewTab({
                   <span
                     style={{
                       fontSize: 13,
-                      color: "rgba(255,252,240,0.4)",
+                      color: "var(--muted)",
                       fontFamily: "'Outfit',sans-serif",
                     }}
                   >
@@ -763,7 +681,7 @@ export default function OverviewTab({
                             {m.label}
                           </div>
                           <div className={styles["tooltip-row"]}>
-                            <span style={{ color: "rgba(255,252,240,0.6)" }}>
+                            <span style={{ color: "var(--subtle)" }}>
                               Income:
                             </span>
                             <span
@@ -773,11 +691,11 @@ export default function OverviewTab({
                             </span>
                           </div>
                           <div className={styles["tooltip-row"]}>
-                            <span style={{ color: "rgba(255,252,240,0.6)" }}>
+                            <span style={{ color: "var(--subtle)" }}>
                               Spent:
                             </span>
                             <span
-                              style={{ color: "var(--white)", fontWeight: 700 }}
+                              style={{ color: "var(--ivory)", fontWeight: 700 }}
                             >
                               {showBalance ? `₹${m.spend.toFixed(2)}` : "••••"}
                             </span>
@@ -812,7 +730,7 @@ export default function OverviewTab({
                         <div
                           style={{
                             fontSize: 10.5,
-                            color: "rgba(212,175,55,0.4)",
+                            color: "var(--amber)",
                             letterSpacing: "0.06em",
                           }}
                         >
@@ -834,7 +752,7 @@ export default function OverviewTab({
                         display: "flex",
                         alignItems: "center",
                         gap: 6,
-                        color: "rgba(255,252,240,0.35)",
+                        color: "var(--muted)",
                       }}
                     >
                       <div
@@ -842,7 +760,7 @@ export default function OverviewTab({
                           width: 10,
                           height: 3,
                           borderRadius: 2,
-                          background: "var(--amber)",
+                          background: "#10B981",
                         }}
                       />{" "}
                       Income
@@ -852,7 +770,7 @@ export default function OverviewTab({
                         display: "flex",
                         alignItems: "center",
                         gap: 6,
-                        color: "rgba(255,252,240,0.35)",
+                        color: "var(--muted)",
                       }}
                     >
                       <div
@@ -860,7 +778,7 @@ export default function OverviewTab({
                           width: 10,
                           height: 3,
                           borderRadius: 2,
-                          background: "var(--navy2)",
+                          background: "#D4AF37",
                         }}
                       />{" "}
                       Spending
@@ -875,7 +793,7 @@ export default function OverviewTab({
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "1.6fr 1fr",
+              gridTemplateColumns: "var(--panels, 1.6fr 1fr)",
               gap: 18,
             }}
           >
@@ -896,7 +814,7 @@ export default function OverviewTab({
                   onClick={onViewAllTransactions}
                   style={{
                     fontSize: 12,
-                    color: "var(--amber3)",
+                    color: "var(--champagne)",
                     background: "none",
                     border: "none",
                     cursor: "pointer",
@@ -948,10 +866,10 @@ export default function OverviewTab({
                                 fontSize: 13,
                               }}
                             >
-                              {tx.icon}
+                              {tx.name.trim().charAt(0).toUpperCase()}
                             </div>
                             <span
-                              style={{ color: "var(--white)", fontSize: 12.5 }}
+                              style={{ color: "var(--ivory)", fontSize: 12.5 }}
                             >
                               {tx.name}
                             </span>
@@ -965,7 +883,7 @@ export default function OverviewTab({
                         <td
                           style={{
                             fontSize: 11,
-                            color: "rgba(212,175,55,0.38)",
+                            color: "var(--amber)",
                           }}
                         >
                           {tx.date}
@@ -977,8 +895,8 @@ export default function OverviewTab({
                               fontSize: 13,
                               color:
                                 tx.amount > 0
-                                  ? "var(--amber3)"
-                                  : "rgba(255,252,240,0.6)",
+                                  ? "var(--champagne)"
+                                  : "var(--subtle)",
                             }}
                           >
                             {showBalance

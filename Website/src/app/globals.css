@@ -5,18 +5,29 @@
 @tailwind utilities;
 
 :root {
+  --expense-text:#a12c42;
+  --canvas:#fbfaf6;
+  --surface:#f2f5fa;
+  --ivory:#132840;
+  --champagne:#88581a;
+  --subtle:#50627a;
+  --line:#243e5a24;
+  --smooth:cubic-bezier(.22,1,.36,1);
+  --content:1280px;
+  --gutter:max(clamp(18px,5.5vw,92px), (100% - var(--content)) / 2);
+  --section-space:clamp(64px,8vw,120px);
   --font-display: 'DM Serif Display', serif;
   --font-body: 'DM Sans', sans-serif;
 
   /* ── Premium FinTech Design System ── */
-  --bg:           #0A0E17;  /* Deep midnight navy base */
-  --bg-surface:   #111724;  /* Card surface */
-  --bg-card:      #111724;  /* Card container */
-  --bg-elevated:  #182030;  /* Elevated cards, modals */
-  --border:       #1E293B;  /* Clean subtle divider (slate-800) */
-  --border-light: #2A384F;
+  --bg: var(--canvas);
+  --bg-surface: #fff;
+  --bg-card: #fff;
+  --bg-elevated: #eff4fa;
+  --border: #dce3eb;
+  --border-light: #e4e9ef;
 
-  --gold:         #D4AF37;  /* Restrained champagne gold */
+  --gold:         var(--champagne);  /* Restrained champagne gold */
   --gold-light:   #E6C86E;
   --gold-soft:    rgba(212, 175, 55, 0.12);
   --gold-border:  rgba(212, 175, 55, 0.25);
@@ -26,25 +37,25 @@
   --debit:        #F43F5E;  /* Rose / coral for expenses / negative */
   --debit-soft:   rgba(244, 63, 94, 0.12);
 
-  --text-primary:   #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted:     #64748B;
+  --text-primary:   #142940;
+  --text-secondary: #50627a;
+  --text-muted:     #556880;
 
   /* Backward compatibility aliases */
-  --amber:        #D4AF37;
+  --amber:        var(--champagne);
   --amber-light:  #E6C86E;
   --amber-soft:   rgba(212, 175, 55, 0.12);
   --amber-glow:   rgba(212, 175, 55, 0.20);
   --dark:         #0A0E17;
   --card:         #111724;
-  --muted:        #64748B;
-  --text:         #F8FAFC;
+  --muted:        #556880;
+  --text:         #142940;
   --amber2:       #A38321;
   --amber3:       #F3E5AB;
   --navy:         #111724;
   --navy2:        #182030;
   --ink:          #0A0E17;
-  --white:        #F8FAFC;}
+  --white:        #ffffff;}
 
 * {
   box-sizing: border-box;
@@ -104,7 +115,7 @@ body::before {
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-track { background: var(--surface); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
@@ -145,3 +156,57 @@ body::before {
   border: 1px solid rgba(245,168,0,0.30);
   color: var(--amber);
 }
+/* Home typography and motion settings */
+.landing {--amber:var(--champagne); font-family:var(--font-body),sans-serif}
+.landing section[id] {scroll-margin-top:72px;font-family:inherit}
+.landing section[id] :is(h2,h3,p,button) {font-family:inherit}
+.landing section[id] h2 {color:var(--ivory);font-size:clamp(32px,4.7vw,68px);letter-spacing:-.042em;font-weight:500;line-height:1.06;text-wrap:balance}
+.landing section[id] h2 span {color:var(--champagne)}
+.landing section[id] h2 + p,.landing section[id] h2 + div + p {font-size:17px;color:var(--subtle);line-height:1.65}
+.landing section[id] div:has(+h2) {color:var(--champagne);background:none;border:0;padding:0;font-weight:500;font-size:12px}
+@media(prefers-reduced-motion:reduce){
+ html:has(.landing) {scroll-behavior:auto}
+ .landing * {animation:none!important;transition:none!important}
+}
+
+/* Shared actions, page edges and the Android download dialog */
+body .action,.studio .gold-action,.studio[data-route=budgets] main button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:11px 20px;border:1px solid #243e5a38;border-radius:14px;
+  background:#ffffffe6;color:var(--ivory);font:600 14px/1.35 var(--font-body),sans-serif;
+  letter-spacing:0;text-align:center;text-decoration:none;cursor:pointer;
+  transition:transform .32s var(--smooth),border-color .24s,box-shadow .24s,background-color .24s;
+}
+body .action.primary,.studio .gold-action,.studio[data-route=budgets] main button:not([type=button]) {
+  background:linear-gradient(125deg,#f7d995,#e6b463);
+  color:#231a0d;border-color:#b7813345;box-shadow:inset 0 1px #ffffff85,0 5px 22px #b5884018
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ body .action:hover {border-color:#f0d19d94;box-shadow:0 8px 22px #203b5421;transform:translateY(-2px)}
+ body .action.primary:hover {box-shadow:0 8px 28px #efc5782b}
+}
+body .action:active {transform:translateY(0);box-shadow:inset 0 2px 6px #0003}
+body :is(a,button):focus-visible {outline:2px solid var(--champagne);outline-offset:4px}
+body:has(.download-dialog[open]) {overflow:hidden}
+.download-dialog {margin:auto;width:min(416px,92vw);max-height:90dvh;border-radius:24px;border:1px solid var(--line);color:var(--ivory);background:#fff;box-shadow:0 30px 100px #0008;padding:0}
+.download-dialog::backdrop {background:#02050acc;backdrop-filter:blur(9px)}
+.download-dialog>div {padding:clamp(18px,4vw,30px);display:grid;justify-items:center;text-align:center;gap:18px}
+.download-dialog header {width:100%;display:flex;justify-content:space-between;align-items:center;gap:15px;text-align:left}
+.download-dialog h3 {font-size:20px;letter-spacing:-.03em;font-weight:600}
+.download-dialog p {font-size:14px;line-height:1.6;color:var(--subtle)}
+.download-dialog svg {width:min(100%,220px);height:auto;border:12px solid white;border-radius:14px}
+.download-dialog .action {width:100%}
+.download-dialog header .action {padding:10px 14px;width:auto}
+@media(prefers-reduced-motion:no-preference){
+ .download-dialog[open] {animation:openDialog .4s var(--smooth)}
+ @keyframes openDialog {from {opacity:0;transform:translateY(12px) scale(.98)}}
+}
+.landing section[id] {padding:var(--section-space) var(--gutter)}
+.landing section[id]>div:last-child {max-width:var(--content);margin-inline:auto}
+.metric-strip {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 var(--gutter);padding:36px 0;gap:32px 12px;border-bottom:1px solid var(--line);text-align:center}
+.metric-strip dt {font-size:clamp(22px,2vw,32px);letter-spacing:-.035em}
+.metric-strip dd {font-size:13px;line-height:1.45;color:var(--subtle);margin-top:4px}
+@media(max-width:1040px){.metric-strip {grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.metric-strip {grid-template-columns:repeat(2,1fr)}.landing section[id] h2 + p,.landing section[id] h2 + div + p {font-size:16px}}
+
+.studio :is(input,textarea)::placeholder {color:var(--subtle);opacity:1}

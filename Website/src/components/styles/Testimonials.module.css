@@ -171,4 +171,21 @@
   background: var(--ink);
   border-radius: 3px;
   margin: 0 auto 56px;
-}
+}.testimonialsSection {background:radial-gradient(ellipse closest-side,#f4e6cd,transparent)}
+.tDotField,.tHeadingAccent:after,.tSectionRule {display:none}
+.tGrid {columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tCard {margin:0;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#fcfdff);border-radius:22px;box-shadow:none;display:flex;flex-direction:column;padding:28px}
+.tCard:hover {box-shadow:0 22px 40px #0004;transform:translateY(-6px)}
+.tQuoteTitle {color:var(--ivory);font-size:18px;letter-spacing:-.025em}
+.tQuoteMark {line-height:.8}
+.tBody {color:var(--subtle);font-size:14px;flex:1}
+.tRole {color:var(--subtle)}
+
+.tAvatar {background:#f2cf91;color:#101624}
+.tCard {transition:transform .42s var(--smooth),border-color .32s}
+.tCard:hover {transform:translateY(-3px)}
+.tGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.tGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tGrid{grid-template-columns:1fr}}
+
+.tName {color:var(--ivory)}

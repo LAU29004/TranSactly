@@ -3,30 +3,12 @@ import { useState } from 'react'
 import styles from './styles/FAQ.module.css'
 
 const faqs = [
-  {
-    q: 'Connect your financial data',
-    a: 'Install the centfluence mobile app and allow SMS access. centfluence automatically detects transaction messages and converts them into structured financial records.',
-  },
-  {
-    q: 'AI categorizes transactions',
-    a: 'Our AI engine identifies merchants, classifies spending categories, detects income, bills, subscriptions, travel expenses, and continuously improves transaction accuracy.',
-  },
-  {
-    q: 'Analyze spending on the website',
-    a: 'Login to the centfluence web dashboard to view spending trends, category breakdowns, monthly performance, top merchants, and financial summaries in a larger analytics workspace.',
-  },
-  {
-    q: 'Upload Excel statements',
-    a: 'Import Excel transaction data directly into centfluence. The platform automatically analyzes transactions, categorizes expenses, and generates actionable financial insights.',
-  },
-  {
-    q: 'Ask centfluence AI',
-    a: 'Use the AI Financial Assistant to ask questions such as "Where am I spending most?", "How much did I save this month?", or "What subscriptions should I review?".',
-  },
-  {
-    q: 'Stay secure',
-    a: 'Your financial information is protected with AES-256 encryption, secure authentication, and privacy-first architecture designed for sensitive financial data.',
-  },
+  {q: 'Sign in with Google', a: 'Use the same Google account on your phone and the web to see the same activity.'},
+  {q: 'Explore Demo mode', a: 'Explore simulated income, everyday purchases and recurring payments. New sample activity appears daily.'},
+  {q: 'Add your own transactions', a: 'Switch to Manual mode to record income and expenses. Demo activity stays separate.'},
+  {q: 'Set category budgets', a: 'Choose dates and spending limits, then track how much remains in each category.'},
+  {q: 'Ask the assistant', a: 'Ask how much you spent this month, which merchants you use most or how much remains in your budgets.'},
+  {q: 'Choose email reminders', a: 'Opt in for spending milestones, approaching deadlines and a final summary for the active mode.'},
 ]
 
 export default function Workflow() {
@@ -59,7 +41,7 @@ export default function Workflow() {
           <div className={styles.faqRule} />
 
           <p className={styles.faqSub}>
-            From SMS transactions to AI-powered financial intelligence in six simple steps.
+            From transactions to AI-powered financial intelligence in six simple steps.
           </p>
         </div>
 
@@ -70,6 +52,7 @@ export default function Workflow() {
             return (
               <div
                 key={i}
+                hidden={!isVisible}
                 className={`${styles.faqItem} ${isVisible ? styles.faqItemVisible : ''}`}
               >
                 {/* Connector Graphics */}
@@ -80,7 +63,7 @@ export default function Workflow() {
 
                 {/* Card Container Layout */}
                 <div className={styles.faqBody}>
-                  <h3 className={styles.faqQuestion}>Step {i + 1}</h3>
+                  <h3 className={styles.faqQuestion}>Step {i + 1} · {faq.q}</h3>
                   <p className={styles.faqAnswer}>{faq.a}</p>
                 </div>
               </div>
@@ -91,8 +74,8 @@ export default function Workflow() {
         {/* Action Button Trigger */}
         <div className={styles.faqActionSpace}>
           {activeCount < faqs.length && (
-            <button className={styles.faqNextBtn} onClick={handleNextStep}>
-              See Next Step →
+            <button className="action" onClick={handleNextStep}>
+              See Next Step
             </button>
           )}
         </div>

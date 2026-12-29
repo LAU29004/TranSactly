@@ -1,3 +1,4 @@
+import {useLedger} from '../context/LedgerContext';
 import { sessionGeneration } from '../services/auth/authStorage';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
@@ -24,7 +25,6 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Feather from 'react-native-vector-icons/Feather';
 import { FilterState } from '../types/Transaction';
-import { parseSMSIntoTransactions } from '../services/readSms';
 import { fetchInsights, fetchTransactions } from '../services/api/insightsApi';
 import { downloadExcel } from '../services/api/exportApi';
 import RNFS from 'react-native-fs';
@@ -32,7 +32,7 @@ import FileViewer from 'react-native-file-viewer';
 import { Buffer } from 'buffer';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
-import { DarkColors, LightColors } from '../theme';
+import { DarkColors, ThemeColors } from '../theme';
 if (
   Platform.OS === 'android' &&
   UIManager.setLayoutAnimationEnabledExperimental
@@ -44,7 +44,18 @@ const { width: SCREEN_W } = Dimensions.get('window');
 
 // ─── Dynamic FinTech Design Tokens — Dark & Light Mode ─────────────────────
 let currentFilterTheme = DarkColors;
-export const setRuntimeFilterTheme = (t: any) => { if (t) currentFilterTheme = t; };
+function setRuntimeFilterTheme(t: ThemeColors) {
+  if (currentFilterTheme === t) return;
+  currentFilterTheme = t;
+  waveStyles = create_waveStyles();
+  smStyles = create_smStyles();
+  aiStyles = create_aiStyles();
+  privStyles = create_privStyles();
+  ldStyles = create_ldStyles();
+  inStyles = create_inStyles();
+  modalStyles = create_modalStyles();
+  styles = create_styles();
+}
 
 const R = {
   get bg() { return currentFilterTheme.bg; },
@@ -157,8 +168,8 @@ const SCAN_MODULES: ScanModule[] = [
 // ─── Loading steps ─────────────────────────────────────────────────────────────
 const LOADING_STEPS: { msg: string; sub: string }[] = [
   {
-    msg: 'Scanning SMS messages…',
-    sub: 'Finding transaction-related messages',
+    msg: 'Checking your date range…',
+    sub: 'Finding transactions in this period',
   },
   {
     msg: 'Processing transactions…',
@@ -213,7 +224,7 @@ const handleVisitWebsite = async () => {
 };
 
 // ─── Calendar theme ────────────────────────────────────────────────────────────
-const calendarTheme = {
+const getCalendarTheme = () => ({
   backgroundColor: R.bgSurface,
   calendarBackground: R.bgSurface,
   textSectionTitleColor: R.textTertiary,
@@ -233,7 +244,7 @@ const calendarTheme = {
   textDayFontSize: 14,
   textMonthFontSize: 15,
   textDayHeaderFontSize: 11,
-};
+});
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // AIWaveform
@@ -286,10 +297,11 @@ const AIWaveform: React.FC<{ active?: boolean }> = ({ active = false }) => {
   );
 };
 
-const waveStyles = StyleSheet.create({
+const create_waveStyles = () => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 32 },
   bar: { width: 3, height: 24, borderRadius: 2 },
 });
+let waveStyles = create_waveStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // ScanModuleRow
@@ -351,7 +363,7 @@ const ScanModuleRow: React.FC<{
   );
 };
 
-const smStyles = StyleSheet.create({
+const create_smStyles = () => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -379,12 +391,13 @@ const smStyles = StyleSheet.create({
   labelDim: { color: R.textTertiary },
   desc: { fontSize: 10, color: R.textTertiary },
 });
+let smStyles = create_smStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // AIPredictionCard
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const aiStyles = StyleSheet.create({
+const create_aiStyles = () => StyleSheet.create({
   card: {
     backgroundColor: R.bgElevated,
     borderRadius: 16,
@@ -450,6 +463,7 @@ const aiStyles = StyleSheet.create({
     textAlign: 'center',
   },
 });
+let aiStyles = create_aiStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // PrivacyShieldCard
@@ -468,17 +482,17 @@ const PrivacyShieldCard: React.FC = () => (
     {[
       {
         icon: 'cellphone-lock',
-        text: 'SMS scanned on-device — never uploaded',
+        text: 'Only transactions from your active mode',
       },
       {
         icon: 'chat-remove-outline',
-        text: 'Personal chats are never stored or read',
+        text: 'No inbox access required',
       },
       {
         icon: 'tag-check-outline',
-        text: 'Only transaction entities are extracted',
+        text: 'Budgets sync across your devices',
       },
-      { icon: 'lock-outline', text: 'AI processing fully encrypted locally' },
+      { icon: 'lock-outline', text: 'Sign in with Google to access your data' },
     ].map(item => (
       <View key={item.text} style={privStyles.row}>
         <View style={privStyles.iconCircle}>
@@ -497,7 +511,7 @@ const PrivacyShieldCard: React.FC = () => (
   </View>
 );
 
-const privStyles = StyleSheet.create({
+const create_privStyles = () => StyleSheet.create({
   card: {
     backgroundColor: R.bgSurface,
     borderRadius: 16,
@@ -556,6 +570,7 @@ const privStyles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+let privStyles = create_privStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // LoadingCard
@@ -603,7 +618,7 @@ const LoadingCard: React.FC<{
   );
 };
 
-const ldStyles = StyleSheet.create({
+const create_ldStyles = () => StyleSheet.create({
   card: {
     backgroundColor: R.bgSurface,
     borderRadius: 16,
@@ -640,6 +655,7 @@ const ldStyles = StyleSheet.create({
   dotDone: { backgroundColor: R.goldMuted },
   dotActive: { backgroundColor: R.gold },
 });
+let ldStyles = create_ldStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // InsightsDashboard
@@ -666,7 +682,7 @@ const InsightsDashboard: React.FC<{ data: InsightData }> = ({ data }) => {
         <Text style={inStyles.emptyText}>
           {onlyTransfers
             ? 'Only transfer transactions were detected in the selected period.'
-            : 'No financial SMS were detected in the selected time range.'}
+            : 'No transactions were found in the selected time range.'}
         </Text>
       </View>
     );
@@ -920,7 +936,7 @@ const InsightsDashboard: React.FC<{ data: InsightData }> = ({ data }) => {
   );
 };
 
-const inStyles = StyleSheet.create({
+const create_inStyles = () => StyleSheet.create({
   emptyState: {
     backgroundColor: R.bgSurface,
     borderRadius: 16,
@@ -1113,6 +1129,7 @@ const inStyles = StyleSheet.create({
   merchantCount: { fontSize: 10, color: R.textTertiary },
   merchantAmt: { fontSize: 13, fontWeight: '700', color: R.textPrimary },
 });
+let inStyles = create_inStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // DateRangeModal
@@ -1269,9 +1286,9 @@ const DateRangeModal: React.FC<{
 
           <View style={modalStyles.calendarContainer}>
             <Calendar
-              key={currentDate}
+              key={currentDate + R.bgSurface}
               current={currentDate}
-              theme={calendarTheme}
+              theme={getCalendarTheme()}
               markingType="period"
               markedDates={buildMarked()}
               onDayPress={handleDayPress}
@@ -1357,7 +1374,7 @@ const DateRangeModal: React.FC<{
   );
 };
 
-const modalStyles = StyleSheet.create({
+const create_modalStyles = () => StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.78)',
@@ -1559,12 +1576,14 @@ const modalStyles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+let modalStyles = create_modalStyles();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // FilterScreen — main
 // ═══════════════════════════════════════════════════════════════════════════════
 const FilterScreen: React.FC = () => {
-  const { theme, isDark } = useTheme();
+  const { theme } = useTheme();
+  const {state:ledger}=useLedger();
   setRuntimeFilterTheme(theme);
   const navigation = useNavigation<any>();
   const [filter, setFilter] = useState<FilterState>({
@@ -1583,6 +1602,7 @@ const FilterScreen: React.FC = () => {
   const [loadingPct, setLoadingPct] = useState(0);
   const [insights, setInsights] = useState<any>(null);
   const [transactions, setTransactions] = useState<any[]>([]);
+  useEffect(()=>{setInsights(null);setTransactions([])},[ledger.revision]);
   const [calVisible, setCalVisible] = useState(false);
   const [modulesExpanded, setModulesExpanded] = useState(false);
 
@@ -1637,35 +1657,21 @@ const FilterScreen: React.FC = () => {
     setLoadingPct(0);
 
     const generation = sessionGeneration();
-    for (let i = 0; i < LOADING_STEPS.length; i++) {
-      setLoadStep(i);
-      const pct = Math.round(((i + 1) / LOADING_STEPS.length) * 100);
-      setLoadingPct(pct);
-      Animated.timing(progressAnim, {
-        toValue: pct / 100,
-        duration: 420,
-        useNativeDriver: false,
-      }).start();
-      await new Promise<void>(r => setTimeout(r, 640));
-      if (generation !== sessionGeneration()) return;
-    }
-
-    await parseSMSIntoTransactions(filter.startDate, filter.endDate);
-    if (generation !== sessionGeneration()) return;
+    const progress=Animated.timing(progressAnim,{toValue:90,duration:1800,useNativeDriver:false})
+    progress.start()
+    const stepTimer=setInterval(()=>{
+      setLoadStep(i=>Math.min(i+1,LOADING_STEPS.length-1))
+      setLoadingPct(p=>Math.min(p+20,90))
+    },400)
     try {
-      const insightsResponse = await fetchInsights(
-        filter.startDate,
-        filter.endDate,
-      );
-      const transactionsResponse = await fetchTransactions(
-        filter.startDate,
-        filter.endDate,
-      );
+      const [insightsResponse, transactionsResponse] = await Promise.all([fetchInsights(filter.startDate, filter.endDate),fetchTransactions(filter.startDate,filter.endDate,500)]);
+      if (generation !== sessionGeneration()) return;
       setInsights(insightsResponse);
       setTransactions(transactionsResponse.transactions ?? []);
-    } catch (err: any) {
+    } catch {
+      Alert.alert("Report unavailable","Check your connection and try again.");
     } finally {
-      setLoading(false);
+      clearInterval(stepTimer);progress.stop();setLoading(false);
     }
   };
 
@@ -1715,48 +1721,16 @@ const FilterScreen: React.FC = () => {
         contentContainerStyle={styles.scroll}
         showsVerticalScrollIndicator={false}
       >
-        {/* ── Top bar ── */}
-        <View style={styles.topBar}>
-          <View style={styles.topLeft}>
-            <View style={styles.avatar}>
-              <MaterialCommunityIcons
-                name="shimmer"
-                size={16}
-                color={R.textInverse}
-              />
-            </View>
-            <View>
-              <Text style={styles.brandName}>centfluence</Text>
-              <Text style={styles.brandTagline}>SMS INTELLIGENCE ENGINE</Text>
-            </View>
-          </View>
-          <View style={styles.topRight}>
-            <View style={styles.secBadge}>
-              <Animated.View style={[styles.secDot]} />
-              <Text style={styles.secLabel}>SECURED</Text>
-            </View>
-          </View>
-        </View>
-
-        {/* ── Title block ── */}
         <View style={styles.titleBlock}>
-          <View style={styles.titleRow}>
-            <AIWaveform active={loading} />
-            <View style={{ flex: 1 }}>
-              <Text style={styles.titleSub}>FINANCIAL SIGNAL SCANNER</Text>
-              <Text style={styles.title}>Configure Analysis</Text>
-            </View>
-          </View>
-          <Text style={styles.titleDesc}>
-            Configure intelligent SMS-based financial analysis parameters
-          </Text>
+          <Text style={styles.title}>Reports</Text>
+          <Text style={styles.titleDesc}>{ledger.mode==='demo'?'Demo data · ':'Manual mode · '}Choose dates to review income, expenses and savings.</Text>
         </View>
 
         {/* ── Quick Range ── */}
         <View style={styles.card}>
           <View style={styles.cardLabelRow}>
             <Feather name="clock" size={11} color={R.textTertiary} />
-            <Text style={styles.cardLabel}>QUICK RANGE</Text>
+            <Text style={styles.cardLabel}>Quick dates</Text>
           </View>
           <View style={styles.rangeGrid}>
             {QUICK_RANGES.map(r => (
@@ -1812,7 +1786,7 @@ const FilterScreen: React.FC = () => {
               />
             </View>
             <View>
-              <Text style={styles.cardLabel}>CUSTOM DATE RANGE</Text>
+              <Text style={styles.cardLabel}>Custom dates</Text>
               {(filter.range as string) === 'CUSTOM' ? (
                 <Text style={styles.calendarRangeText}>
                   {fmtDisplay(filter.startDate)} → {fmtDisplay(filter.endDate)}
@@ -1926,7 +1900,7 @@ const FilterScreen: React.FC = () => {
                 size={17}
                 color="#fff"
               />
-              <Text style={styles.exportBtnText}>EXPORT TO EXCEL</Text>
+              <Text style={styles.exportBtnText}>Export to Excel</Text>
             </TouchableOpacity>
             <Text style={styles.websiteSubtext}>
               Detailed AI insights and advanced analytics
@@ -1977,7 +1951,7 @@ const FilterScreen: React.FC = () => {
                   size={18}
                   color={R.textInverse}
                 />
-                <Text style={styles.fetchBtnText}>RUN AI ANALYSIS</Text>
+                <Text style={styles.fetchBtnText}>Analyse transactions</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -1989,7 +1963,7 @@ const FilterScreen: React.FC = () => {
           style={styles.clearBtn}
         >
           <Feather name="refresh-ccw" size={11} color={R.textTertiary} />
-          <Text style={styles.clearText}>RESET ALL FILTERS</Text>
+          <Text style={styles.clearText}>Reset filters</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
@@ -1997,7 +1971,7 @@ const FilterScreen: React.FC = () => {
 };
 
 // ─── Main styles ───────────────────────────────────────────────────────────────
-const styles = StyleSheet.create({
+const create_styles = () => StyleSheet.create({
   safe: { flex: 1, backgroundColor: R.bg },
   scroll: { paddingHorizontal: 18, paddingBottom: 48 },
 
@@ -2044,7 +2018,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
   },
 
-  titleBlock: { marginBottom: 20, gap: 8 },
+  titleBlock: { marginTop: 12, marginBottom: 24, gap: 8 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   titleSub: {
     fontSize: 9,
@@ -2053,13 +2027,13 @@ const styles = StyleSheet.create({
     color: R.gold,
   },
   title: {
-    fontSize: 26,
-    fontWeight: '300',
+    fontSize: 30,
+    fontWeight: '700',
     color: R.textPrimary,
     letterSpacing: -0.3,
     marginTop: 2,
   },
-  titleDesc: { fontSize: 12, color: R.textSecondary, lineHeight: 18 },
+  titleDesc: { fontSize: 15, color: R.textSecondary, lineHeight: 22 },
 
   card: {
     backgroundColor: R.bgSurface,
@@ -2071,17 +2045,18 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   cardLabel: {
-    fontSize: 10,
+    fontSize: 14,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: R.textTertiary,
   },
   cardLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
 
-  rangeGrid: { flexDirection: 'row', gap: 8 },
+  rangeGrid: { flexWrap:'wrap', flexDirection: 'row', gap: 8 },
   rangeBtn: {
-    flex: 1,
-    height: 44,
+    flexGrow: 1,
+    flexBasis: 80,
+    minHeight: 48,
     borderRadius: 12,
     backgroundColor: R.bgElevated,
     alignItems: 'center',
@@ -2256,7 +2231,7 @@ const styles = StyleSheet.create({
   },
 
   websiteSubtext: {
-    color: '#9CA3AF',
+    color: R.textSecondary,
     fontSize: 12,
     textAlign: 'center',
     marginTop: 8,
@@ -2264,5 +2239,6 @@ const styles = StyleSheet.create({
   },
   
 });
+let styles = create_styles();
 
 export default FilterScreen;

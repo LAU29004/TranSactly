@@ -159,7 +159,7 @@
   flex: 1; text-align: center;
   font-family: 'Outfit', sans-serif;
   font-size: 10px; font-weight: 500;
-  color: rgba(245,168,0,0.35);
+  color: var(--subtle);
   letter-spacing: 0.04em;
 }
 
@@ -171,8 +171,8 @@
   margin-bottom: 16px;
 }
 
-.dbGreetingSub   { font-family: 'Outfit', sans-serif; font-size: 10px; color: rgba(245,168,0,0.40); margin-bottom: 2px; }
-.dbGreetingTitle { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; color: #fff; }
+.dbGreetingSub   { font-family: 'Outfit', sans-serif; font-size: 10px; color: var(--subtle); margin-bottom: 2px; }
+.dbGreetingTitle { font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 600; color: var(--ivory); }
 
 .dbAvatar {
   width: 32px; height: 32px; border-radius: 8px;
@@ -196,16 +196,16 @@
 
 .dbBalanceVal {
   font-family: 'Syne', sans-serif;
-  font-size: 26px; font-weight: 800; color: #fff; line-height: 1;
+  font-size: 26px; font-weight: 800; color: var(--ivory); line-height: 1;
 }
 
-.dbBalanceDec { font-size: 14px; color: rgba(245,168,0,0.55); }
+.dbBalanceDec { font-size: 14px; color: var(--subtle); }
 
 .dbBalanceRow {
   display: flex; align-items: center; gap: 16px; margin-top: 8px;
 }
 
-.dbMeta   { font-family: 'Outfit', sans-serif; font-size: 9px; color: rgba(245,168,0,0.40); }
+.dbMeta   { font-family: 'Outfit', sans-serif; font-size: 9px; color: var(--subtle); }
 .dbPos    { color: var(--amber3); font-weight: 700; }
 .dbNeg    { color: #ff6b6b; font-weight: 700; }
 .dbChange { margin-left: auto; color: var(--amber) !important; font-weight: 700 !important; font-size: 10px !important; }
@@ -214,7 +214,7 @@
   font-family: 'Outfit', sans-serif;
   font-size: 10px; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.10em;
-  color: rgba(245,168,0,0.50); margin-bottom: 8px;
+  color: var(--subtle); margin-bottom: 8px;
 }
 
 .dbTx {
@@ -233,9 +233,9 @@
   display: flex; align-items: center; justify-content: center; font-size: 11px;
 }
 
-.dbTxName { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 500; color: #fff; }
-.dbTxDate { font-family: 'Outfit', sans-serif; font-size: 9px; color: rgba(245,168,0,0.35); }
-.dbTxAmt  { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; color: rgba(245,168,0,0.60); }
+.dbTxName { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 500; color: var(--ivory); }
+.dbTxDate { font-family: 'Outfit', sans-serif; font-size: 9px; color: var(--subtle); }
+.dbTxAmt  { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; color: var(--subtle); }
 .dbTxAmtPos { color: var(--amber3); }
 
 /* ── STATS MOCKUP ── */
@@ -247,7 +247,7 @@
 .stPill {
   font-family: 'Outfit', sans-serif;
   font-size: 9px; font-weight: 600; letter-spacing: 0.06em;
-  color: rgba(245,168,0,0.50);
+  color: var(--subtle);
   background: rgba(245,168,0,0.08);
   border: 1px solid rgba(245,168,0,0.18);
   padding: 3px 9px; border-radius: 4px;
@@ -264,16 +264,16 @@
 }
 
 .stDonutVal { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--amber); line-height: 1; }
-.stDonutSub { font-family: 'Outfit', sans-serif; font-size: 8px; color: rgba(245,168,0,0.40); margin-top: 2px; }
+.stDonutSub { font-family: 'Outfit', sans-serif; font-size: 8px; color: var(--subtle); margin-top: 2px; }
 
 .stLegend { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 .stLegendRow   { display: flex; align-items: center; justify-content: space-between; }
 .stLegendLeft  { display: flex; align-items: center; gap: 6px; }
 .stLegendDot   { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.stLegendCat   { font-family: 'Outfit', sans-serif; font-size: 10px; color: rgba(245,168,0,0.65); }
+.stLegendCat   { font-family: 'Outfit', sans-serif; font-size: 10px; color: var(--subtle); }
 .stLegendRight { display: flex; align-items: center; gap: 10px; }
-.stLegendPct   { font-family: 'Outfit', sans-serif; font-size: 9px; color: rgba(245,168,0,0.35); }
-.stLegendAmt   { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; color: #fff; }
+.stLegendPct   { font-family: 'Outfit', sans-serif; font-size: 9px; color: var(--subtle); }
+.stLegendAmt   { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 700; color: var(--ivory); }
 
 .stTrend { width: 100%; margin-top: 4px; }
 
@@ -284,4 +284,42 @@
   .scGrid { grid-template-columns: 1fr; gap: 48px; }
   .showcase { padding: 80px 28px; }
   .showcase::after { left: 28px; right: 28px; }
+}.showcase {background:linear-gradient(#fbfaf6,#edf3fa 48%,#fbfaf6)}
+.showcase:before,.showcase:after,.scHeadlineAccent:after {display:none}
+.scGrid {perspective:1200px;min-height:62svh;grid-template-columns:repeat(2,minmax(0,1fr))}
+.scTitle {color:var(--ivory);font-size:clamp(32px,3.6vw,56px);letter-spacing:-.038em;font-weight:500}
+.scDesc {color:var(--subtle);font-size:17px}
+.scTabBadge {color:var(--champagne);background:none;padding:0}
+.scFrame:before {background:#a3875830;filter:blur(64px)}
+.mockupShell {border:1px solid #ffffff2b;box-shadow:0 40px 72px #0007,inset 0 1px #ffffff24;border-radius:22px}
+.scFrame {--turn:-14deg}
+.scRowEven .scFrame {--turn:14deg}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+ .scFrame {animation:showProduct linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes showProduct {
+  from {transform:rotateY(var(--turn)) rotateX(12deg) scale(.86)}
+  44%,60% {transform:none}
+  to {transform:rotateY(calc(-1 * var(--turn))) rotateX(-8deg) scale(.93)}
+ }
+ }
 }
+@media(max-width:860px) {
+ .scGrid {grid-template-columns:minmax(0,1fr);gap:28px}
+ .scRowEven .scText {order:0;text-align:left}
+ .scRowEven .scTabBadge {align-self:flex-start}
+ .showcase {padding-inline:5vw}
+ .stChartRow {flex-wrap:wrap}
+ .stLegend {min-width:168px}
+}
+
+.scFrame {
+  --navy: #fff;
+  --ink: #eef3f8;
+  --amber: var(--champagne);
+  --amber3: #087457;
+}
+.mockupShell {border:1px solid var(--line);box-shadow:0 22px 60px #2945621a}
+.dbBalanceCard {background:linear-gradient(115deg,#ffebb7,#f1bd67)}
+.dbBalanceLabel,.dbChange {color:#70430a !important}
+.dbNeg {color:#a12c42}
