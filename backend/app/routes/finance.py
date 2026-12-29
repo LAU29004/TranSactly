@@ -15,6 +15,7 @@ from app.models.user import User
 from app.services.auth.dependencies import get_current_user
 from app.services.finance import CATEGORIES, workspace_for, record, populate, today, plans, summary
 from app.services.budget_mail import enabled
+from app.config.settings import settings
 from app.middleware.rate_limiter import limiter
 
 router = APIRouter(prefix="/api/v1/finance", tags=["Finance"])
@@ -86,7 +87,7 @@ class Plan(Input):
 
 def state(ws):
     return dict(mode=ws.mode, revision=ws.revision, categories=CATEGORIES,
-                today=today().isoformat(), mailEnabled=enabled())
+                today=today().isoformat(), mailEnabled=settings.BUDGET_EMAIL_EXTERNAL or enabled())
 
 
 def locked(db, uid, mode):

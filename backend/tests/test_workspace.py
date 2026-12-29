@@ -6,6 +6,24 @@ from app.services.finance import today
 
 
 class FinanceTest(AssistantFixture):
+    def test_external_scheduler(self):
+        from app.services.budget_mail import enabled
+        with patch.multiple(settings, BUDGET_EMAIL_EXTERNAL=True, BUDGET_EMAIL_ENABLED=False):
+            self.assertFalse(enabled())
+            self.assertTrue(self.request("finance", 3).json()["mailEnabled"])
+        plan = dict(name="Reading", categories=[dict(category="Education", limit=100000)],
+                    startDate=str(today()), endDate=str(today()+timedelta(days=10)), emailAlerts=True)
+        for name in ("Books", "Tuition"):
+            self.request("finance/budgets?mode=demo", 3, body=dict(plan, name=name), status=201)
+        sent = []
+        def transport(message):
+            if "Books" in message.get_content():
+                raise OSError("SMTP unavailable")
+            sent.append(message)
+        self.assertEqual(run_once(transport), {"sent": 1, "failed": 1})
+        self.assertEqual(run_once(transport), {"sent": 0, "failed": 0})
+        self.assertEqual(str(sent[0]["To"]), "3@example.invalid")
+
     def setUp(self):
         super().setUp()
         self.enterContext(patch.object(settings, "GROQ_ENABLED", False))

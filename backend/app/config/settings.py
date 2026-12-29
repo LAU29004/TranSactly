@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     AI_TIMEOUT_SECONDS: float = Field(20, gt=0)
 
     BUDGET_EMAIL_ENABLED: bool | None = None
+    BUDGET_EMAIL_EXTERNAL: bool = False
     SMTP_HOST: str = ""
     SMTP_PORT: int = 587
     SMTP_USER: str = ""

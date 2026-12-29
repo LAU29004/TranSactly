@@ -22,7 +22,7 @@ log = logging.getLogger(__name__)
 
 def configure_mail():
     # Read only the legacy SMTP transport, never its static recipient or bearer token.
-    if settings.ENVIRONMENT.lower() == "test" or settings.BUDGET_EMAIL_ENABLED is False:
+    if settings.BUDGET_EMAIL_EXTERNAL or settings.ENVIRONMENT.lower() == "test" or settings.BUDGET_EMAIL_ENABLED is False:
         return
     if settings.SMTP_HOST:
         settings.SMTP_FROM = settings.SMTP_FROM or settings.SMTP_USER
@@ -42,7 +42,8 @@ def configure_mail():
 
 
 def enabled():
-    return bool(settings.BUDGET_EMAIL_ENABLED and settings.SMTP_HOST and settings.SMTP_USER
+    return bool(not settings.BUDGET_EMAIL_EXTERNAL and settings.BUDGET_EMAIL_ENABLED
+                and settings.SMTP_HOST and settings.SMTP_USER
                 and settings.SMTP_PASSWORD and settings.SMTP_FROM)
 
 
@@ -98,7 +99,7 @@ def claim(db, bid, event):
     return True
 
 
-def notify(db, bid, day, send):
+def notify(db, bid, day, send, counts):
     b = db.get(Budget, bid)
     if not b or not b.plan["emailAlerts"]:
         return
@@ -129,13 +130,17 @@ def notify(db, bid, day, send):
         send(msg)
         db.get(Notice, (bid, event)).sent = True
         db.commit()
+        counts["sent"] += 1
 
 
 def run_once(send=deliver):
+    counts = {"sent": 0, "failed": 0}
     if send is deliver and not enabled():
-        return
+        return counts
     with SessionLocal() as db:
-        owners = db.scalars(select(Budget.user_id).distinct()).all()
+        owners = db.scalars(select(Budget.user_id).where(
+            Budget.plan["emailAlerts"].as_boolean().is_(True)
+        ).distinct()).all()
     for uid in owners:
         with SessionLocal() as db:
             try:
@@ -143,10 +148,17 @@ def run_once(send=deliver):
                 ids = [b.id for b in plans(db, uid, ws.mode) if b.plan["emailAlerts"]]
                 db.commit()
                 for bid in ids:
-                    notify(db, bid, today(), send)
+                    try:
+                        notify(db, bid, today(), send, counts)
+                    except Exception:
+                        db.rollback()
+                        counts["failed"] += 1
+                        log.warning("Budget notification failed. Retrying on a later cycle.")
             except Exception:
                 db.rollback()
+                counts["failed"] += 1
                 log.warning("Budget notification failed. Retrying on a later cycle.")
+    return counts
 
 
 async def worker():
