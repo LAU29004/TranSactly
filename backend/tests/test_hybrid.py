@@ -111,3 +111,47 @@ class AccountRetrieval(fx.AssistantFixture):
             self.assertFalse(manual.get("merchants"))
             self.assertNotIn("Demo data", manual["text"])
             self.assertEqual(provider.call_count, 1)
+
+    def test_savings_guidance_and_followup(self):
+        from datetime import datetime, timezone
+        with fx.SessionLocal() as db:
+            for amount, category, intent, direction in [
+                (2000, "Income", "salary", "credit"), (400, "Shopping", "generic", "debit"),
+                (200, "Entertainment", "generic", "debit"), (1500, "Rent", "generic", "debit")]:
+                db.add(fx.Transaction(user_id=1, transaction_date=datetime.now(timezone.utc),
+                       merchant="Synthetic", amount=amount, category=category, intent=intent,
+                       source="confirmed", type=direction, confidence=1))
+            db.commit()
+        with patch.object(service, "complete", side_effect=AssertionError("must be local")):
+            for query in ("How can i increase savings?", "Help me save more", "How can I reduce my expenses?",
+                          "Give me a savings plan", "How do I save money?"):
+                plan = self.ask(query, route=1)
+                self.assertEqual(plan["source"], "Transactions")
+                self.assertIn("Shortfall: \u20b9117.00", plan["text"])
+                self.assertIn("shortfall would be \u20b957.00", plan["text"])
+                self.assertIn("Shopping: \u20b9400.00 to \u20b9360.00", plan["text"])
+                self.assertNotIn("Rent:", plan["text"])
+            self.assertIn("No expenses recorded", self.ask("What about last month?")["text"])
+            self.assertIn("No income recorded", self.ask("How can I save more?", owner=2)["text"])
+            self.assertNotIn("Shopping", self.ask("Increase my savings", owner=2)["text"])
+
+    def test_savings_guidance_mode_isolation(self):
+        self.request("finance", 3)
+        demo = self.ask("How can I increase savings?", owner=3)["text"]
+        self.assertIn("Demo data", demo)
+        self.assertIn("Spending:", demo)
+        self.request("finance/mode", 3, body={"mode":"manual"}, method="PUT")
+        manual = self.ask("How do I save more?", owner=3, route=1)["text"]
+        self.assertIn("No expenses recorded", manual)
+        self.assertNotIn("Demo data", manual)
+
+    def test_empty_current_month_uses_prior_only_for_implicit_period(self):
+        from datetime import datetime, timezone, timedelta
+        with fx.SessionLocal() as db:
+            row = db.query(fx.Transaction).filter_by(user_id=1).one()
+            row.transaction_date = datetime.now(timezone.utc).replace(day=1) - timedelta(days=5)
+            db.commit()
+        prior = self.ask("How can I save more?")
+        self.assertIn("uses last month", prior["text"])
+        self.assertIn("17.00", prior["text"])
+        self.assertIn("No expenses recorded", self.ask("How can I save more this month?")["text"])

@@ -260,6 +260,7 @@ export interface AIMessage {
 }
 
 export interface AIResponse {
+  goal?: {kind:string; months:number};
   source?: string;
   matchCount?: number;
   filters?: unknown;

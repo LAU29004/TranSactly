@@ -99,6 +99,7 @@ interface Message {
   source?: string;
   matchCount?: number;
   filters?: unknown;
+  goal?: {kind:string; months:number};
   id: string;
   role: MessageRole;
   text: string;
@@ -495,7 +496,7 @@ const ChatScreen: React.FC = () => {
   const refresh = useCallback(async () => {
     const key = ++generation.current;
     try {
-      const rows: {id:number;thread_id:string;created_at:string;role:string;content:string;insight?:(MessageMeta & Pick<Message,"source"|"matchCount"|"filters">) | null}[] = await getHistory();
+      const rows: {id:number;thread_id:string;created_at:string;role:string;content:string;insight?:(MessageMeta & Pick<Message,"source"|"matchCount"|"filters"|"goal">) | null}[] = await getHistory();
       if (key !== generation.current) return;
       const groups = new Map<string,ChatSession>();
       for (const row of rows) {
@@ -504,7 +505,7 @@ const ChatScreen: React.FC = () => {
         const session: ChatSession = groups.get(id) ?? {id,createdAt:timestamp,updatedAt:timestamp,
           title:id==='legacy'?'Earlier chats':row.content.slice(0,52),preview:'',category:'summary',messages:[]};
         session.messages.push({id:String(row.id), text:row.content,timestamp,
-          source:row.insight?.source, matchCount:row.insight?.matchCount, filters:row.insight?.filters,
+          source:row.insight?.source, matchCount:row.insight?.matchCount, filters:row.insight?.filters, goal:row.insight?.goal,
           role:row.role==='user'?'user':'ai',meta:row.insight?.insightType ? row.insight : undefined});
         session.updatedAt=timestamp;
         session.category=row.insight?.insightType ?? session.category;
@@ -516,6 +517,7 @@ const ChatScreen: React.FC = () => {
       if (rows.length && !rows[0].thread_id && busy.current) selected.current='legacy';
       for (const session of list) {
         const last = session.messages[session.messages.length-1];
+        if (last?.goal?.kind==="target" && last.goal.months===1) last.suggestions = ["What about over 3 months?"];
         if (last?.filters) last.suggestions = ["What about last month?"];
       }
       setSessions(list);
@@ -690,9 +692,10 @@ const ChatScreen: React.FC = () => {
           id: uuid.v4().toString(),
           role: 'ai',
           text: aiResponse.text,
-          source:aiResponse.source, matchCount:aiResponse.matchCount, filters:aiResponse.filters,
+          source:aiResponse.source, matchCount:aiResponse.matchCount, filters:aiResponse.filters, goal:aiResponse.goal,
           timestamp: Date.now(),
-          suggestions: aiResponse.filters ? ["What about last month?", ...suggestions.slice(0,2)] : suggestions,
+          suggestions: aiResponse.goal?.kind==="target" && aiResponse.goal.months===1
+            ? ["What about over 3 months?"] : aiResponse.goal ? [] : aiResponse.filters ? ["What about last month?", ...suggestions.slice(0,2)] : suggestions,
           meta: {
             insightType: aiResponse.insightType,
             bars: aiResponse.bars || [],
@@ -847,8 +850,8 @@ const ChatScreen: React.FC = () => {
           ref={flatListRef}
           data={messages}
           keyExtractor={m => m.id}
-          renderItem={({ item }) => (
-            <MessageBubble message={item} onSuggestionPress={sendMessage} />
+          renderItem={({ item, index }) => (
+            <MessageBubble message={index===messages.length-1 ? item : {...item, suggestions:undefined}} onSuggestionPress={sendMessage} />
           )}
           contentContainerStyle={g.msgList}
           showsVerticalScrollIndicator={false}
@@ -859,6 +862,18 @@ const ChatScreen: React.FC = () => {
                 <Text style={{color:C.gold,fontSize:12,textAlign:'center',fontWeight:'600'}}>{state.mode==='demo'?'Demo data':'Manual entries'}</Text>
                 <Text style={{color:C.textPrimary,fontSize:28,textAlign:'center',fontWeight:'600',letterSpacing:-0.8}}>What would you like to explore?</Text>
                 <View style={{flexDirection:'row',flexWrap:'wrap',justifyContent:'center',gap:8}}>
+                  <TouchableOpacity onPress={()=>{
+                    const question = "How can I save \u20b910,000 next month?";
+                    setInputText(question);
+                    requestAnimationFrame(()=>{
+                      inputRef.current?.focus();
+                      const start = question.indexOf("10,000");
+                      inputRef.current?.setSelection(start, start+6);
+                    });
+                  }} style={{paddingHorizontal:16,paddingVertical:10,minHeight:44,borderRadius:24,
+                    backgroundColor:C.goldMuted,borderWidth:1,borderColor:C.goldBorder,justifyContent:'center'}}>
+                    <Text style={{color:C.textPrimary,fontSize:TypeSize.body,fontWeight:'600'}}>Plan a savings goal</Text>
+                  </TouchableOpacity>
                   {QUICK_PROMPTS.map(q=><TouchableOpacity key={q.label} onPress={()=>sendMessage(q.label)}
                     style={{paddingHorizontal:16,paddingVertical:10,minHeight:44,borderRadius:24,backgroundColor:C.bgSurface,borderWidth:1,borderColor:C.border,justifyContent:'center'}}>
                     <Text style={{color:C.textPrimary,fontSize:16,lineHeight:24,fontWeight:'500'}}>{q.label}</Text>

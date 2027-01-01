@@ -38,3 +38,24 @@ Each backend worker remembers only a retry deadline. It skips Groq for chat
 until the numeric Retry-After interval expires (up to one day, default 60
 seconds). The next eligible question then tries Groq again. A restart clears
 the timer. Look for GROQ_RATE_LIMIT in fallback telemetry.
+
+## Savings goals
+
+The mobile and web chat routes handle supported goal questions before
+model inference. Try "Can I save INR 10,000 next month?", "What about
+over 3 months?", "Save 20% of my income", or "How do I stop overspending?".
+
+The baseline uses last calendar month's recorded income and spending.
+When that month lacks either side, a labelled current-month illustration
+is possible if both sides are present. It does not extrapolate daily rates.
+No forecasts or estimates of future income are fetched.
+
+A fixed total over 1 to 60 months is divided by the number of months and
+rounded up to the next paise. Each monthly spending ceiling is income
+minus the monthly goal. The example reviews up to 20% of each eligible
+category, largest first, stopping at the gap. This is an illustration.
+It cannot identify which individual purchases are necessary.
+
+Goals are conversational scenarios. They do not move funds, create a
+budget, or schedule reminders. Follow-ups use the last assistant entry
+in the authenticated thread and ledger, and re-read transactions.

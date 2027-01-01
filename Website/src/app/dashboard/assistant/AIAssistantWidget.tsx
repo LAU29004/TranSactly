@@ -9,13 +9,14 @@ interface ChatMessage {
   source?: string;
   matchCount?: number;
   filters?: unknown;
+  goal?: {kind:string; months:number};
   id: string;
   role: "user" | "assistant";
   text: string;
   timestamp: string;
 }
 interface HistoryMessage {
-  insight?: Pick<ChatMessage, "source" | "matchCount" | "filters"> | null;
+  insight?: Pick<ChatMessage, "source" | "matchCount" | "filters" | "goal"> | null;
   id: number;
   thread_id: string;
   role: "user" | "assistant";
@@ -71,7 +72,7 @@ export default function AIAssistantWidget({
         const id = row.thread_id || "legacy";
         const group = groups.get(id) || [];
         group.push({id:String(row.id), role:row.role, text:row.content,
-          source:row.insight?.source, matchCount:row.insight?.matchCount, filters:row.insight?.filters,
+          source:row.insight?.source, matchCount:row.insight?.matchCount, filters:row.insight?.filters, goal:row.insight?.goal,
           timestamp:formatTime(new Date(row.created_at))});
         groups.delete(id);
         groups.set(id, group);
@@ -130,7 +131,7 @@ export default function AIAssistantWidget({
         id: `a-${Date.now()}`,
         role: "assistant",
         text: response.text,
-        source: response.source, matchCount: response.matchCount, filters: response.filters,
+        source: response.source, matchCount: response.matchCount, filters: response.filters, goal: response.goal,
         timestamp: formatTime(new Date()),
       };
       setMessages((prev) => [...prev, assistantMsg]);
@@ -164,6 +165,16 @@ export default function AIAssistantWidget({
     if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
   }, [input]);
 
+  const planButton = <button type="button" onClick={()=>{
+    setInput("How can I save \u20b910,000 next month?");
+    requestAnimationFrame(()=>{
+      const field = editor.current;
+      if (!field) return;
+      const start = field.value.indexOf("10,000");
+      field.focus();
+      if (start >= 0) field.setSelectionRange(start, start+6);
+    });
+  }}>Plan a savings goal</button>;
   const empty = !messages.length;
   const name = userName.trim().split(/\s+/)[0];
   return (
@@ -188,7 +199,7 @@ export default function AIAssistantWidget({
         onScroll={e=>{const n=e.currentTarget; autoScroll.current=n.scrollHeight-n.scrollTop-n.clientHeight<80}}>
         {empty && ready && <div className={styles.intro}>
           <h2>What would you like to explore{name ? ", "+name : ""}?</h2>
-          <div>{["Where did I spend most this month?", "Show recent transactions", "How much did I save?", "Daily budget remaining"].map(q=>
+          <div>{planButton}{["Where did I spend most this month?", "Show recent transactions", "How much did I save?", "Daily budget remaining"].map(q=>
             <button key={q} onClick={()=>handleAsk(q)}>{q}</button>)}</div>
         </div>}
         {messages.map((msg,i)=>msg.role==="user" ?
@@ -198,11 +209,14 @@ export default function AIAssistantWidget({
             <footer>
               <span>{msg.source || "Assistant"}{msg.matchCount!=null ? " ("+msg.matchCount+")" : ""} &middot; {msg.timestamp}</span>
               <button onClick={()=>copy(msg)}>{copied===msg.id?"Copied":"Copy"}</button>
+              {msg.goal?.kind==="target" && msg.goal.months===1 && i===messages.length-1 &&
+                <button onClick={()=>handleAsk("What about over 3 months?")}>Spread over 3 months</button>}
               {!!msg.filters && i===messages.length-1 && <button onClick={()=>handleAsk("What about last month?")}>Last month</button>}
             </footer>
           </article>)}
         {!empty && !isThinking && <details className={styles.prompts}>
           <summary>More questions</summary>
+          {planButton}
           {["Top spending category", "Top merchants", "Savings rate", "My subscriptions", "Find payments related to commuting"].map(q=>
             <button key={q} onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");void handleAsk(q)}}>{q}</button>)}
         </details>}

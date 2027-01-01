@@ -58,7 +58,7 @@ def similarity(a, b):
     return sum(v*b[k] for k, v in a.items()) / norm if norm else 0
 
 
-def previous(principal, thread):
+def previous(principal, thread, *, field="filters"):
     if not thread or mode.get() not in ("demo", "manual"):
         return None
     with SessionLocal() as db:
@@ -67,7 +67,7 @@ def previous(principal, thread):
         ).where(AIChatMessage.user_id == principal.id,
                 AIChatMessage.role == ("demo:assistant" if mode.get() == "demo" else "assistant"),
                 ChatThreadEntry.thread_id == str(thread)).order_by(AIChatMessage.id.desc()).limit(1))
-        return data.get("filters") if isinstance(data, dict) else None
+        return data.get(field) if isinstance(data, dict) else None
 
 
 def context(question):

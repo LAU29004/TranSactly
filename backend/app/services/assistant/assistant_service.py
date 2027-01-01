@@ -21,6 +21,8 @@ from app.services.financial.periods import zone
 from .tool_schemas import TOOLS, TZ, validate
 from .tools import StorageZoneRequired, add_savings, execute
 from .offline import local_answer, HELP
+from .goals import goal_answer
+from .savings_plan import savings_plan
 from .retrieval import context, resolve_followup, retrieve, budget_answer, AMBIGUOUS, comparison
 from .reply_verifier import verified_reply
 from .untrusted_data import RequestLabels
@@ -194,6 +196,12 @@ def answer(principal, question, *, mobile, thread_id=None):
             text = "Please ask about your own finances without sharing private identifiers or credentials."
             return persist(principal, "[Sensitive request withheld]", text,
                            format_response(text, [], mobile), thread_id)
+        plan = goal_answer(principal, question, today, thread_id) or savings_plan(principal, question, today)
+        if plan is not None:
+            text, details = plan
+            response = format_response(text, [], mobile)
+            response.update(details)
+            return persist(principal, original, text, response, thread_id)
         if mode.get() and re.search(r"\bbudgets?\b", question, re.I):
             with SessionLocal() as db:
                 records = [summary(db, b, today) for b in plans(db, principal.id, mode.get())]
