@@ -93,12 +93,12 @@ const INSIGHT_ACcent: Record<
     border: "rgba(255,209,102,0.25)",
   },
   savings: {
-    fg: "#087457",
+    fg: "var(--income-text,#076247)",
     bg: "rgba(110,231,160,0.10)",
     border: "rgba(110,231,160,0.25)",
   },
   anomaly: {
-    fg: "#a12c42",
+    fg: "var(--expense-text)",
     bg: "rgba(248,113,113,0.10)",
     border: "rgba(248,113,113,0.25)",
   },

@@ -28,7 +28,7 @@
 ### 1.2 Prompt & LLM Call Code
 - **Groq Llama 3.3 Direct Classification**:
   - File: [`backend/app/services/llm/groq_embedding_service.py`](file:///d:/TranSactly/backend/app/services/llm/groq_embedding_service.py#L18-L30)
-  - Model: `llama-3.3-70b-versatile`
+  - Model: `openai/gpt-oss-120b`
   - Temperature: `0.0`, `max_tokens: 15`
   - Prompt:
     ```text
@@ -38,7 +38,7 @@
     ```
 - **Fallback Merchant Classifier**:
   - File: [`backend/app/services/llm/groq_llm_service.py`](file:///d:/TranSactly/backend/app/services/llm/groq_llm_service.py#L103-L130)
-  - Model: `llama-3.3-70b-versatile`
+  - Model: `openai/gpt-oss-120b`
   - Output: Structured JSON `{"category": "<category>", "confidence": <float>}`.
 
 ### 1.3 Embedding & Vector Store Setup

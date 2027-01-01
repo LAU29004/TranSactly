@@ -1,3 +1,5 @@
+import AmbientLight from '../components/AmbientLight';
+import { TypeSize } from '../theme/scale';
 import {LightColors} from '../theme';
 import { getUser } from '../services/auth/userStorage';
 import React, { useEffect, useRef } from 'react';
@@ -176,6 +178,7 @@ const SplashScreen: React.FC = () => {
 
   return (
     <View style={styles.root}>
+      <AmbientLight light />
       <StatusBar barStyle="dark-content" backgroundColor={C.bg} />
 
       <Animated.View
@@ -233,7 +236,7 @@ const styles = StyleSheet.create({
     height: 130,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 28,
+    marginBottom: 32,
   },
   logoCard: {
     width: 64,
@@ -246,19 +249,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logoEmoji: {
-    fontSize: 30,
+    fontSize: TypeSize.display,
   },
 
   // ── Type
   wordmark: {
-    fontSize: 28,
+    fontSize: TypeSize.display,
     fontWeight: '700',
     color: LightColors.textPrimary,
     letterSpacing: 0.6,
-    marginBottom: 5,
+    marginBottom: 8,
   },
   tagline: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 2.2,
     color: C.gold,
@@ -270,7 +273,7 @@ const styles = StyleSheet.create({
   dotsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
+    gap: 8,
   },
   dot: {
     width: 6,
@@ -283,7 +286,7 @@ const styles = StyleSheet.create({
   footer: {
     position: 'absolute',
     bottom: 36,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     color: C.textMuted,
     letterSpacing: 0.4,
   },

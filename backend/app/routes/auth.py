@@ -98,7 +98,8 @@ def google_login(
                 google_user["picture"],
             )
 
-        if user.email != google_user["email"]:
+        if user.email != google_user["email"] or user.picture != google_user.get("picture"):
+            user.picture = google_user.get("picture")
             user.email = google_user["email"]
             db.commit()
 

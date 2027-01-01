@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   legendText: {
     ...Font.labelS,
     color: Colors.textSecondary,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     textTransform: 'none',
   },
   noDataText: {

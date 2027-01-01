@@ -15,7 +15,7 @@ from .sandbox import isolated
 from .seed import transactions
 
 
-def evaluate(service, person, case):
+def evaluate(service, person, case, *, provider=None):
     calls, results = [], []
     failure = None
     original = service.execute
@@ -26,7 +26,7 @@ def evaluate(service, person, case):
         return row
 
     def complete(**kwargs):
-        response = simulated(case, kwargs["messages"])
+        response = provider(**kwargs) if provider else simulated(case, kwargs["messages"])
         if response.choices:
             for call in response.choices[0].message.tool_calls or []:
                 item = {"name": call.function.name}
@@ -95,7 +95,7 @@ def run(args):
             publish(base, state)
     print(base.with_suffix(".md"))
     print(state["status"], len(state["rows"]), "completed,", sum(not r["passed"] for r in state["rows"]), "failed")
-    return 0 if state["status"] in ("complete", "limited") else 2
+    return 0 if state["status"] in ("complete", "limited") and all(r["passed"] for r in state["rows"]) else 2
 
 
 def main():

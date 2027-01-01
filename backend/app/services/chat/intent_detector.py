@@ -1,3 +1,4 @@
+from app.config.settings import settings
 from app.services.llm.groq_service import complete, live_enabled
 import logging
 
@@ -31,7 +32,7 @@ def detect_financial_intent(query: str) -> str:
         )
 
         completion = complete(
-            model="llama-3.3-70b-versatile",
+            model=settings.GROQ_MODEL,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.0,
             max_tokens=10

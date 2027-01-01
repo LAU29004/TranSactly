@@ -1,4 +1,5 @@
 from app.services.assistant.untrusted_data import classification_messages
+from app.config.settings import settings
 from app.services.llm.groq_service import complete, live_enabled
 import json
 
@@ -6,12 +7,6 @@ import json
 import logging
 
 logger = logging.getLogger(__name__)
-# ──────────────────────────────────────────────────────────────────────────────
-# Groq client
-# ──────────────────────────────────────────────────────────────────────────────
-
-GROQ_MODEL = "llama-3.3-70b-versatile"
-
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Intent detection
@@ -49,7 +44,7 @@ User Query:
 
     try:
         response = complete(
-            model=GROQ_MODEL,
+            model=settings.GROQ_MODEL,
             messages=[
     {
         "role": "system",
@@ -112,7 +107,7 @@ def classify_merchant(merchant: str) -> dict:
             "confidence between 0 and 1. Fallback: Other. Categories: " + ", ".join(allowed))
     try:
         response = complete(
-            model=GROQ_MODEL,
+            model=settings.GROQ_MODEL,
             messages=classification_messages(task, merchant),
             response_format={"type": "json_object"},
         )
@@ -142,7 +137,7 @@ def ask_financial_advisor(
     try:
 
         response = complete(
-            model=GROQ_MODEL,
+            model=settings.GROQ_MODEL,
         messages=[
     {
         "role": "system",

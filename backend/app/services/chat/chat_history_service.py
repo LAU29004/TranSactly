@@ -1,3 +1,4 @@
+from datetime import timezone
 from app.db.session import (
     SessionLocal,
 )
@@ -35,10 +36,12 @@ def get_user_chat_history(
                     m.content,
 
                     "created_at":
-                    m.created_at,
+                    m.created_at.replace(tzinfo=timezone.utc),
+                    "thread_id": entry.thread_id if entry else "legacy",
+                    "insight": entry.insight if entry else None,
                 }
 
-                for m in messages
+                for m, entry in messages
             ]
         }
 

@@ -1,3 +1,4 @@
+import { TypeSize } from '../theme/scale';
 import React, { memo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -74,11 +75,11 @@ const TransactionCard: React.FC<Props> = memo(({ transaction }) => {
   const day = formatDay(transaction.date);
   const time = formatTime(transaction.date);
 
-  const amountColor = isCredit ? theme.credit : theme.textPrimary;
+  const amountColor = isCredit ? theme.creditText : theme.textPrimary;
 
   return (
     <View
-      style={s.row}
+      style={[s.row,{backgroundColor:theme.bgGlass,borderWidth:StyleSheet.hairlineWidth,borderColor:theme.borderLight}]}
       accessible
       accessibilityLabel={`${transaction.merchant}, ${transaction.category}. ${
         isCredit ? 'Received' : 'Spent'
@@ -109,8 +110,6 @@ const TransactionCard: React.FC<Props> = memo(({ transaction }) => {
         </Text>
       </View>
 
-      {/* Hairline inset to the text column, so the icons stay clean */}
-      <View style={[s.separator, { backgroundColor: theme.borderLight }]} />
     </View>
   );
 });
@@ -121,9 +120,12 @@ const s = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Space.md,
-    paddingHorizontal: ROW_PADDING,
-    paddingVertical: 14,
+    gap: 8,
+    paddingHorizontal: 16,
+    marginHorizontal:16,
+    marginBottom:8,
+    borderRadius:16,
+    paddingVertical: 16,
   },
   icon: {
     width: ICON_SIZE,
@@ -134,7 +136,7 @@ const s = StyleSheet.create({
   },
   main: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
   merchant: {
     ...Font.bodyL,
@@ -146,21 +148,21 @@ const s = StyleSheet.create({
   },
   right: {
     alignItems: 'flex-end',
-    gap: 2,
+    gap: 4,
   },
   amount: {
     ...Font.numM,
-    fontSize: 16,
-    lineHeight: 22,
+    fontSize: TypeSize.body,
+    lineHeight: 24,
   },
   amountDec: {
     ...Font.numS,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
   },
   when: {
     ...Font.caption,
-    fontSize: 11,
+    fontSize: TypeSize.caption,
   },
   separator: {
     position: 'absolute',

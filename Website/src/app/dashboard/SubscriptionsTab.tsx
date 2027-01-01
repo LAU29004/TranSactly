@@ -8,7 +8,7 @@ import { SubStatus , Subscription } from '../../types/Api.types'
 // ─── STATUS BADGE ─────────────────────────────────────────────────────────────
 
 const STATUS_META: Record<SubStatus, { label: string; fg: string; bg: string; border: string }> = {
-  active:   { label: 'Active',   fg: '#087457', bg: 'rgba(110,231,160,0.10)', border: 'rgba(110,231,160,0.25)' },
+  active:   { label: 'Active',   fg: 'var(--income-text,#076247)', bg: 'rgba(110,231,160,0.10)', border: 'rgba(110,231,160,0.25)' },
   due_soon: { label: 'Due Soon', fg: '#FFD166', bg: 'rgba(255,209,102,0.10)', border: 'rgba(255,209,102,0.25)' },
   overdue:  { label: 'Overdue',  fg: '#F87171', bg: 'rgba(248,113,113,0.10)', border: 'rgba(248,113,113,0.25)' },
 }

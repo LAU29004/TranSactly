@@ -101,7 +101,7 @@ def answer_financial_question(
 
         completion = complete(
 
-            model="llama-3.3-70b-versatile",
+            model=settings.GROQ_MODEL,
 
             messages=[
 

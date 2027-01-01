@@ -1,4 +1,5 @@
 """No external services or real accounts."""
+from unittest import TestCase
 from unittest.mock import patch
 
 import test_security as fixtures
@@ -10,6 +11,24 @@ from groq import GroqError
 
 setUpModule = fixtures.setUpModule
 tearDownModule = fixtures.tearDownModule
+
+
+class GroqMigration(TestCase):
+    def test_existing_render_override_and_default(self):
+        model = "openai/gpt-oss-120b"
+        settings_type = type(fixtures.settings)
+        self.assertEqual(settings_type.model_fields["GROQ_MODEL"].default, model)
+        self.assertEqual(settings_type(_env_file=None, GROQ_MODEL="llama-3.3-70b-versatile").GROQ_MODEL, model)
+
+    def test_short_classification_and_assistant_budgets(self):
+        with patch.object(fixtures.settings, "GROQ_ENABLED", True), patch.object(groq_service, "_client") as client:
+            create = client.return_value.chat.completions.create
+            groq_service.complete(model="openai/gpt-oss-120b", max_tokens=5)
+            self.assertEqual(create.call_args.kwargs["reasoning_effort"], "low")
+            self.assertEqual(create.call_args.kwargs["max_tokens"], 256)
+            groq_service.complete(model="openai/gpt-oss-120b", max_tokens=768)
+            self.assertEqual(create.call_args.kwargs["max_tokens"], 768)
+            self.assertNotIn("reasoning_effort", create.call_args.kwargs)
 
 
 class Offline(fixtures.AssistantFixture):

@@ -1,8 +1,10 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
 const styles = StyleSheet.create({
   securityCard: {
+    marginHorizontal: 16,
     backgroundColor: Colors.bgCard,
     borderRadius: Radius.lg,
     borderWidth: 1,
@@ -34,14 +36,14 @@ const styles = StyleSheet.create({
   },
   securityActivePill: {
     paddingHorizontal: Space.sm,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: Radius.full,
     backgroundColor: Colors.creditBg,
     borderWidth: 1,
     borderColor: 'rgba(16, 185, 129, 0.25)',
   },
   securityActiveText: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: Colors.credit,
@@ -52,7 +54,8 @@ const styles = StyleSheet.create({
     gap: Space.sm,
   },
   securityItem: {
-    width: '48%',
+    flexGrow: 1,
+    flexBasis: '46%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Space.sm,
@@ -65,12 +68,12 @@ const styles = StyleSheet.create({
   securityItemLabel: {
     ...Font.labelS,
     color: Colors.textMuted,
-    fontSize: 9,
+    fontSize: TypeSize.caption,
   },
   securityItemValue: {
     ...Font.labelS,
     color: Colors.credit,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
   },
 });
 

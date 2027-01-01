@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -20,7 +21,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { fontSize: 12, fontWeight: '800', color: Colors.textInverse },
+  avatarText: { fontSize: TypeSize.caption, fontWeight: '800', color: Colors.textInverse },
   avatarBadge: {
     position: 'absolute',
     bottom: 0,
@@ -35,16 +36,16 @@ const styles = StyleSheet.create({
   aiProtectedPill: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    gap: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
     borderRadius: Radius.full,
     backgroundColor: 'rgba(61,203,127,0.08)',
     borderWidth: 0.5,
     borderColor: 'rgba(61,203,127,0.25)',
   },
   aiProtectedText: {
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: '#3DCB7F',
@@ -77,9 +78,9 @@ const styles = StyleSheet.create({
   greetingName: {
     ...Font.displayXL,
     color: Colors.textPrimary,
-    fontSize: 30,
+    fontSize: TypeSize.display,
     fontWeight: '300',
-    marginTop: 2,
+    marginTop: 4,
   },
   greetingDesc: { ...Font.bodyS, color: Colors.textSecondary, marginTop: 4 },
 
@@ -100,27 +101,27 @@ const styles = StyleSheet.create({
   heroAmountRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    gap: 3,
+    gap: 4,
     marginBottom: Space.sm,
   },
   heroCurrency: {
-    fontSize: 20,
+    fontSize: TypeSize.heading,
     fontWeight: '300',
     color: Colors.textSecondary,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   heroAmount: {
     ...Font.numXL,
     color: Colors.textPrimary,
-    fontSize: 44,
+    fontSize: TypeSize.display,
     fontWeight: '300',
     letterSpacing: -1.5,
   },
   heroDecimal: {
-    fontSize: 22,
+    fontSize: TypeSize.heading,
     fontWeight: '300',
     color: Colors.textSecondary,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   heroMetaRow: { flexDirection: 'row', gap: Space.sm, marginBottom: Space.lg },
   heroChangePill: {
@@ -134,7 +135,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
   },
-  heroChangePillText: { fontSize: 11, fontWeight: '600', color: '#3DCB7F' },
+  heroChangePillText: { fontSize: TypeSize.caption, fontWeight: '600', color: '#3DCB7F' },
   heroBudgetPill: {
     paddingHorizontal: Space.md,
     paddingVertical: 4,
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: Colors.goldBorder,
   },
-  heroBudgetPillText: { fontSize: 11, fontWeight: '600', color: Colors.gold },
+  heroBudgetPillText: { fontSize: TypeSize.caption, fontWeight: '600', color: Colors.gold },
   heroStatRow: {
     flexDirection: 'row',
     borderTopWidth: 0.5,
@@ -156,10 +157,10 @@ const styles = StyleSheet.create({
   heroStatLabel: {
     ...Font.labelS,
     color: Colors.textMuted,
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     marginBottom: 4,
   },
-  heroStatVal: { ...Font.labelL, color: Colors.textPrimary, fontSize: 15 },
+  heroStatVal: { ...Font.labelL, color: Colors.textPrimary, fontSize: TypeSize.body },
 });
 
 export default styles;

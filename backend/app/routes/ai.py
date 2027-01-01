@@ -30,4 +30,4 @@ def ai_chat(
         get_current_user
     ),
 ):
-    return answer(current_user, payload.message, mobile=False)
+    return answer(current_user, payload.message, thread_id=payload.thread_id, mobile=False)

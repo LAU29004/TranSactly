@@ -93,7 +93,7 @@ export function LedgerProvider({ children }: { children: React.ReactNode }) {
               We couldn’t sync your account.
             </Text>
             <Pressable onPress={refresh}>
-              <Text style={{ padding: 14, color: theme.gold }}>Retry sync</Text>
+              <Text style={{ padding: 16, color: theme.gold }}>Retry sync</Text>
             </Pressable>
             <Pressable
               onPress={async () => {
@@ -101,7 +101,7 @@ export function LedgerProvider({ children }: { children: React.ReactNode }) {
                 nav.replace('Login')
               }}
             >
-              <Text style={{ padding: 14, color: theme.textSecondary }}>
+              <Text style={{ padding: 16, color: theme.textSecondary }}>
                 Sign out
               </Text>
             </Pressable>

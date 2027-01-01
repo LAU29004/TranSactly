@@ -7,7 +7,7 @@
 .ctaBadge {color:var(--champagne);letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:24px}
 .ctaHeading {max-width:680px;margin-bottom:20px}
 .ctaSub {max-width:435px;margin-bottom:32px}
-.ctaTrust {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;color:#344963;font-size:13px;max-width:430px;margin-top:36px}
+.ctaTrust {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;color:var(--subtle);font-size:13px;max-width:430px;margin-top:36px}
 .ctaTrustRule,.ctaBadgePip,.ctaDotField {display:none}
 .ctaBtns {display:grid;justify-items:center;gap:18px}
 .demoNotice {max-width:36ch;color:var(--muted);font-size:14px}
@@ -26,3 +26,6 @@
  @keyframes drift {from {transform:scale(1.12) translateY(4%)}to {transform:scale(1.12) translateY(-4%)}}
  }
 }
+
+:global(html[data-theme=dark]) .ctaCard:before {background:linear-gradient(100deg,#0d1829,#0d1829e8 50%,#0d182948)}
+@media(max-width:720px){:global(html[data-theme=dark]) .ctaCard:before{background:#0d1829d9}}

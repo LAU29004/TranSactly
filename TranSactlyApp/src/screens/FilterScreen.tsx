@@ -1,3 +1,6 @@
+import { useNotice } from '../components/Notice';
+import AmbientLight from '../components/AmbientLight';
+import { TypeSize } from '../theme/scale';
 import {useLedger} from '../context/LedgerContext';
 import { sessionGeneration } from '../services/auth/authStorage';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
@@ -14,9 +17,7 @@ import {
   Dimensions,
   LayoutAnimation,
   Platform,
-  UIManager,
   Modal,
-  Alert,
   Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -33,12 +34,7 @@ import { Buffer } from 'buffer';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../context/ThemeContext';
 import { DarkColors, ThemeColors } from '../theme';
-if (
-  Platform.OS === 'android' &&
-  UIManager.setLayoutAnimationEnabledExperimental
-) {
-  UIManager.setLayoutAnimationEnabledExperimental(true);
-}
+
 
 const { width: SCREEN_W } = Dimensions.get('window');
 
@@ -241,9 +237,9 @@ const getCalendarTheme = () => ({
   textDayFontWeight: '400' as any,
   textMonthFontWeight: '600' as any,
   textDayHeaderFontWeight: '600' as any,
-  textDayFontSize: 14,
-  textMonthFontSize: 15,
-  textDayHeaderFontSize: 11,
+  textDayFontSize: TypeSize.body,
+  textMonthFontSize: TypeSize.body,
+  textDayHeaderFontSize: TypeSize.caption,
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -298,7 +294,7 @@ const AIWaveform: React.FC<{ active?: boolean }> = ({ active = false }) => {
 };
 
 const create_waveStyles = () => StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 32 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 32 },
   bar: { width: 3, height: 24, borderRadius: 2 },
 });
 let waveStyles = create_waveStyles();
@@ -367,8 +363,8 @@ const create_smStyles = () => StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingVertical: 13,
+    gap: 16,
+    paddingVertical: 16,
   },
   rowDivider: { borderBottomWidth: 0.5, borderBottomColor: R.border },
   iconBox: {
@@ -383,13 +379,13 @@ const create_smStyles = () => StyleSheet.create({
   },
   iconBoxActive: { backgroundColor: R.goldMuted, borderColor: R.goldBorder },
   label: {
-    fontSize: 13,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
     color: R.textPrimary,
-    marginBottom: 2,
+    marginBottom: 4,
   },
   labelDim: { color: R.textTertiary },
-  desc: { fontSize: 10, color: R.textTertiary },
+  desc: { fontSize: TypeSize.caption, color: R.textTertiary },
 });
 let smStyles = create_smStyles();
 
@@ -403,44 +399,34 @@ const create_aiStyles = () => StyleSheet.create({
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: R.goldBorder,
-    padding: 18,
-    marginBottom: 12,
-    gap: 14,
+    padding: 16,
+    marginBottom: 16,
+    gap: 16,
   },
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  brainBox: {
-    width: 32,
-    height: 32,
-    borderRadius: 10,
-    backgroundColor: R.goldMuted,
-    borderWidth: 0.5,
-    borderColor: R.goldBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headerSub: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 1.2,
     color: R.gold,
   },
   headerTitle: {
-    fontSize: 14,
+    fontSize: TypeSize.body,
     fontWeight: '500',
     color: R.textPrimary,
-    marginTop: 2,
+    marginTop: 4,
   },
   liveDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: R.green },
   liveLabel: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     color: R.green,
     letterSpacing: 1,
   },
   quoteText: {
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     color: R.textSecondary,
-    lineHeight: 18,
+    lineHeight: 24,
     fontStyle: 'italic',
   },
   statsGrid: { flexDirection: 'row', gap: 8 },
@@ -450,13 +436,13 @@ const create_aiStyles = () => StyleSheet.create({
     borderRadius: 10,
     borderWidth: 0.5,
     borderColor: R.border,
-    padding: 10,
+    padding: 8,
     alignItems: 'center',
     gap: 4,
   },
-  statVal: { fontSize: 16, fontWeight: '700', color: R.gold },
+  statVal: { fontSize: TypeSize.body, fontWeight: '700', color: R.gold },
   statLabel: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.7,
     color: R.textTertiary,
@@ -474,10 +460,7 @@ const PrivacyShieldCard: React.FC = () => (
       <View style={privStyles.shieldIcon}>
         <MaterialCommunityIcons name="shield-check" size={15} color={R.green} />
       </View>
-      <Text style={privStyles.headerLabel}>PRIVACY SHIELD ACTIVE</Text>
-      <View style={privStyles.activePill}>
-        <Text style={privStyles.activePillText}>SECURED</Text>
-      </View>
+      <Text style={privStyles.headerLabel}>About your data</Text>
     </View>
     {[
       {
@@ -489,19 +472,12 @@ const PrivacyShieldCard: React.FC = () => (
         text: 'No inbox access required',
       },
       {
-        icon: 'tag-check-outline',
+        icon: 'sync',
         text: 'Budgets sync across your devices',
       },
       { icon: 'lock-outline', text: 'Sign in with Google to access your data' },
     ].map(item => (
       <View key={item.text} style={privStyles.row}>
-        <View style={privStyles.iconCircle}>
-          <MaterialCommunityIcons
-            name={item.icon as any}
-            size={13}
-            color={R.green}
-          />
-        </View>
         <Text style={privStyles.rowText}>{item.text}</Text>
         <View style={privStyles.checkBox}>
           <Feather name="check" size={10} color={R.green} />
@@ -513,13 +489,13 @@ const PrivacyShieldCard: React.FC = () => (
 
 const create_privStyles = () => StyleSheet.create({
   card: {
-    backgroundColor: R.bgSurface,
-    borderRadius: 16,
+    backgroundColor: currentFilterTheme.bgGlass,
+    borderRadius: 24,
     borderWidth: 0.5,
     borderColor: 'rgba(16,185,129,0.22)',
-    padding: 18,
-    marginBottom: 20,
-    gap: 12,
+    padding: 16,
+    marginBottom: 24,
+    gap: 16,
   },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   shieldIcon: {
@@ -532,26 +508,26 @@ const create_privStyles = () => StyleSheet.create({
   },
   headerLabel: {
     flex: 1,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: R.green,
   },
   activePill: {
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: 20,
     backgroundColor: 'rgba(16,185,129,0.10)',
     borderWidth: 0.5,
     borderColor: 'rgba(16,185,129,0.28)',
   },
   activePillText: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     color: R.green,
     letterSpacing: 1,
   },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   iconCircle: {
     width: 28,
     height: 28,
@@ -560,7 +536,7 @@ const create_privStyles = () => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  rowText: { flex: 1, fontSize: 12, color: R.textSecondary, lineHeight: 17 },
+  rowText: { flex: 1, fontSize: TypeSize.caption, color: R.textSecondary, lineHeight: 16 },
   checkBox: {
     width: 20,
     height: 20,
@@ -620,29 +596,29 @@ const LoadingCard: React.FC<{
 
 const create_ldStyles = () => StyleSheet.create({
   card: {
-    backgroundColor: R.bgSurface,
+    backgroundColor: currentFilterTheme.bgGlass,
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: R.goldBorder,
-    padding: 18,
-    marginBottom: 12,
-    gap: 14,
+    padding: 16,
+    marginBottom: 16,
+    gap: 16,
   },
   topRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
   },
-  pctBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
-  pctNum: { fontSize: 36, fontWeight: '200', color: R.gold, lineHeight: 40 },
-  pctSym: { fontSize: 14, fontWeight: '600', color: R.gold, marginBottom: 5 },
+  pctBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+  pctNum: { fontSize: TypeSize.display, fontWeight: '600', color: R.gold, lineHeight: 40 },
+  pctSym: { fontSize: TypeSize.body, fontWeight: '600', color: R.gold, marginBottom: 8 },
   stepMsg: {
-    fontSize: 13,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
     color: R.textPrimary,
-    marginBottom: 3,
+    marginBottom: 4,
   },
-  stepSub: { fontSize: 10, color: R.textTertiary, fontStyle: 'italic' },
+  stepSub: { fontSize: TypeSize.caption, color: R.textTertiary, fontStyle: 'italic' },
   track: {
     height: 2,
     backgroundColor: R.border,
@@ -650,7 +626,7 @@ const create_ldStyles = () => StyleSheet.create({
     overflow: 'hidden',
   },
   fill: { height: '100%', backgroundColor: R.gold, borderRadius: 1 },
-  dotsRow: { flexDirection: 'row', gap: 6 },
+  dotsRow: { flexDirection: 'row', gap: 8 },
   dot: { flex: 1, height: 3, borderRadius: 2, backgroundColor: R.border },
   dotDone: { backgroundColor: R.goldMuted },
   dotActive: { backgroundColor: R.gold },
@@ -730,11 +706,8 @@ const InsightsDashboard: React.FC<{ data: InsightData }> = ({ data }) => {
       {/* ── Completion badge ── */}
       <View style={inStyles.completionBanner}>
         <View style={inStyles.completionLeft}>
-          <View style={inStyles.completionIcon}>
-            <MaterialCommunityIcons name="brain" size={13} color={R.gold} />
-          </View>
           <View>
-            <Text style={inStyles.completionLabel}>AI ANALYSIS COMPLETE</Text>
+            <Text style={inStyles.completionLabel}>Analysis complete</Text>
             <Text style={inStyles.completionSub}>
               {data.transactionCount} transactions processed
             </Text>
@@ -938,7 +911,7 @@ const InsightsDashboard: React.FC<{ data: InsightData }> = ({ data }) => {
 
 const create_inStyles = () => StyleSheet.create({
   emptyState: {
-    backgroundColor: R.bgSurface,
+    backgroundColor: currentFilterTheme.bgGlass,
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: R.border,
@@ -946,7 +919,7 @@ const create_inStyles = () => StyleSheet.create({
     paddingHorizontal: 24,
     alignItems: 'center',
     marginBottom: 16,
-    gap: 10,
+    gap: 8,
   },
   emptyIcon: {
     width: 64,
@@ -959,15 +932,15 @@ const create_inStyles = () => StyleSheet.create({
   },
   emptyTitle: {
     color: R.textPrimary,
-    fontSize: 16,
+    fontSize: TypeSize.body,
     fontWeight: '700',
     textAlign: 'center',
   },
   emptyText: {
     color: R.textTertiary,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     textAlign: 'center',
-    lineHeight: 18,
+    lineHeight: 24,
   },
   completionBanner: {
     flexDirection: 'row',
@@ -977,32 +950,22 @@ const create_inStyles = () => StyleSheet.create({
     borderRadius: 14,
     borderWidth: 0.5,
     borderColor: R.goldBorder,
-    padding: 14,
-    marginBottom: 12,
+    padding: 16,
+    marginBottom: 16,
   },
-  completionLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  completionIcon: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: R.goldMuted,
-    borderWidth: 0.5,
-    borderColor: R.goldBorder,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  completionLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   completionLabel: {
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: R.gold,
   },
-  completionSub: { fontSize: 10, color: R.textTertiary, marginTop: 2 },
+  completionSub: { fontSize: TypeSize.caption, color: R.textTertiary, marginTop: 4 },
   donePill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 20,
     backgroundColor: 'rgba(16,185,129,0.10)',
@@ -1010,19 +973,19 @@ const create_inStyles = () => StyleSheet.create({
     borderColor: 'rgba(16,185,129,0.28)',
   },
   donePillText: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     color: R.green,
     letterSpacing: 0.8,
   },
-  trioRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  trioRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
   trioCard: {
     flex: 1,
     borderRadius: 14,
     borderWidth: 0.5,
-    padding: 12,
+    padding: 16,
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
   },
   trioIcon: {
     width: 28,
@@ -1032,35 +995,35 @@ const create_inStyles = () => StyleSheet.create({
     justifyContent: 'center',
   },
   trioLabel: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
-    letterSpacing: 0.8,
-    color: R.textTertiary,
+    letterSpacing: -0.2,
+    color: R.textPrimary,
   },
   trioVal: {
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: -0.3,
     textAlign: 'center',
   },
   card: {
-    backgroundColor: R.bgSurface,
-    borderRadius: 16,
+    backgroundColor: currentFilterTheme.bgGlass,
+    borderRadius: 24,
     borderWidth: 0.5,
     borderColor: R.border,
     padding: 16,
-    marginBottom: 12,
-    gap: 12,
+    marginBottom: 16,
+    gap: 16,
   },
-  cardHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  cardHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   cardLabel: {
     flex: 1,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: R.textTertiary,
   },
-  savingsRateVal: { fontSize: 18, fontWeight: '700' },
+  savingsRateVal: { fontSize: TypeSize.heading, fontWeight: '700' },
   rateTrack: {
     height: 4,
     backgroundColor: R.bgElevated,
@@ -1071,16 +1034,16 @@ const create_inStyles = () => StyleSheet.create({
   rateHintRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 7,
+    gap: 8,
     borderWidth: 0.5,
     borderRadius: 10,
-    padding: 10,
+    padding: 8,
     marginTop: -2,
   },
-  rateHint: { flex: 1, fontSize: 11, lineHeight: 17 },
+  rateHint: { flex: 1, fontSize: TypeSize.caption, lineHeight: 16 },
   catRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   catDot: { width: 7, height: 7, borderRadius: 4 },
-  catName: { fontSize: 11, color: R.textPrimary, width: 82 },
+  catName: { fontSize: TypeSize.caption, color: R.textPrimary, width: 82 },
   catBarWrap: {
     flex: 1,
     height: 4,
@@ -1090,14 +1053,14 @@ const create_inStyles = () => StyleSheet.create({
   },
   catBar: { height: '100%', borderRadius: 2, opacity: 0.85 },
   catAmt: {
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
     color: R.textPrimary,
     width: 64,
     textAlign: 'right',
   },
   catPct: {
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     color: R.textTertiary,
     width: 32,
     textAlign: 'right',
@@ -1105,8 +1068,8 @@ const create_inStyles = () => StyleSheet.create({
   merchantRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingVertical: 7,
+    gap: 8,
+    paddingVertical: 8,
   },
   merchantDivider: { borderBottomWidth: 0.5, borderBottomColor: R.border },
   merchantRank: {
@@ -1119,15 +1082,15 @@ const create_inStyles = () => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  merchantRankText: { fontSize: 10, fontWeight: '700', color: R.textSecondary },
+  merchantRankText: { fontSize: TypeSize.caption, fontWeight: '700', color: R.textSecondary },
   merchantName: {
     flex: 1,
-    fontSize: 13,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
     color: R.textPrimary,
   },
-  merchantCount: { fontSize: 10, color: R.textTertiary },
-  merchantAmt: { fontSize: 13, fontWeight: '700', color: R.textPrimary },
+  merchantCount: { fontSize: TypeSize.caption, color: R.textTertiary },
+  merchantAmt: { fontSize: TypeSize.caption, fontWeight: '700', color: R.textPrimary },
 });
 let inStyles = create_inStyles();
 
@@ -1317,7 +1280,7 @@ const DateRangeModal: React.FC<{
               <View style={modalStyles.pickerOverlay}>
                 {/* Year Horizontal Scroller */}
                 <View style={modalStyles.yearStrip}>
-                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 10 }}>
+                  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 8 }}>
                     {years.map(yr => (
                       <TouchableOpacity
                         key={yr}
@@ -1384,7 +1347,7 @@ const create_modalStyles = () => StyleSheet.create({
     backgroundColor: R.bgSurface,
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
-    paddingBottom: 36,
+    paddingBottom: 40,
   },
   handle: {
     width: 36,
@@ -1392,27 +1355,27 @@ const create_modalStyles = () => StyleSheet.create({
     borderRadius: 2,
     backgroundColor: R.border,
     alignSelf: 'center',
-    marginTop: 12,
+    marginTop: 16,
     marginBottom: 4,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     paddingVertical: 16,
   },
   headerSub: {
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 1.2,
     color: R.gold,
   },
   headerTitle: {
-    fontSize: 20,
+    fontSize: TypeSize.heading,
     fontWeight: '300',
     color: R.textPrimary,
-    marginTop: 3,
+    marginTop: 4,
   },
   closeBtn: {
     width: 32,
@@ -1426,9 +1389,9 @@ const create_modalStyles = () => StyleSheet.create({
   },
   selectorRow: {
     flexDirection: 'row',
-    marginHorizontal: 20,
+    marginHorizontal: 24,
     marginBottom: 8,
-    gap: 10,
+    gap: 8,
   },
   selectorTab: {
     flex: 1,
@@ -1437,7 +1400,7 @@ const create_modalStyles = () => StyleSheet.create({
     gap: 8,
     backgroundColor: R.bgElevated,
     borderRadius: 12,
-    padding: 12,
+    padding: 16,
     borderWidth: 0.5,
     borderColor: R.border,
   },
@@ -1446,28 +1409,28 @@ const create_modalStyles = () => StyleSheet.create({
     backgroundColor: R.goldMuted,
   },
   selectorTabLabel: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: R.textTertiary,
   },
   selectorTabDate: {
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
     color: R.textPrimary,
-    marginTop: 2,
+    marginTop: 4,
   },
   selectingHint: {
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     color: R.gold,
     fontWeight: '600',
     letterSpacing: 0.5,
-    marginHorizontal: 20,
+    marginHorizontal: 24,
     marginBottom: 8,
   },
-  calendar: { borderRadius: 12, marginHorizontal: 12 },
+  calendar: { borderRadius: 12, marginHorizontal: 16 },
   confirmBtn: {
-    marginHorizontal: 20,
+    marginHorizontal: 24,
     marginTop: 16,
     height: 54,
     borderRadius: 27,
@@ -1479,7 +1442,7 @@ const create_modalStyles = () => StyleSheet.create({
   },
   confirmBtnDisabled: { opacity: 0.35 },
   confirmBtnText: {
-    fontSize: 13,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 2,
     color: R.textInverse,
@@ -1488,21 +1451,21 @@ const create_modalStyles = () => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: R.bgElevated,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 0.5,
     borderColor: R.border,
   },
   customHeaderTxt: {
-    fontSize: 14,
+    fontSize: TypeSize.body,
     fontWeight: '600',
     color: R.textPrimary,
-    marginRight: 2,
+    marginRight: 4,
   },
   calendarContainer: {
     position: 'relative',
-    marginHorizontal: 12,
+    marginHorizontal: 16,
     minHeight: 330,
   },
   pickerOverlay: {
@@ -1513,17 +1476,17 @@ const create_modalStyles = () => StyleSheet.create({
     bottom: 0,
     backgroundColor: R.bgSurface,
     zIndex: 10,
-    paddingTop: 10,
+    paddingTop: 8,
   },
   yearStrip: {
     height: 46,
     borderBottomWidth: 0.5,
     borderBottomColor: R.border,
-    paddingBottom: 10,
+    paddingBottom: 8,
   },
   yearPill: {
     paddingHorizontal: 16,
-    paddingVertical: 6,
+    paddingVertical: 8,
     borderRadius: 16,
     backgroundColor: R.bgElevated,
     marginRight: 8,
@@ -1537,7 +1500,7 @@ const create_modalStyles = () => StyleSheet.create({
   },
   yearPillText: {
     color: R.textSecondary,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
   },
   yearPillTextActive: {
@@ -1547,7 +1510,7 @@ const create_modalStyles = () => StyleSheet.create({
   monthGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    padding: 10,
+    padding: 8,
     gap: 8,
     justifyContent: 'space-between',
   },
@@ -1568,7 +1531,7 @@ const create_modalStyles = () => StyleSheet.create({
   },
   monthCellText: {
     color: R.textPrimary,
-    fontSize: 13,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
   },
   monthCellTextActive: {
@@ -1582,6 +1545,7 @@ let modalStyles = create_modalStyles();
 // FilterScreen — main
 // ═══════════════════════════════════════════════════════════════════════════════
 const FilterScreen: React.FC = () => {
+  const {show, notice} = useNotice();
   const { theme } = useTheme();
   const {state:ledger}=useLedger();
   setRuntimeFilterTheme(theme);
@@ -1618,10 +1582,10 @@ const FilterScreen: React.FC = () => {
       const filePath = `${RNFS.DocumentDirectoryPath}/centfluence_${start}_${end}.xlsx`;
       const base64 = Buffer.from(data).toString('base64');
       await RNFS.writeFile(filePath, base64, 'base64');
-      Alert.alert('Success', 'Excel exported successfully');
+      show('Excel exported successfully');
       await FileViewer.open(filePath);
     } catch (error) {
-      Alert.alert('Export Failed', 'Unable to export Excel file');
+      show('Unable to export Excel file');
     }
   };
 
@@ -1669,7 +1633,7 @@ const FilterScreen: React.FC = () => {
       setInsights(insightsResponse);
       setTransactions(transactionsResponse.transactions ?? []);
     } catch {
-      Alert.alert("Report unavailable","Check your connection and try again.");
+      show("Check your connection and try again.");
     } finally {
       clearInterval(stepTimer);progress.stop();setLoading(false);
     }
@@ -1696,7 +1660,8 @@ const FilterScreen: React.FC = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView edges={['top','left','right']} style={styles.safe}>
+      <AmbientLight />
       <StatusBar barStyle={theme.statusBarStyle} backgroundColor={R.bg} />
 
       <DateRangeModal
@@ -1722,15 +1687,16 @@ const FilterScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.titleBlock}>
+          <Text style={styles.titleSub}>{ledger.mode==='demo'?'DEMO ACCOUNT':'MANUAL ACCOUNT'}</Text>
           <Text style={styles.title}>Reports</Text>
-          <Text style={styles.titleDesc}>{ledger.mode==='demo'?'Demo data · ':'Manual mode · '}Choose dates to review income, expenses and savings.</Text>
+          <Text style={styles.titleDesc}>Choose a period to review your cash flow.</Text>
         </View>
 
         {/* ── Quick Range ── */}
         <View style={styles.card}>
           <View style={styles.cardLabelRow}>
-            <Feather name="clock" size={11} color={R.textTertiary} />
-            <Text style={styles.cardLabel}>Quick dates</Text>
+            <Feather name="clock" size={16} color={R.gold} />
+            <Text style={styles.cardLabel}>Date range</Text>
           </View>
           <View style={styles.rangeGrid}>
             {QUICK_RANGES.map(r => (
@@ -1816,7 +1782,7 @@ const FilterScreen: React.FC = () => {
             <View style={styles.moduleCountPill}>
               <Text style={styles.moduleCountText}>{enabledCount}/{SCAN_MODULES.length} ON</Text>
             </View>
-            <Feather name={modulesExpanded ? 'chevron-up' : 'chevron-down'} size={14} color={R.textTertiary} style={{ marginLeft: 6 }} />
+            <Feather name={modulesExpanded ? 'chevron-up' : 'chevron-down'} size={14} color={R.textTertiary} style={{ marginLeft: 8 }} />
           </TouchableOpacity>
           {modulesExpanded && SCAN_MODULES.map((m, i) => (
             <ScanModuleRow
@@ -1917,13 +1883,8 @@ const FilterScreen: React.FC = () => {
               activeOpacity={0.85}
               onPress={() => navigation.navigate('Chat')}
             >
-              <MaterialCommunityIcons
-                name="robot-outline"
-                size={17}
-                color={R.textInverse}
-              />
               <Text style={styles.aiAssistantText}>
-                ASK AI ABOUT YOUR SPENDING
+                Ask about spending
               </Text>
             </TouchableOpacity>
           </>
@@ -1946,11 +1907,6 @@ const FilterScreen: React.FC = () => {
               </View>
             ) : (
               <View style={styles.fetchBtnInner}>
-                <MaterialCommunityIcons
-                  name="brain"
-                  size={18}
-                  color={R.textInverse}
-                />
                 <Text style={styles.fetchBtnText}>Analyse transactions</Text>
               </View>
             )}
@@ -1966,6 +1922,7 @@ const FilterScreen: React.FC = () => {
           <Text style={styles.clearText}>Reset filters</Text>
         </TouchableOpacity>
       </ScrollView>
+      {notice}
     </SafeAreaView>
   );
 };
@@ -1973,7 +1930,7 @@ const FilterScreen: React.FC = () => {
 // ─── Main styles ───────────────────────────────────────────────────────────────
 const create_styles = () => StyleSheet.create({
   safe: { flex: 1, backgroundColor: R.bg },
-  scroll: { paddingHorizontal: 18, paddingBottom: 48 },
+  scroll: { paddingHorizontal: 16, paddingBottom: 48 },
 
   topBar: {
     flexDirection: 'row',
@@ -1981,7 +1938,7 @@ const create_styles = () => StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 16,
   },
-  topLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  topLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   topRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   avatar: {
     width: 38,
@@ -1991,20 +1948,20 @@ const create_styles = () => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  brandName: { fontSize: 14, fontWeight: '700', color: R.textPrimary },
+  brandName: { fontSize: TypeSize.body, fontWeight: '700', color: R.textPrimary },
   brandTagline: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 1,
     color: R.textTertiary,
-    marginTop: 1,
+    marginTop: 4,
   },
   secBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    gap: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
     borderRadius: 20,
     backgroundColor: 'rgba(16,185,129,0.08)',
     borderWidth: 0.5,
@@ -2012,45 +1969,45 @@ const create_styles = () => StyleSheet.create({
   },
   secDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: R.green },
   secLabel: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     color: R.green,
     letterSpacing: 0.8,
   },
 
-  titleBlock: { marginTop: 12, marginBottom: 24, gap: 8 },
-  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  titleBlock: { marginTop: 16, marginBottom: 24, gap: 8 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   titleSub: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 1.4,
     color: R.gold,
   },
   title: {
-    fontSize: 30,
+    fontSize: TypeSize.display,
     fontWeight: '700',
     color: R.textPrimary,
     letterSpacing: -0.3,
-    marginTop: 2,
+    marginTop: 4,
   },
-  titleDesc: { fontSize: 15, color: R.textSecondary, lineHeight: 22 },
+  titleDesc: { fontSize: TypeSize.body, color: R.textSecondary, lineHeight: 24 },
 
   card: {
-    backgroundColor: R.bgSurface,
+    backgroundColor: currentFilterTheme.bgGlass,
     borderRadius: 16,
     borderWidth: 0.5,
     borderColor: R.border,
     padding: 16,
-    marginBottom: 12,
-    gap: 12,
+    marginBottom: 16,
+    gap: 16,
   },
   cardLabel: {
-    fontSize: 14,
+    fontSize: TypeSize.body,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: R.textTertiary,
   },
-  cardLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  cardLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 
   rangeGrid: { flexWrap:'wrap', flexDirection: 'row', gap: 8 },
   rangeBtn: {
@@ -2064,14 +2021,14 @@ const create_styles = () => StyleSheet.create({
     borderWidth: 0.5,
     borderColor: R.border,
   },
-  rangeBtnActive: { backgroundColor: R.goldMuted, borderColor: R.gold },
+  rangeBtnActive: { backgroundColor: R.textPrimary, borderColor: R.textPrimary },
   rangeBtnText: {
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
     color: R.textTertiary,
     letterSpacing: 0.3,
   },
-  rangeBtnTextActive: { color: R.gold, fontWeight: '700' },
+  rangeBtnTextActive: {color:R.bg,fontWeight:'700'},
 
   calendarTrigger: {
     flexDirection: 'row',
@@ -2083,7 +2040,7 @@ const create_styles = () => StyleSheet.create({
   calendarTriggerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
+    gap: 16,
     flex: 1,
   },
   calendarIconBox: {
@@ -2101,41 +2058,41 @@ const create_styles = () => StyleSheet.create({
     borderColor: R.goldBorder,
   },
   calendarRangeText: {
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
     color: R.gold,
-    marginTop: 3,
+    marginTop: 4,
   },
-  calendarPlaceholder: { fontSize: 11, color: R.textTertiary, marginTop: 3 },
+  calendarPlaceholder: { fontSize: TypeSize.caption, color: R.textTertiary, marginTop: 4 },
 
-  modulesHeader: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  modulesHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   moduleCountPill: {
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: 20,
     backgroundColor: R.goldMuted,
     borderWidth: 0.5,
     borderColor: R.goldBorder,
   },
   moduleCountText: {
-    fontSize: 8,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     color: R.gold,
     letterSpacing: 0.6,
   },
 
   fetchBtn: {
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: R.gold,
+    minHeight: 56,
+    borderRadius: 16,
+    backgroundColor: R.textPrimary,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
+    marginBottom: 16,
     shadowColor: R.gold,
     shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.3,
-    shadowRadius: 14,
-    elevation: 7,
+    shadowOpacity: 0.10,
+    shadowRadius: 8,
+    elevation: 2,
   },
   fetchBtnLoading: {
     backgroundColor: R.bgSurface,
@@ -2143,23 +2100,18 @@ const create_styles = () => StyleSheet.create({
     borderColor: R.goldBorder,
     shadowOpacity: 0,
   },
-  fetchBtnInner: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  fetchBtnText: {
-    fontSize: 13,
-    letterSpacing: 2.5,
-    color: R.textInverse,
-    fontWeight: '800',
-  },
+  fetchBtnInner: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  fetchBtnText: {fontSize:TypeSize.body, color:R.bg, fontWeight:'600'},
 
   clearBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 12,
+    gap: 8,
+    paddingVertical: 16,
   },
   clearText: {
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
     color: R.textTertiary,
     letterSpacing: 1.2,
@@ -2175,11 +2127,11 @@ const create_styles = () => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    marginBottom: 10,
+    marginBottom: 8,
   },
   exportBtnText: {
     color: '#ECFDF5',
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 1.5,
   },
@@ -2196,12 +2148,12 @@ const create_styles = () => StyleSheet.create({
   },
   aiAssistantText: {
     color: R.textInverse,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '800',
     letterSpacing: 1.5,
   },
 
-  txCountPill: { fontSize: 9, color: R.textTertiary, fontWeight: '600' },
+  txCountPill: { fontSize: TypeSize.caption, color: R.textTertiary, fontWeight: '600' },
   txIconWrap: {
     width: 24,
     height: 24,
@@ -2214,7 +2166,7 @@ const create_styles = () => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 12,
+    marginTop: 16,
     marginBottom: 16,
     height: 56,
     borderRadius: 16,
@@ -2225,14 +2177,14 @@ const create_styles = () => StyleSheet.create({
 
   websiteButtonText: {
     color: '#D4AF37',
-    fontSize: 15,
+    fontSize: TypeSize.body,
     fontWeight: '700',
-    marginLeft: 10,
+    marginLeft: 8,
   },
 
   websiteSubtext: {
     color: R.textSecondary,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     textAlign: 'center',
     marginTop: 8,
     marginBottom: 4,

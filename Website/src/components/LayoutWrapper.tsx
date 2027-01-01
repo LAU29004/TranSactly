@@ -1,4 +1,5 @@
 'use client'
+import ThemeButton from './ThemeButton'
 import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -29,8 +30,9 @@ export default function LayoutWrapper({
       className="studio"
       data-route={workspace ? 'dashboard' : budgets ? 'budgets' : path.slice(1)}
     >
+      {login && <div style={{position:"absolute",right:16,top:16,zIndex:20}}><ThemeButton/></div>}
       {publicPage && <Navbar />}
-      <div key={path} className={publicPage ? 'studio-page' : 'studio-app'}>
+      <div key={workspace ? '/dashboard' : path} className={publicPage ? 'studio-page' : 'studio-app'}>
         {publicPage && <Orbit />}
         {workspace || budgets ? <LedgerProvider>{budgets && <LedgerBar budgets/>}{children}</LedgerProvider> : children}
       </div>

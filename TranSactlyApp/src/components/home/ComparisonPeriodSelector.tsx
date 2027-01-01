@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import React, { useMemo } from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { ComparisonPeriod } from '../../utils/insights';
@@ -26,32 +27,32 @@ const ComparisonPeriodSelector: React.FC<ComparisonPeriodSelectorProps> = ({
       StyleSheet.create({
         periodSelector: {
           flexDirection: 'row',
-          gap: Space.sm,
+          gap: 4, backgroundColor:theme.bgGlass, borderRadius:32, padding:4,
           marginBottom: Space.lg,
           marginTop: Space.sm,
         },
         periodBtn: {
           flex: 1,
           paddingVertical: Space.sm,
-          borderRadius: Radius.md,
-          backgroundColor: theme.bgElevated,
-          borderWidth: 1,
+          borderRadius: Radius.full, minHeight:40,
+          backgroundColor: "transparent",
+          borderWidth: 0,
           borderColor: theme.border,
           alignItems: 'center',
           justifyContent: 'center',
         },
         periodBtnActive: {
-          backgroundColor: theme.gold,
+          backgroundColor: theme.textPrimary,
           borderColor: theme.gold,
         },
         periodBtnText: {
           ...Font.labelS,
-          fontSize: 10,
+          fontSize: TypeSize.caption,
           color: theme.textSecondary,
           fontWeight: '600',
         },
         periodBtnTextActive: {
-          color: theme.textInverse,
+          color: theme.bg,
           fontWeight: '700',
         },
       }),

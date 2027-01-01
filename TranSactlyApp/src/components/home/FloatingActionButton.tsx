@@ -1,6 +1,6 @@
+import { TypeSize } from '../../theme/scale';
 import React, { useMemo } from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTheme } from '../../context/ThemeContext';
 import { Space, Radius } from '../../theme';
 
@@ -22,9 +22,10 @@ const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
           right: 20,
           flexDirection: 'row',
           alignItems: 'center',
-          gap: 6,
+          gap: 8,
           backgroundColor: theme.gold,
-          paddingVertical: Space.sm + 2,
+          minHeight: 48,
+          paddingVertical: Space.sm,
           paddingHorizontal: Space.lg,
           borderRadius: Radius.full,
           shadowColor: theme.gold,
@@ -34,7 +35,7 @@ const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
           elevation: 6,
         },
         fabText: {
-          fontSize: 12,
+          fontSize: TypeSize.caption,
           fontWeight: '700',
           letterSpacing: 0.8,
           color: theme.textInverse,
@@ -51,12 +52,7 @@ const FloatingActionButton: React.FC<FloatingActionButtonProps> = ({
       accessibilityLabel="Open AI chat assistant"
       accessibilityRole="button"
     >
-      <MaterialCommunityIcons
-        name="sparkles"
-        size={14}
-        color={theme.textInverse}
-      />
-      <Text style={s.fabText}>ASK AI</Text>
+      <Text style={s.fabText}>Ask assistant</Text>
     </TouchableOpacity>
   );
 };

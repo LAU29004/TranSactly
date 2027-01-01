@@ -1,3 +1,4 @@
+import { TypeSize } from './scale';
 import { StatusBarStyle, TextStyle } from 'react-native';
 
 export interface ThemeColors {
@@ -78,12 +79,12 @@ export interface ThemeColors {
 
 export const DarkColors: ThemeColors = {
   // Surfaces: even steps of lightness
-  bg:            '#080F1B',
+  bg:            '#0E1724',
   bgSurface:     '#0E1929',
-  bgCard:        '#132135',
+  bgCard:        '#182639',
   bgElevated:    '#1D3048',
   bgInput:       '#101C2E',
-  bgGlass:       'rgba(255, 255, 255, 0.04)',
+  bgGlass:       'rgba(22,37,57,0.83)',
   bgGlassHeavy:  'rgba(16, 23, 37, 0.88)',
 
   // Gradients
@@ -170,38 +171,38 @@ export const DarkColors: ThemeColors = {
 
 export const LightColors: ThemeColors = {
   // Surfaces: pearl blue
-  bg:            '#FBFAF6',
+  bg:            '#F6F6F3',
   bgSurface:     '#FFFFFF',
   bgCard:        '#FFFFFF',
-  bgElevated:    '#F8FAFE',
-  bgInput:       '#E6EDF6',
-  bgGlass:       'rgba(0, 0, 0, 0.02)',
+  bgElevated:    '#EFF2F5',
+  bgInput:       '#F1F3F6',
+  bgGlass:       'rgba(255,255,255,0.93)',
   bgGlassHeavy:  'rgba(255, 255, 255, 0.92)',
 
   // Gradients
   cardGradStart: '#FFFFFF',
   cardGradEnd:   '#F5F8FC',
   heroGradStart: '#FFE9AF',
-  heroGradEnd:   '#EFB456',
+  heroGradEnd:   '#F0C175',
   goldGradStart: '#D2AC4F',
   goldGradEnd:   '#88581A',
   cardBorderHighlight: 'rgba(255, 255, 255, 0.95)',
 
   // Borders
-  border:        '#D8E2EE',
+  border:        '#D2DDE9',
   borderLight:   '#E6EDF5',
-  borderActive:  '#815513',
+  borderActive:  '#825717',
   borderGold:    'rgba(129, 85, 19, 0.28)',
   borderGreen:   'rgba(11, 138, 94, 0.28)',
 
   // Accent (darkened so gold text is readable on white)
-  accent:        '#815513',
+  accent:        '#825717',
   accentMuted:   'rgba(129, 85, 19, 0.10)',
   accentBorder:  'rgba(129, 85, 19, 0.26)',
 
   // Gold ramp
-  gold:          '#815513',
-  goldLight:     '#815513',
+  gold:          '#825717',
+  goldLight:     '#825717',
   goldDark:      '#6B4E0B',
   goldMuted:     'rgba(129, 85, 19, 0.10)',
   goldBorder:    'rgba(129, 85, 19, 0.26)',
@@ -231,20 +232,20 @@ export const LightColors: ThemeColors = {
   textMuted:     '#4D617A',
   textDisabled:  '#586A7F',
   textInverse:   '#FFFFFF',
-  textGold:      '#815513',
+  textGold:      '#825717',
   textGreen:     '#087352',
 
   // Tab bar
   tabBar:        '#FFFFFF',
-  tabBarActive:  '#815513',
+  tabBarActive:  '#825717',
   tabBarInactive:'#586D85',
   tabBg:         '#FFFFFF',
-  tabActive:     '#815513',
+  tabActive:     '#825717',
   tabInactive:   '#586D85',
 
   // Charts
   barEarnings:   '#087352',
-  barSpending:   '#815513',
+  barSpending:   '#825717',
   chartGrid:     'rgba(231, 226, 212, 0.9)',
 
   // Champagne spending summary
@@ -263,12 +264,12 @@ export const LightColors: ThemeColors = {
 export const Colors = DarkColors;
 
 export const Space = {
-  xxs: 2,
+  xxs: 4,
   xs:  4,
   sm:  8,
-  md:  12,
+  md:  16,
   lg:  16,
-  xl:  20,
+  xl:  24,
   xxl: 24,
   s32: 32,
   s40: 40,
@@ -281,8 +282,8 @@ export const Radius = {
   sm:   8,
   md:   12,
   lg:   16,
-  xl:   22,
-  xxl:  28,
+  xl:   24,
+  xxl:  32,
   full: 9999,
 } as const;
 
@@ -292,27 +293,27 @@ const TABULAR = ['tabular-nums'] as NonNullable<TextStyle['fontVariant']>;
 // Sentence case throughout: labels are not forced to uppercase.
 export const Font = {
   // Displays
-  displayXL: { fontSize: 36, fontWeight: '800' as const, letterSpacing: -1.2, lineHeight: 44 },
-  displayL:  { fontSize: 28, fontWeight: '700' as const, letterSpacing: -0.8, lineHeight: 34 },
-  displayM:  { fontSize: 22, fontWeight: '700' as const, letterSpacing: -0.4, lineHeight: 28 },
-  displayS:  { fontSize: 17, fontWeight: '600' as const, letterSpacing: -0.2, lineHeight: 23 },
+  displayXL: { fontSize: TypeSize.display, fontWeight: '800' as const, letterSpacing: -1.2, lineHeight: 40 },
+  displayL:  { fontSize: TypeSize.display, fontWeight: '700' as const, letterSpacing: -0.8, lineHeight: 40 },
+  displayM:  { fontSize: TypeSize.heading, fontWeight: '700' as const, letterSpacing: -0.4, lineHeight: 28 },
+  displayS:  { fontSize: TypeSize.heading, fontWeight: '600' as const, letterSpacing: -0.2, lineHeight: 24 },
 
   // Body
-  bodyL:     { fontSize: 15, fontWeight: '400' as const, lineHeight: 22 },
-  bodyM:     { fontSize: 14, fontWeight: '400' as const, lineHeight: 20 },
-  bodyS:     { fontSize: 13, fontWeight: '400' as const, lineHeight: 18 },
+  bodyL:     { fontSize: TypeSize.body, fontWeight: '400' as const, lineHeight: 24 },
+  bodyM:     { fontSize: TypeSize.body, fontWeight: '400' as const, lineHeight: 24 },
+  bodyS:     { fontSize: TypeSize.caption, fontWeight: '400' as const, lineHeight: 16 },
 
   // Labels
-  labelL:    { fontSize: 13, fontWeight: '600' as const },
-  labelM:    { fontSize: 12, fontWeight: '600' as const },
-  labelS:    { fontSize: 11, fontWeight: '600' as const },
-  caption:   { fontSize: 12, fontWeight: '500' as const, lineHeight: 16 },
+  labelL:    { fontSize: TypeSize.body, fontWeight: '600' as const },
+  labelM:    { fontSize: TypeSize.caption, fontWeight: '600' as const },
+  labelS:    { fontSize: TypeSize.caption, fontWeight: '600' as const },
+  caption:   { fontSize: TypeSize.caption, fontWeight: '500' as const, lineHeight: 16 },
 
   // Financial figures (tabular digits so numbers do not jitter)
-  numXL:     { fontSize: 38, fontWeight: '700' as const, letterSpacing: -1.2, lineHeight: 46, fontVariant: TABULAR },
-  numL:      { fontSize: 28, fontWeight: '700' as const, letterSpacing: -0.8, lineHeight: 34, fontVariant: TABULAR },
-  numM:      { fontSize: 19, fontWeight: '700' as const, letterSpacing: -0.4, lineHeight: 25, fontVariant: TABULAR },
-  numS:      { fontSize: 14, fontWeight: '600' as const, letterSpacing: -0.2, lineHeight: 18, fontVariant: TABULAR },
+  numXL:     { fontSize: TypeSize.display, fontWeight: '700' as const, letterSpacing: -1.2, lineHeight: 40, fontVariant: TABULAR },
+  numL:      { fontSize: TypeSize.display, fontWeight: '700' as const, letterSpacing: -0.8, lineHeight: 40, fontVariant: TABULAR },
+  numM:      { fontSize: TypeSize.heading, fontWeight: '700' as const, letterSpacing: -0.4, lineHeight: 24, fontVariant: TABULAR },
+  numS:      { fontSize: TypeSize.body, fontWeight: '600' as const, letterSpacing: -0.2, lineHeight: 24, fontVariant: TABULAR },
 
   tabular:   { fontVariant: TABULAR },
 } as const;

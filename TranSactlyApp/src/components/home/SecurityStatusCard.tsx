@@ -1,7 +1,5 @@
 import React, { useRef, useEffect } from 'react';
 import { View, Text, Animated } from 'react-native';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { Colors, Space, Radius } from '../../theme';
 import { useTheme } from '../../context/ThemeContext';
 import styles from '../../styles/home/SecurityStatusCard.styles';
 
@@ -10,7 +8,7 @@ const SecurityStatusCard: React.FC = () => {
   const pulseAnim = useRef(new Animated.Value(0.6)).current;
 
   useEffect(() => {
-    Animated.loop(
+    const pulse = Animated.loop(
       Animated.sequence([
         Animated.timing(pulseAnim, {
           toValue: 1,
@@ -23,45 +21,43 @@ const SecurityStatusCard: React.FC = () => {
           useNativeDriver: true,
         }),
       ]),
-    ).start();
-  }, []);
+    );
+    pulse.start();
+    return () => pulse.stop();
+  }, [pulseAnim]);
 
   const items = [
 
   {
-    icon: 'message-text-outline',
-    label: 'INBOX ACCESS',
+    label: 'Inbox access',
     value: 'Off',
   },
 
   {
-    icon: 'brain',
-    label: 'AI ENGINE',
-    value: 'Running',
+    label: 'Assistant',
+    value: 'Available',
   },
 
   {
-    icon: 'database-outline',
-    label: 'DATABASE',
+    label: 'Database',
     value: 'Connected',
   },
 
   {
-    icon: 'sync',
-    label: 'SYNC STATUS',
+    label: 'Sync status',
     value: 'Account',
   },
 ];
 
 
   return (
-    <View style={[styles.securityCard, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+    <View style={[styles.securityCard, { backgroundColor: theme.bgGlass, borderColor: theme.border }]}>
       <View style={styles.securityHeader}>
         <View style={styles.securityTitleRow}>
           <Animated.View
             style={[styles.securityGreenDot, { opacity: pulseAnim }]}
           />
-          <Text style={[styles.securityTitle, { color: theme.gold }]}>SECURITY STATUS</Text>
+          <Text style={[styles.securityTitle, { color: theme.gold }]}>Account status</Text>
         </View>
         <View style={[styles.securityActivePill, { backgroundColor: theme.creditBg, borderColor: theme.borderGreen }]}>
           <Text style={[styles.securityActiveText, { color: theme.credit }]}>ALL CLEAR</Text>
@@ -70,12 +66,7 @@ const SecurityStatusCard: React.FC = () => {
       <View style={styles.securityGrid}>
         {items.map(item => (
           <View key={item.label} style={[styles.securityItem, {backgroundColor:theme.bgElevated,borderColor:theme.border}]}>
-            <MaterialCommunityIcons
-              name={item.icon}
-              size={18}
-              color={theme.gold}
-            />
-            <View>
+            <View style={{flex: 1}}>
               <Text style={[styles.securityItemLabel, { color: theme.textMuted }]}>{item.label}</Text>
               <Text style={[styles.securityItemValue, { color: theme.textPrimary }]}>{item.value}</Text>
             </View>

@@ -9,12 +9,12 @@ const SOURCE_COLORS: Record<string, { color: string; bg: string; border: string 
   'Keyword Rule':     { color: 'var(--champagne)', bg: 'rgba(255,209,102,0.10)', border: 'rgba(255,209,102,0.25)' },
   'Merchant Prior':   { color: 'var(--champagne)', bg: 'rgba(245,168,0,0.12)',   border: 'rgba(245,168,0,0.28)' },
   'Database Memory':  { color: '#6045a6', bg: 'rgba(139,108,214,0.12)', border: 'rgba(139,108,214,0.28)' },
-  'Semantic AI':       { color: '#087457', bg: 'rgba(110,231,160,0.10)', border: 'rgba(110,231,160,0.25)' },
+  'Semantic AI':       { color: 'var(--income-text,#076247)', bg: 'rgba(110,231,160,0.10)', border: 'rgba(110,231,160,0.25)' },
 }
 const FALLBACK_COLOR = { color: 'var(--champagne)', bg: 'rgba(245,168,0,0.12)', border: 'rgba(245,168,0,0.28)' }
 
 function TrendIndicator({ direction, value }: { direction: TrendDirection; value: string }) {
-  const color = direction === 'up' ? '#087457' : direction === 'down' ? '#a12c42' : 'var(--subtle)'
+  const color = direction === 'up' ? 'var(--income-text,#076247)' : direction === 'down' ? 'var(--expense-text)' : 'var(--subtle)'
   const arrow = direction === 'up' ? '↑' : direction === 'down' ? '↓' : '→'
 
   return (

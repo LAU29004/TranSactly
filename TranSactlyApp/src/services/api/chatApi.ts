@@ -1,7 +1,7 @@
 import { apiClient } from './client';
 
 export const fetchAIInsight = async (
-  query: string,
+  query: string, thread_id?: string,
 ) => {
 
   const response =
@@ -10,9 +10,12 @@ export const fetchAIInsight = async (
       '/api/v1/chat-insights',
 
       {
-        query,
+        query, thread_id,
       },
     );
 
   return response.data;
 };
+
+export const getHistory = async () => (await apiClient.get('/api/v1/chat-history')).data.messages;
+export const deleteThread = async (id:string) => apiClient.delete('/api/v1/chat-threads/'+encodeURIComponent(id));

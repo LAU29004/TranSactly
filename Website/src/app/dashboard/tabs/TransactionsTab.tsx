@@ -1098,7 +1098,7 @@ function TxCard({ tx }: { tx: Transaction }) {
                 tx.type === "credit"
                   ? "rgba(80,220,120,0.12)"
                   : "rgba(212,175,55,0.1)",
-              color: tx.type === "credit" ? "#087457" : "var(--champagne)",
+              color: tx.type === "credit" ? "var(--income-text,#076247)" : "var(--champagne)",
             }}
           >
             {tx.type}
@@ -1652,7 +1652,7 @@ function exportTransactionsPDF(
                               ? "rgba(80,220,120,0.12)"
                               : "rgba(212,175,55,0.1)",
                           color:
-                            tx.type === "credit" ? "#087457" : "var(--champagne)",
+                            tx.type === "credit" ? "var(--income-text,#076247)" : "var(--champagne)",
                         }}
                       >
                         {tx.type}

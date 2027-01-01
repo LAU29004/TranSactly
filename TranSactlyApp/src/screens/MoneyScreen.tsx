@@ -1,6 +1,8 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react'
+import { useNotice } from '../components/Notice';
+import AmbientLight from '../components/AmbientLight';
+import { TypeSize } from '../theme/scale';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
-  Alert,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -9,64 +11,65 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { useTheme } from '../context/ThemeContext'
-import { finance, useLedger } from '../context/LedgerContext'
-import { apiClient } from '../services/api/client'
-import { Font } from '../theme'
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useTheme } from '../context/ThemeContext';
+import { finance, useLedger } from '../context/LedgerContext';
+import { apiClient } from '../services/api/client';
+import { Font } from '../theme';
 
-type Allocation = { category: string; limit: number }
+type Allocation = { category: string; limit: number };
 type Summary = {
   budget: {
-    id: string
-    name: string
-    totalAmount: number
-    emailAlerts: boolean
-    startDate: string
-    endDate: string
-  }
-  totalSpent: number
-  remaining: number
-  percentUsed: number
-  categories: (Allocation & { spent: number })[]
-}
+    id: string;
+    name: string;
+    totalAmount: number;
+    emailAlerts: boolean;
+    startDate: string;
+    endDate: string;
+  };
+  totalSpent: number;
+  remaining: number;
+  percentUsed: number;
+  categories: (Allocation & { spent: number })[];
+};
 type Entry = {
-  id: number
-  date: string
-  merchant: string
-  category: string
-  amount: number
-  type: string
-}
+  id: number;
+  date: string;
+  merchant: string;
+  category: string;
+  amount: number;
+  type: string;
+};
 const rupees = (value: number) =>
-  '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 })
-const valid = (n: string) => /^\d+(\.\d{1,2})?$/.test(n) && Number(n) > 0
-const datePattern = /^\d{4}-\d{2}-\d{2}$/
+  '₹' + value.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const valid = (n: string) => /^\d+(\.\d{1,2})?$/.test(n) && Number(n) > 0;
+const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 export default function MoneyScreen() {
-  const { theme: t } = useTheme()
-  const { state, refresh } = useLedger()
-  const demo = state.mode === 'demo'
-  const [summaries, setSummaries] = useState<Summary[]>([])
-  const [entries, setEntries] = useState<Entry[]>([])
-  const [form, show] = useState<'income' | 'expense' | 'budget' | null>(null)
-  const [name, setName] = useState('')
-  const [amount, setAmount] = useState('')
-  const [start, setStart] = useState(state.today)
-  const [end, setEnd] = useState('')
-  const [category, setCategory] = useState(state.categories[0])
-  const [limits, setLimits] = useState<Allocation[]>([])
-  const [alerts, setAlerts] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-  const seq = useRef(0)
-  const budgetURL = finance + '/budgets'
-  const params = { mode: state.mode }
+  const { show: toast, notice } = useNotice();
+  const { theme: t } = useTheme();
+  const { state, refresh } = useLedger();
+  const demo = state.mode === 'demo';
+  const [summaries, setSummaries] = useState<Summary[]>([]);
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [form, show] = useState<'income' | 'expense' | 'budget' | null>(null);
+  const [name, setName] = useState('');
+  const [amount, setAmount] = useState('');
+  const [start, setStart] = useState(state.today);
+  const [end, setEnd] = useState('');
+  const [category, setCategory] = useState(state.categories[0]);
+  const [limits, setLimits] = useState<Allocation[]>([]);
+  const [alerts, setAlerts] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const seq = useRef(0);
+  const budgetURL = finance + '/budgets';
+  const params = { mode: state.mode };
   const load = useCallback(async () => {
-    const id = ++seq.current
-    setLoading(true)
+    const id = ++seq.current;
+    setLoading(true);
     try {
       const [budgets, rows] = await Promise.all([
         apiClient.get<{ summaries: Summary[] }>(finance + '/budgets', {
@@ -75,58 +78,58 @@ export default function MoneyScreen() {
         state.mode === 'manual'
           ? apiClient.get<Entry[]>(finance + '/entries')
           : Promise.resolve({ data: [] }),
-      ])
+      ]);
       if (id === seq.current) {
-        setSummaries(budgets.data.summaries)
-        setEntries(rows.data)
-        setError('')
+        setSummaries(budgets.data.summaries);
+        setEntries(rows.data);
+        setError('');
       }
     } catch {
       if (id === seq.current)
-        setError('Could not load your data. Pull down to retry.')
+        setError('Could not load your data. Pull down to retry.');
     } finally {
-      if (id === seq.current) setLoading(false)
+      if (id === seq.current) setLoading(false);
     }
-  }, [state.mode])
+  }, [state.mode]);
   useEffect(() => {
-    load()
+    load();
     return () => {
-      seq.current++
-    }
-  }, [load, state.revision, state.today])
+      seq.current++;
+    };
+  }, [load, state.revision, state.today]);
   function open(next: typeof form) {
-    show(next)
-    setName('')
-    setAmount('')
-    setStart(state.today)
-    setEnd('')
-    setCategory(state.categories[0])
-    setLimits([])
-    setAlerts(false)
-    setError('')
+    show(next);
+    setName('');
+    setAmount('');
+    setStart(state.today);
+    setEnd('');
+    setCategory(state.categories[0]);
+    setLimits([]);
+    setAlerts(false);
+    setError('');
   }
   async function change(task: () => Promise<unknown>) {
-    if (busy) return
-    setBusy(true)
+    if (busy) return;
+    setBusy(true);
     try {
-      await task()
-      open(null)
-      await refresh()
+      await task();
+      open(null);
+      await refresh();
     } catch {
       setError(
         'Could not save. Check dates, amounts and your connection, then try again.',
-      )
+      );
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
   }
   function save() {
     if (!name.trim() || !datePattern.test(start))
-      return setError('Enter a name and a date in YYYY-MM-DD format.')
+      return setError('Enter a name and a date in YYYY-MM-DD format.');
     if (form === 'budget') {
       const categories = amount
         ? limits.concat({ category, limit: Number(amount) })
-        : limits
+        : limits;
       if (
         (amount && !valid(amount)) ||
         !categories.length ||
@@ -134,9 +137,9 @@ export default function MoneyScreen() {
       )
         return setError(
           'Use a positive limit and a different category for each row.',
-        )
+        );
       if (!datePattern.test(end) || end < start)
-        return setError('Choose an end date on or after the start.')
+        return setError('Choose an end date on or after the start.');
       return change(() =>
         apiClient.post(
           budgetURL,
@@ -149,10 +152,12 @@ export default function MoneyScreen() {
           },
           { params },
         ),
-      )
+      );
     }
     if (!valid(amount) || start > state.today)
-      return setError('Enter a positive amount and a date no later than today.')
+      return setError(
+        'Enter a positive amount and a date no later than today.',
+      );
     return change(() =>
       apiClient.post(finance + '/transactions', {
         merchant: name,
@@ -161,11 +166,18 @@ export default function MoneyScreen() {
         type: form === 'income' ? 'credit' : 'debit',
         category: form === 'income' ? 'Income' : category,
       }),
-    )
+    );
   }
-  const text = { color: t.textPrimary }
-  const muted = { color: t.textSecondary }
-  const card = [s.card, { backgroundColor: t.bgCard, borderColor: t.border }]
+  const text = { color: t.textPrimary };
+  const muted = { color: t.textSecondary };
+  const card = [
+    s.card,
+    {
+      backgroundColor: t.bgGlass,
+      borderColor: t.border,
+      borderTopColor: t.cardBorderHighlight,
+    },
+  ];
   function button(label: string, action: () => void, primary = false) {
     return (
       <Pressable
@@ -175,7 +187,9 @@ export default function MoneyScreen() {
         style={({ pressed }) => [
           s.button,
           {
-            backgroundColor: primary ? t.gold : t.bgElevated,
+            flexGrow: 1,
+
+            backgroundColor: primary ? t.textPrimary : t.bgElevated,
             opacity: pressed || busy ? 0.65 : 1,
           },
         ]}
@@ -183,13 +197,13 @@ export default function MoneyScreen() {
         <Text
           style={[
             Font.labelL,
-            { color: primary ? t.textInverse : t.textPrimary },
+            { color: primary ? t.bg : t.textPrimary },
           ]}
         >
           {label}
         </Text>
       </Pressable>
-    )
+    );
   }
   function field(
     label: string,
@@ -213,19 +227,19 @@ export default function MoneyScreen() {
           ]}
         />
       </View>
-    )
+    );
   }
   function confirm(label: string, task: () => Promise<unknown>) {
-    Alert.alert('Delete ' + label + '?', 'This removes it from both devices.', [
-      { text: 'Cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => change(task) },
-    ])
+    toast('Remove this ' + label + ' on both devices?', 'Delete', () =>
+      change(task),
+    );
   }
   return (
     <SafeAreaView
       edges={['top', 'left', 'right']}
       style={{ flex: 1, backgroundColor: t.bg }}
     >
+      <AmbientLight />
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={s.page}
@@ -233,22 +247,30 @@ export default function MoneyScreen() {
           <RefreshControl
             refreshing={loading}
             onRefresh={() => {
-              refresh()
-              load()
+              refresh();
+              load();
             }}
           />
         }
       >
-        <Text style={[Font.displayL, text]}>Money</Text>
-        <View style={card}>
-          <Text style={[Font.displayS, { color: t.gold }]}>
-            {demo ? 'Demo mode' : 'Manual mode'}
+        <View style={{gap:8}}>
+          <Text style={[Font.labelM,{letterSpacing:1.4,color:t.gold}]}>{demo?'DEMO ACCOUNT':'MANUAL ACCOUNT'}</Text>
+          <Text style={[Font.displayL, text]}>Money</Text>
+        </View>
+        <View
+          style={[
+            s.card,
+            { backgroundColor: '#142940', borderColor: '#284866' },
+          ]}
+        >
+          <Text style={[Font.displayS, { color: '#FFDB94' }]}>
+            {demo ? 'Sample activity' : 'Your entries'}
           </Text>
-          <Text style={[Font.bodyM, muted]}>
+          <Text style={[Font.bodyM, { color: '#DFEAF7' }]}>
             {demo
-              ? 'Explore simulated activity, updated daily.'
+              ? 'Sample transactions refresh daily.'
               : 'Record your income and expenses.'}{' '}
-            Each mode has separate data. Switching changes both devices.
+            Switch modes on both devices. Each mode keeps its own data.
           </Text>
           {button(demo ? 'Switch to Manual' : 'Switch to Demo', () =>
             change(() =>
@@ -284,7 +306,7 @@ export default function MoneyScreen() {
             {form === 'budget' && field('End · YYYY-MM-DD', end, setEnd)}
             {limits.map(c => (
               <View key={c.category} style={s.row}>
-                <Text style={text}>
+                <Text style={[Font.bodyM, text]}>
                   {c.category} · {rupees(c.limit)}
                 </Text>
                 {button('Remove', () => setLimits(limits.filter(v => v !== c)))}
@@ -318,19 +340,19 @@ export default function MoneyScreen() {
                   )
                     return setError(
                       'Enter a positive limit for a new category.',
-                    )
-                  setLimits([...limits, { category, limit: Number(amount) }])
-                  setAmount('')
-                  setError('')
+                    );
+                  setLimits([...limits, { category, limit: Number(amount) }]);
+                  setAmount('');
+                  setError('');
                   setCategory(
                     state.categories.find(
                       v =>
                         v !== category && !limits.some(c => c.category === v),
                     ) || category,
-                  )
+                  );
                 })}
                 <View style={s.row}>
-                  <Text style={text}>Email reminders</Text>
+                  <Text style={[Font.bodyM, text]}>Email reminders</Text>
                   <Switch value={alerts} onValueChange={setAlerts} />
                 </View>
               </>
@@ -353,7 +375,13 @@ export default function MoneyScreen() {
           {!state.mailEnabled ? 'Email delivery is not configured yet.' : ''}
         </Text>
         {!summaries.length && !loading && (
-          <Text style={muted}>Set a category limit to start tracking.</Text>
+          <View style={card}>
+            <Text style={[Font.labelL, text]}>Your first budget</Text>
+            <Text style={[Font.bodyM, muted]}>
+              Choose a category, set a limit and pick an end date to track your
+              remaining balance.
+            </Text>
+          </View>
         )}
         {summaries.map(
           ({ budget: b, totalSpent, remaining, percentUsed, categories }) => (
@@ -374,8 +402,8 @@ export default function MoneyScreen() {
               <View
                 style={{
                   backgroundColor: t.border,
-                  height: 6,
-                  borderRadius: 3,
+                  height: 8,
+                  borderRadius: 4,
                 }}
               >
                 <View
@@ -387,16 +415,16 @@ export default function MoneyScreen() {
                   }}
                 />
               </View>
-              <Text style={muted}>
+              <Text style={[Font.caption, muted]}>
                 {rupees(totalSpent)} of {rupees(b.totalAmount)} spent
               </Text>
               {categories.map(c => (
-                <Text key={c.category} style={text}>
+                <Text key={c.category} style={[Font.bodyM, text]}>
                   {c.category} · {rupees(c.spent)} / {rupees(c.limit)}
                 </Text>
               ))}
               <View style={s.row}>
-                <Text style={text}>Email reminders</Text>
+                <Text style={[Font.bodyM, text]}>Email reminders</Text>
                 <Switch
                   disabled={busy}
                   value={b.emailAlerts}
@@ -426,7 +454,7 @@ export default function MoneyScreen() {
               {e.merchant} · {e.type === 'credit' ? '+' : '−'}
               {rupees(e.amount)}
             </Text>
-            <Text style={muted}>
+            <Text style={[Font.caption, muted]}>
               {e.date} · {e.category}
             </Text>
             {button('Delete entry', () =>
@@ -437,26 +465,27 @@ export default function MoneyScreen() {
           </View>
         ))}
       </ScrollView>
+      {notice}
     </SafeAreaView>
-  )
+  );
 }
 const s = StyleSheet.create({
-  page: { padding: 18, gap: 16, paddingBottom: 42 },
-  card: { padding: 18, gap: 12, borderRadius: 22, borderWidth: 1 },
-  group: { gap: 6 },
+  page: { padding: 16, gap: 16, paddingBottom: 40 },
+  card: { padding: 16, gap: 16, borderRadius: 24, borderWidth: 1 },
+  group: { gap: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   input: {
     borderRadius: 12,
     borderWidth: 1,
-    padding: 12,
-    fontSize: 16,
+    padding: 16,
+    fontSize: TypeSize.body,
     minHeight: 48,
   },
   button: {
-    minHeight: 46,
-    paddingHorizontal: 14,
+    minHeight: 48,
+    paddingHorizontal: 16,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
-})
+});

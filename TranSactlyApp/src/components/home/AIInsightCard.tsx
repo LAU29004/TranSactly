@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import React, { useRef, useMemo } from 'react';
 import {
   View,
@@ -35,7 +36,6 @@ const PERIOD_LABEL: Record<ComparisonPeriod, string> = {
 
 // ── Component ──────────────────────────────────────────────────────────────────
 const AIInsightCard: React.FC<AIInsightCardProps> = ({
-  icon,
   text,
   change,
   changePercent,
@@ -90,7 +90,7 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
         style={[
           s.card,
           {
-            backgroundColor: theme.bgCard,
+            backgroundColor: theme.bgGlass,
             borderColor: theme.border,
             transform: [{ scale }],
           },
@@ -104,10 +104,6 @@ const AIInsightCard: React.FC<AIInsightCardProps> = ({
         <View style={s.inner}>
           {/* ── Header row ── */}
           <View style={s.headerRow}>
-            {/* Icon box */}
-            <View style={[s.iconBox, { backgroundColor: p.accentBg, borderColor: p.border }]}>
-              <MaterialCommunityIcons name={icon} size={18} color={p.accent} />
-            </View>
 
             <View style={s.headerMeta}>
               {/* Type chip */}
@@ -218,9 +214,9 @@ const s = StyleSheet.create({
   typeChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    paddingVertical: 3,
-    paddingHorizontal: 7,
+    gap: 8,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
     borderRadius: Radius.xs,
     borderWidth: 1,
   },
@@ -231,26 +227,26 @@ const s = StyleSheet.create({
   },
   typeChipText: {
     ...Font.labelS,
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     letterSpacing: 1.1,
   },
   changeBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingVertical: 3,
-    paddingHorizontal: 7,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
     borderRadius: Radius.xs,
     borderWidth: 1,
   },
   changeText: {
     ...Font.numS,
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
   },
   body: {
     ...Font.bodyS,
-    lineHeight: 20,
+    lineHeight: 24,
     paddingTop: Space.sm,
     paddingBottom: Space.xs,
   },
@@ -259,11 +255,11 @@ const s = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     paddingBottom: Space.sm,
-    marginTop: 2,
+    marginTop: 4,
   },
   categoryText: {
     ...Font.labelS,
-    fontSize: 10.5,
+    fontSize: TypeSize.caption,
     letterSpacing: 0.4,
     textTransform: 'none',
   },
@@ -279,15 +275,15 @@ const s = StyleSheet.create({
   metaLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 8,
   },
   metaPeriod: {
     ...Font.bodyS,
-    fontSize: 11,
+    fontSize: TypeSize.caption,
   },
   metaChange: {
     ...Font.labelS,
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
   },
   badgeRow: {

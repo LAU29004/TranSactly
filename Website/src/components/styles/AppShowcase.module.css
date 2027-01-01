@@ -284,7 +284,7 @@
   .scGrid { grid-template-columns: 1fr; gap: 48px; }
   .showcase { padding: 80px 28px; }
   .showcase::after { left: 28px; right: 28px; }
-}.showcase {background:linear-gradient(#fbfaf6,#edf3fa 48%,#fbfaf6)}
+}.showcase {background:linear-gradient(var(--canvas),var(--surface) 48%,var(--canvas))}
 .showcase:before,.showcase:after,.scHeadlineAccent:after {display:none}
 .scGrid {perspective:1200px;min-height:62svh;grid-template-columns:repeat(2,minmax(0,1fr))}
 .scTitle {color:var(--ivory);font-size:clamp(32px,3.6vw,56px);letter-spacing:-.038em;font-weight:500}
@@ -314,12 +314,17 @@
 }
 
 .scFrame {
-  --navy: #fff;
-  --ink: #eef3f8;
+  --navy: var(--bg-card);
+  --ink: var(--bg-elevated);
   --amber: var(--champagne);
-  --amber3: #087457;
+  --amber3: var(--income-text,#076247);
 }
 .mockupShell {border:1px solid var(--line);box-shadow:0 22px 60px #2945621a}
 .dbBalanceCard {background:linear-gradient(115deg,#ffebb7,#f1bd67)}
 .dbBalanceLabel,.dbChange {color:#70430a !important}
-.dbNeg {color:#a12c42}
+.dbBalanceCard {--ivory:#142940;--subtle:#493419;--amber3:#064837}
+.dbNeg {color:#842137}
+.scSub {color:var(--subtle)}
+.scFrame .mockupUrl,.scFrame .dbTxDate,.scFrame .dbMeta,.scFrame .stLegendPct {font-size:11px}
+.scFrame .dbTxName,.scFrame .dbTxAmt,.scFrame .stLegendCat,.scFrame .stLegendAmt {font-size:12px}
+.dbBalanceRow {flex-wrap:wrap}

@@ -51,3 +51,44 @@ Each run writes Markdown, JSON and an atomic per-question checkpoint in
   explicit zero or recognised no-data answer. Assistant errors fail all applicable checks. End-to-end requires every applicable check.
 - The denominator is completed eligible cases. A limited or interrupted report
   is not a full benchmark.
+
+## Hybrid retrieval and security regression
+
+Run these from the repository root. The GitHub Actions workflow runs these
+and the offline checks above on relevant pull requests and main pushes.
+
+~~~powershell
+Push-Location backend
+python -B -m unittest discover -s tests
+Pop-Location
+python -B -m eval.assistant.hybrid
+~~~
+
+The hybrid suite uses two synthetic owners, each with Demo and Manual
+ledgers, two periods and twelve categories. It alternates the two response
+formats and checks the expected amount, merchant, count and empty results.
+The topic score counts correct single-result lookups. It does not measure
+general semantic recall. The backend tests exercise authenticated HTTP
+routes, cross-thread access, deleted evidence and unsupported claims.
+
+Search combines structured filters, literal matches and cosine similarity
+over local word and finance-topic counts. Only the top five rows are shown.
+Requests exceeding 5,000 candidates ask for a narrower period. No embedding
+service, background indexing, new database, or additional Render process
+is required. Vocabulary is limited to the topics in retrieval.py. Date
+follow-ups retrieve fresh records using the last scoped assistant filters.
+Legacy unthreaded chats remain available for reading.
+
+## Optional live Groq check
+
+In a fresh shell with a dedicated GROQ_EVAL_API_KEY in its environment, run
+
+~~~powershell
+python -B -m eval.assistant.live --confirm-synthetic --limit 5
+~~~
+
+This separate entry point sends synthetic prompts and tool outputs to Groq,
+consumes provider quota and prints aggregate scores. It accepts 1 to 50
+questions, with potentially multiple model calls per question. It never
+runs in CI. The offline checks do not establish live model accuracy.
+Keep the key out of source control and the Render environment.

@@ -1,6 +1,6 @@
 from app.services.finance_scope import mode
 from app.models.ai_chat import (
-    AIChatMessage,
+    AIChatMessage, ChatThreadEntry,
 )
 
 
@@ -31,8 +31,9 @@ def get_chat_history(
 ):
     return (
         db.query(
-            AIChatMessage
+            AIChatMessage, ChatThreadEntry
         )
+        .outerjoin(ChatThreadEntry, ChatThreadEntry.message_id == AIChatMessage.id)
         .filter(
             AIChatMessage.user_id
             == user_id

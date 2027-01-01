@@ -22,7 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{__html:"(function(){var t;try{t=localStorage.getItem('centfluence-theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})()"}}/></head>
       <body>
         <GoogleProvider>
           <LayoutWrapper>{children}</LayoutWrapper>

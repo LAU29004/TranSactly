@@ -1,3 +1,4 @@
+import { TypeSize } from '../theme/scale';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -44,12 +45,12 @@ const createStyles = (Colors: ThemeColors) =>
     title: {
       ...Font.displayM,
       color: Colors.textPrimary,
-      fontSize: 18,
+      fontSize: TypeSize.heading,
     },
     subtitle: {
       ...Font.labelS,
       color: Colors.textMuted,
-      marginTop: 2,
+      marginTop: 4,
     },
     action: {
       ...Font.labelS,

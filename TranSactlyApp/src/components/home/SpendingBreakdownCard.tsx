@@ -1,3 +1,6 @@
+import Svg, { Circle } from 'react-native-svg';
+import { Font } from '../../theme';
+import { TypeSize } from '../../theme/scale';
 import React, { useMemo } from 'react';
 import {
   View,
@@ -82,7 +85,7 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
   // ── Empty state ──────────────────────────────────────────────────────────────
   if (enriched.length === 0) {
     return (
-      <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+      <View style={[s.card, { backgroundColor: theme.bgGlass, borderColor: theme.border }]}>
         <View style={s.header}>
           <View style={s.titleRow}>
             <View style={[s.titleAccent, { backgroundColor: theme.gold }]} />
@@ -119,7 +122,7 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
 
   // ── Main render ──────────────────────────────────────────────────────────────
   return (
-    <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+    <View style={[s.card, { backgroundColor: theme.bgGlass, borderColor: theme.border }]}>
 
       {/* ── Header ── */}
       <View style={s.header}>
@@ -134,24 +137,26 @@ const SpendingBreakdownCard: React.FC<SpendingBreakdownCardProps> = ({
         />
       </View>
 
-      {/* ── Total summary pill ── */}
-      <View style={[s.totalPill, { backgroundColor: theme.bgInput, borderColor: theme.borderLight }]}>
-        <View style={s.totalLeft}>
-          <View style={[s.totalIconWrap, { backgroundColor: theme.goldMuted }]}>
-            <MaterialCommunityIcons
-              name="swap-horizontal-bold"
-              size={14}
-              color={theme.gold}
-            />
-          </View>
-          <View>
-            <Text style={[s.totalLabel, { color: theme.textMuted }]}>TOTAL SPEND</Text>
-            <Text style={[s.totalValue, { color: theme.textPrimary }]}>{formatCurrency(totalAmount)}</Text>
-          </View>
+      <View style={s.overview}>
+        <View style={{width:104,height:104,alignItems:'center',justifyContent:'center'}}>
+          <Svg width={104} height={104} style={StyleSheet.absoluteFill}>
+            <Circle cx={52} cy={52} r={42} stroke="#334B64" strokeWidth={14} fill="none"/>
+            {totalAmount>0 && enriched.map((cat,i)=>{
+              const length = 2*Math.PI*42
+              const share = cat.amount / totalAmount
+              const start = enriched.slice(0,i).reduce((n,v)=>n+v.amount,0)/totalAmount
+              return <Circle key={cat.name} cx={52} cy={52} r={42} fill="none" stroke={cat.color}
+                strokeWidth={14} rotation={-90+360*start} origin="52,52"
+                strokeDasharray={[length*share,length]}/>
+            })}
+          </Svg>
+          <Text style={[Font.displayM,{color:'#fff'}]}>{enriched.length}</Text>
+          <Text style={[Font.caption,{color:'#DCE6F4'}]}>categories</Text>
         </View>
-        <View style={s.totalRight}>
-          <Text style={[s.totalCatCount, { color: theme.gold }]}>{enriched.length}</Text>
-          <Text style={[s.totalCatLabel, { color: theme.textMuted }]}>categories</Text>
+        <View style={{flex:1,gap:8}}>
+          <Text style={[Font.caption,{color:'#CFDCEA'}]}>Total spending</Text>
+          <Text style={[Font.numM,{color:'#FFF'}]}>{formatCurrency(totalAmount)}</Text>
+          <Text style={[Font.caption,{color:'#FFDF9E'}]}>{enriched[0].name} leads</Text>
         </View>
       </View>
 
@@ -226,17 +231,18 @@ const GAP     = 8;
 const SPACER  = RANK_W + ICON_W + GAP * 2;
 
 const s = StyleSheet.create({
+  overview:{backgroundColor:'#142940',padding:16,borderRadius:24,flexDirection:'row',alignItems:'center',gap:16},
   card: {
     borderRadius:       20,
     borderWidth:        1,
-    padding:            20,
+    padding:            24,
     marginHorizontal:   16,
-    marginVertical:     10,
+    marginVertical:     8,
     shadowColor:        '#000',
     shadowOpacity:      0.06,
     shadowRadius:       20,
     shadowOffset:       { width: 0, height: 6 },
-    elevation:          5,
+    elevation: 0,
   },
 
   // ── Header ──
@@ -244,7 +250,7 @@ const s = StyleSheet.create({
     flexDirection:    'row',
     justifyContent:   'space-between',
     alignItems:       'center',
-    marginBottom:     18,
+    marginBottom:     16,
   },
   titleRow: {
     flexDirection: 'row',
@@ -257,7 +263,7 @@ const s = StyleSheet.create({
     borderRadius:      2,
   },
   headerTitle: {
-    fontSize:        11,
+    fontSize:        TypeSize.caption,
     fontWeight:      '700',
     letterSpacing:   2,
   },
@@ -269,14 +275,14 @@ const s = StyleSheet.create({
     justifyContent:    'space-between',
     borderRadius:      14,
     borderWidth:       1,
-    paddingHorizontal: 14,
-    paddingVertical:   12,
-    marginBottom:      20,
+    paddingHorizontal: 16,
+    paddingVertical:   16,
+    marginBottom:      24,
   },
   totalLeft: {
     flexDirection: 'row',
     alignItems:    'center',
-    gap:           10,
+    gap:           8,
   },
   totalIconWrap: {
     width:             34,
@@ -286,13 +292,13 @@ const s = StyleSheet.create({
     justifyContent:    'center',
   },
   totalLabel: {
-    fontSize:        9,
+    fontSize:        TypeSize.caption,
     fontWeight:      '700',
     letterSpacing:   1.5,
-    marginBottom:    2,
+    marginBottom:    4,
   },
   totalValue: {
-    fontSize:       17,
+    fontSize:       TypeSize.body,
     fontWeight:     '800',
     letterSpacing:  -0.5,
   },
@@ -300,12 +306,12 @@ const s = StyleSheet.create({
     alignItems: 'flex-end',
   },
   totalCatCount: {
-    fontSize:       22,
+    fontSize:       TypeSize.heading,
     fontWeight:     '900',
     letterSpacing:  -1,
   },
   totalCatLabel: {
-    fontSize:       10,
+    fontSize:       TypeSize.caption,
     fontWeight:     '600',
   },
 
@@ -314,7 +320,7 @@ const s = StyleSheet.create({
     gap: 0,
   },
   barItem: {
-    gap: 6,
+    gap: 8,
   },
 
   barMeta: {
@@ -323,7 +329,7 @@ const s = StyleSheet.create({
     gap:           GAP,
   },
   barRank: {
-    fontSize:       11,
+    fontSize:       TypeSize.caption,
     fontWeight:     '700',
     width:          RANK_W,
     textAlign:      'right',
@@ -337,25 +343,25 @@ const s = StyleSheet.create({
   },
   barName: {
     flex:           1,
-    fontSize:       13,
+    fontSize:       TypeSize.caption,
     fontWeight:     '600',
   },
   barRight: {
     flexDirection: 'row',
     alignItems:    'center',
-    gap:           6,
+    gap:           8,
   },
   barAmount: {
-    fontSize:       13,
+    fontSize:       TypeSize.caption,
     fontWeight:     '700',
   },
   percentBadge: {
-    paddingHorizontal: 6,
-    paddingVertical:   2,
+    paddingHorizontal: 8,
+    paddingVertical:   4,
     borderRadius:      6,
   },
   percentText: {
-    fontSize:       10,
+    fontSize:       TypeSize.caption,
     fontWeight:     '700',
   },
 
@@ -380,7 +386,7 @@ const s = StyleSheet.create({
 
   barDivider: {
     height:            1,
-    marginVertical:    10,
+    marginVertical:    8,
     marginLeft:        SPACER + GAP,
   },
 
@@ -414,19 +420,19 @@ const s = StyleSheet.create({
     borderRadius:      9999,
     alignItems:        'center',
     justifyContent:    'center',
-    marginBottom:      18,
+    marginBottom:      16,
     zIndex:            1,
   },
   emptyTitle: {
-    fontSize:       16,
+    fontSize:       TypeSize.body,
     fontWeight:     '700',
-    marginBottom:   6,
+    marginBottom:   8,
   },
   emptySubtitle: {
-    fontSize:       13,
+    fontSize:       TypeSize.caption,
     fontWeight:     '400',
     textAlign:      'center',
-    lineHeight:     20,
-    paddingHorizontal: 12,
+    lineHeight:     24,
+    paddingHorizontal: 16,
   },
 });

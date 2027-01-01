@@ -37,12 +37,12 @@ const INSIGHT_ACcent: Record<
     border: "rgba(255,209,102,0.25)",
   },
   savings: {
-    fg: "#087457",
+    fg: "var(--income-text,#076247)",
     bg: "rgba(110,231,160,0.10)",
     border: "rgba(110,231,160,0.25)",
   },
   anomaly: {
-    fg: "#a12c42",
+    fg: "var(--expense-text)",
     bg: "rgba(248,113,113,0.10)",
     border: "rgba(248,113,113,0.25)",
   },
@@ -825,7 +825,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
 
   const trendIcon = (dir: string) => {
     if (dir === "up")
-      return <span style={{ color: "#087457", fontSize: 11 }}>↑</span>;
+      return <span style={{ color: "var(--income-text,#076247)", fontSize: 11 }}>↑</span>;
     if (dir === "down")
       return (
         <span style={{ color: "var(--expense-text)", fontSize: 11 }}>↓</span>
@@ -837,7 +837,7 @@ function AIClassificationMonitor({ data }: { data: any }) {
 
   const trendColor = (dir: string) =>
     dir === "up"
-      ? "#087457"
+      ? "var(--income-text,#076247)"
       : dir === "down"
         ? "var(--expense-text)"
         : "rgba(212,175,55,0.35)";
@@ -1075,7 +1075,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
     },
     person_rule: {
       label: "Person Rule",
-      color: "#087457",
+      color: "var(--income-text,#076247)",
       bg: "rgba(110,231,160,0.12)",
     },
     credit_rule: {
@@ -1102,7 +1102,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
     };
 
   const confColor = (c: number) =>
-    c >= 90 ? "#087457" : c >= 60 ? "var(--champagne)" : "var(--expense-text)";
+    c >= 90 ? "var(--income-text,#076247)" : c >= 60 ? "var(--champagne)" : "var(--expense-text)";
   const confBarColor = (c: number) =>
     c >= 90
       ? "rgba(110,231,160,0.75)"
@@ -1206,7 +1206,7 @@ function MerchantIntelligenceTable({ data }: { data: any }) {
               value: `${avgConf}%`,
               color: confColor(avgConf),
             },
-            { label: "High ≥90", value: highConf, color: "#087457" },
+            { label: "High ≥90", value: highConf, color: "var(--income-text,#076247)" },
             {
               label: "Low <60",
               value: lowConf,

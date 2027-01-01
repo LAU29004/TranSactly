@@ -1,6 +1,7 @@
 from datetime import datetime , timezone
 
 from sqlalchemy import (
+    JSON,
     Integer,
     String,
     Text,
@@ -40,5 +41,12 @@ class AIChatMessage(Base):
 
     created_at = mapped_column(
         DateTime,
-        default=datetime.now(timezone.utc),
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
     )
+
+# Existing messages stay readable without altering the live message table.
+class ChatThreadEntry(Base):
+    __tablename__ = "chat_thread_entries"
+    message_id = mapped_column(ForeignKey("ai_chat_messages.id", ondelete="CASCADE"), primary_key=True)
+    thread_id = mapped_column(String(36), nullable=False, index=True)
+    insight = mapped_column(JSON, nullable=True)

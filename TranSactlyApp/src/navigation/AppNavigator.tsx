@@ -1,10 +1,11 @@
-import React, { useRef, useEffect } from 'react';
-import { View, StyleSheet, Animated, Easing } from 'react-native';
+import { TypeSize } from '../theme/scale';
+import React from 'react';
+import { View, Text, Pressable, StyleSheet, Keyboard } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TransactionProvider } from '../context/TransactionContext';
-import {LedgerProvider} from '../context/LedgerContext';
+import { LedgerProvider } from '../context/LedgerContext';
 import MoneyScreen from '../screens/MoneyScreen';
 import HomeScreen from '../screens/HomeScreen';
 import FilterScreen from '../screens/FilterScreen';
@@ -31,88 +32,114 @@ const Stack = createNativeStackNavigator();
 const tabs = {
   Home: { label: 'Home', icon: 'home-outline' },
   Filter: { label: 'Reports', icon: 'chart-box-outline' },
-  Money: {label:'Money',icon:'wallet-outline'},
+  Money: { label: 'Money', icon: 'wallet-outline' },
   Chat: { label: 'Assistant', icon: 'message-text-outline' },
   Profile: { label: 'Profile', icon: 'account-outline' },
 };
 
-function TabIcon({ focused, icon }: { focused: boolean; icon: string }) {
+function Dock({
+  state,
+  navigation,
+}: import('@react-navigation/bottom-tabs').BottomTabBarProps) {
   const { theme } = useTheme();
-  const progress = useRef(new Animated.Value(focused ? 1 : 0)).current;
-  useEffect(() => {
-    const motion = Animated.timing(progress, {
-      toValue: focused ? 1 : 0,
-      duration: 180,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    });
-    motion.start();
-    return () => motion.stop();
-  }, [focused, progress]);
+  const { bottom } = useSafeAreaInsets();
+  const [typing, setTyping] = React.useState(false);
+  React.useEffect(() => {
+    const open = Keyboard.addListener('keyboardDidShow', () => setTyping(true));
+    const close = Keyboard.addListener('keyboardDidHide', () =>
+      setTyping(false),
+    );
+    return () => {
+      open.remove();
+      close.remove();
+    };
+  }, []);
+  if (typing) return null;
   return (
-    <View style={styles.tab}>
-      <Animated.View
-        style={[
-          StyleSheet.absoluteFill,
-          {
-            borderRadius: 18,
-            backgroundColor: theme.accentMuted,
-            opacity: progress,
-            transform: [
-              {
-                scaleX: progress.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [0.65, 1],
-                }),
-              },
-            ],
-          },
-        ]}
-      />
-      <Icon
-        name={icon}
-        size={23}
-        color={focused ? theme.tabActive : theme.tabInactive}
-      />
+    <View
+      style={{
+        backgroundColor: theme.bg,
+        paddingBottom: bottom + 8,
+        paddingHorizontal: 8,
+        paddingTop: 8,
+      }}
+    >
+      <View style={styles.dock}>
+        {state.routes.map((route, index) => {
+          const active = state.index === index;
+          const item = tabs[route.name as RootTabName];
+          return (
+            <Pressable
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={item.label}
+              key={route.key}
+              style={({ pressed }) => [
+                styles.tab,
+                active && styles.selected,
+                pressed && { opacity: 0.7 },
+              ]}
+              onLongPress={() =>
+                navigation.emit({ type: 'tabLongPress', target: route.key })
+              }
+              onPress={() => {
+                const event = navigation.emit({
+                  type: 'tabPress',
+                  target: route.key,
+                  canPreventDefault: true,
+                });
+                if (!active && !event.defaultPrevented)
+                  navigation.navigate(route.name);
+              }}
+            >
+              <Icon
+                name={item.icon}
+                size={22}
+                color={active ? '#FFE1A4' : '#C1CCDA'}
+              />
+              <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.label,active && {color:'#FFE1A4',fontWeight:'700'}]}>
+                {route.name==='Chat'?'Chat':item.label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
+type RootTabName = keyof RootTabParamList;
 const styles = StyleSheet.create({
+  dock: {
+    backgroundColor: '#10243A',
+    borderRadius: 24,
+    padding: 4,
+    flexDirection: 'row',
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: 520,
+  },
   tab: {
-    width: 58,
-    height: 32,
+    flex: 1,
+    minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 4,
+    borderRadius: 20,
   },
-  label: { fontSize: 12, fontWeight: '600' },
+  selected: { backgroundColor: '#283E54' },
+  label: {
+    color: '#C1CCDA',
+    fontWeight: '500',
+    fontSize: TypeSize.caption,
+    flexShrink: 1,
+  },
 });
 
 function MainTabs() {
-  const { theme } = useTheme();
-  const insets = useSafeAreaInsets();
   return (
     <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarHideOnKeyboard: true,
-        tabBarStyle: {
-          height: 72 + insets.bottom,
-          paddingTop: 6,
-          paddingBottom: insets.bottom + 6,
-          backgroundColor: theme.tabBg,
-          borderTopColor: theme.borderLight,
-          elevation: 0,
-        },
-        tabBarLabelPosition: 'below-icon',
-        tabBarLabel: tabs[route.name].label,
-        tabBarLabelStyle: styles.label,
-        tabBarIconStyle: { width: 58, height: 32 },
-        tabBarActiveTintColor: theme.tabActive,
-        tabBarInactiveTintColor: theme.tabInactive,
-        tabBarIcon: ({ focused }) => (
-          <TabIcon focused={focused} icon={tabs[route.name].icon} />
-        ),
-      })}
+      tabBar={props => <Dock {...props} />}
+      screenOptions={{ headerShown: false }}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
       <Tab.Screen name="Filter" component={FilterScreen} />
@@ -126,7 +153,9 @@ function MainTabs() {
 // Financial state belongs to this authenticated stack entry only.
 const AccountTabs = () => (
   <TransactionProvider>
-    <LedgerProvider><MainTabs /></LedgerProvider>
+    <LedgerProvider>
+      <MainTabs />
+    </LedgerProvider>
   </TransactionProvider>
 );
 

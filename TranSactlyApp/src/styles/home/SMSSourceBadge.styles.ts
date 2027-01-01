@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -5,10 +6,10 @@ const styles = StyleSheet.create({
   smsBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
+    gap: 8,
     marginTop: Space.sm,
     paddingHorizontal: Space.sm + 2,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: Radius.full,
     backgroundColor: Colors.bgElevated,
     borderWidth: 1,
@@ -17,7 +18,7 @@ const styles = StyleSheet.create({
   },
   smsBadgeText: {
     ...Font.labelS,
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     color: Colors.textMuted,
     fontWeight: '600',
     letterSpacing: 0.5,

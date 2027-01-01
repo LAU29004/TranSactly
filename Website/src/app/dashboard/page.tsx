@@ -95,12 +95,12 @@ const INSIGHT_ACcent: Record<
     border: "rgba(255,209,102,0.25)",
   },
   savings: {
-    fg: "#087457",
+    fg: "var(--income-text,#087457)",
     bg: "rgba(110,231,160,0.10)",
     border: "rgba(110,231,160,0.25)",
   },
   anomaly: {
-    fg: "#a12c42",
+    fg: "var(--expense-text)",
     bg: "rgba(248,113,113,0.10)",
     border: "rgba(248,113,113,0.25)",
   },
@@ -423,7 +423,7 @@ function GoalCard({
               width: `${pct}%`,
               borderRadius: 6,
               background: complete
-                ? "linear-gradient(to right, #4CAF7D, #087457)"
+                ? "linear-gradient(to right, #4CAF7D, var(--income-text,#087457))"
                 : "linear-gradient(to right, #E09700, #D4AF37)",
               transition: "width 0.4s ease",
             }}
@@ -442,7 +442,7 @@ function GoalCard({
               fontFamily: "'Syne',sans-serif",
               fontSize: 13,
               fontWeight: 800,
-              color: complete ? "#087457" : "var(--champagne)",
+              color: complete ? "var(--income-text,#087457)" : "var(--champagne)",
               letterSpacing: "-0.01em",
             }}
           >
@@ -526,7 +526,7 @@ function GoalFormModal({
     >
       <div
         style={{
-          background: "#ffffff",
+          background: "var(--bg-card)",
           border: "2px solid rgba(212,175,55,0.3)",
           borderRadius: 18,
           padding: "28px 30px",
@@ -694,7 +694,7 @@ function GoalFormModal({
                 borderRadius: 5,
                 background:
                   pct >= 100
-                    ? "linear-gradient(to right,#4CAF7D,#087457)"
+                    ? "linear-gradient(to right,#4CAF7D,var(--income-text,#087457))"
                     : "linear-gradient(to right,#E09700,#D4AF37)",
                 transition: "width 0.3s ease",
               }}
@@ -787,7 +787,7 @@ function LoggedOut({ onBack }: { onBack: () => void }) {
         onClick={onBack}
         style={{
           marginTop: 8,
-          background: "#ffffff",
+          background: "var(--bg-card)",
           color: "var(--champagne)",
           fontFamily: "'Outfit',sans-serif",
           fontSize: 13,

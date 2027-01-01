@@ -260,6 +260,9 @@ export interface AIMessage {
 }
 
 export interface AIResponse {
+  source?: string;
+  matchCount?: number;
+  filters?: unknown;
   text: string
   insightType: string
   suggestions?: string[]

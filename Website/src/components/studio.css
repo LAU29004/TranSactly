@@ -1,6 +1,6 @@
 .studio {
   --amber: var(--champagne);
-  --panel: linear-gradient(140deg, #fff, #f9fbfe 78%);
+  --panel: linear-gradient(140deg, var(--bg-card), var(--surface) 78%);
   --stroke: 1px solid var(--line);
   --muted: var(--subtle);
   --ease: cubic-bezier(0.2, 0.72, 0.24, 1);
@@ -26,7 +26,7 @@
   cursor: not-allowed;
 }
 .studio :is(input, textarea, select):focus {
-  border-color: var(--champagne)80 !important;
+  border-color: var(--champagne) !important;
   box-shadow: 0 0 0 4px #edc47712;
 }
 .studio option {
@@ -41,7 +41,7 @@
   padding: clamp(108px, 10vw, 155px) var(--gutter) 80px;
   background: radial-gradient(
       ellipse 57% 640px at 80% 26%,
-      #f4e7cf,
+      var(--warm-wash),
       transparent
     ),
     var(--canvas);
@@ -132,7 +132,7 @@
 }
 .studio-page #cta svg {
   border-radius: 20px;
-  background: white;
+  background: var(--bg-card);
   padding: 14px;
   box-sizing: content-box;
   max-width: 80%;
@@ -154,7 +154,7 @@
 .studio[data-route='budgets'] :is(input, select) {
   width: 100%;
   min-width: 0;
-  background: #fff;
+  background: var(--bg-card);
   border: var(--stroke);
   border-radius: 12px;
   color: var(--ivory);
@@ -190,7 +190,7 @@
   color: var(--champagne);
 }
 .studio .recharts-default-tooltip {
-  background: #fff !important;
+  background: var(--bg-card) !important;
   border: var(--stroke) !important;
   border-radius: 12px;
 }

@@ -4,7 +4,7 @@ import {LedgerBar} from "@/components/Ledger";
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import styles from "../Dashboard.module.css";
-import Orbit from "@/components/Orbit";
+import chat from "./Chat.module.css";
 import Sidebar from "../../../components/Sidebar";
 import AIAssistantWidget from "../assistant/AIAssistantWidget";
 import { auth } from "@/utils/auth";
@@ -33,15 +33,9 @@ function AssistantContent() {
         }}
       />
 
-      <main className={styles["db-main"]} data-scroll>
-        <header className={styles.topbar}>
-          <div className={styles.pageTitle}>
-            <Orbit />
-            <div><h1>AI Assistant</h1><p>Ask about spending, savings or remaining budgets</p></div>
-          </div>
-        </header>
+      <main className={styles["db-main"]+" "+chat.main} data-scroll>
         <LedgerBar/>
-        <div className={styles.chat}>
+        <div className={chat.shell}>
           <AIAssistantWidget
             initialPrompt={initialPrompt}
             userName={user?.name ?? ""}
@@ -55,7 +49,7 @@ function AssistantContent() {
 // 2. Default export wrapper component adding the Next.js production boundary
 export default function AIAssistantPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 24, color: "var(--ivory)" }}>Loading assistant dashboard...</div>}>
+    <Suspense fallback={null}>
       <AssistantContent />
     </Suspense>
   );

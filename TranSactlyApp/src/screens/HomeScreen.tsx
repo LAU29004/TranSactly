@@ -1,3 +1,5 @@
+import { useNotice } from '../components/Notice';
+import AmbientLight from '../components/AmbientLight';
 import React, {
   useState,
   useEffect,
@@ -15,7 +17,6 @@ import {
   Animated,
   RefreshControl,
   TouchableOpacity,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
@@ -68,6 +69,7 @@ const getDateRange = (period: ComparisonPeriod) => {
 };
 
 const HomeScreen: React.FC = () => {
+  const {show, notice} = useNotice();
   const { theme } = useTheme();
   const navigation = useNavigation<any>();
   const {state,refresh} = useLedger();
@@ -183,10 +185,7 @@ const HomeScreen: React.FC = () => {
     } catch (e: any) {
       // Share.open rejects when the user simply closes the sheet
       if (e?.message?.includes('User did not share')) return;
-      Alert.alert(
-        'Export failed',
-        'We could not create your report. Check your connection and try again.',
-      );
+      show('Could not export the report. Check your connection.');
     }
   }, [comparisonPeriod]);
 
@@ -287,19 +286,19 @@ const HomeScreen: React.FC = () => {
     () => (
       <View>
         <HomeHeader
-          sourceLabel={state.mode==="demo"?"Demo · Simulated transactions":"Manual · Your own entries"}
+          sourceLabel={state.mode==="demo"?"Demo account":"Manual account"}
           dashboardStats={dashboardStats}
           homeData={homeData}
           heroFade={heroFade}
           heroSlide={heroSlide}
           onExportExcel={handleExportExcel}
+          onMoney={() => navigation.navigate("Money")}
           onReports={() => navigation.navigate('Filter')}
           onChat={() => navigation.navigate('Chat')}
           onProfile={() => navigation.navigate('Profile')}
           periodLabel={PERIOD_LABEL[comparisonPeriod]}
         />
 
-        <TouchableOpacity accessibilityRole="button" style={{padding:14,margin:16,borderRadius:16,backgroundColor:theme.accentMuted}} onPress={()=>navigation.navigate("Money")}><Text style={[Font.labelL,{textAlign:"center",color:theme.gold}]}>{state.mode==="demo"?"Switch mode or set a budget":"Add a transaction or set a budget"}</Text></TouchableOpacity>
         {hasError && (
           <TouchableOpacity
             onPress={handleRefresh}
@@ -389,7 +388,8 @@ const HomeScreen: React.FC = () => {
 
   if (showSpinner && !hasError) {
     return (
-      <SafeAreaView style={[styles.safe, { backgroundColor: theme.bg }]}>
+      <SafeAreaView edges={['top','left','right']} style={[styles.safe, { backgroundColor: theme.bg }]}>
+      <AmbientLight />
         <StatusBar barStyle={theme.statusBarStyle} backgroundColor={theme.bg} />
         <View style={styles.center}>
           <ActivityIndicator size="large" color={theme.accent} />
@@ -399,7 +399,8 @@ const HomeScreen: React.FC = () => {
   }
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: theme.bg }]}>
+    <SafeAreaView edges={['top','left','right']} style={[styles.safe, { backgroundColor: theme.bg }]}>
+      <AmbientLight />
       <StatusBar barStyle={theme.statusBarStyle} backgroundColor={theme.bg} />
       <FlatList
         data={homeData?.recentTransactions ?? []}
@@ -424,6 +425,7 @@ const HomeScreen: React.FC = () => {
         maxToRenderPerBatch={5}
         updateCellsBatchingPeriod={50}
       />
+      {notice}
     </SafeAreaView>
   );
 };

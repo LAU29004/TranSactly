@@ -1,4 +1,5 @@
 from app.services.assistant.untrusted_data import classification_messages
+from app.config.settings import settings
 from app.services.llm.groq_service import complete, live_enabled
 import logging
 
@@ -22,7 +23,7 @@ def classify_text_via_groq(text: str, contextual_options: list) -> str:
         task = ("Classify the transaction label. Return one category name only: "
                 + ", ".join(allowed) + ". Fallback: Others.")
         completion = complete(
-            model="llama-3.3-70b-versatile",
+            model=settings.GROQ_MODEL,
             messages=classification_messages(task, text),
             temperature=0.0,  # Forces deterministic matching
             max_tokens=15

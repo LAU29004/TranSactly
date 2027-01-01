@@ -1,3 +1,4 @@
+import AmbientLight from '../components/AmbientLight';
 import React from 'react';
 import {
   View,
@@ -65,6 +66,7 @@ const LoginScreen: React.FC = () => {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: theme.bg }]}>
+      <AmbientLight />
       <StatusBar barStyle={theme.statusBarStyle} backgroundColor={theme.bg} />
       <ScrollView contentContainerStyle={styles.container}>
         <View
@@ -86,16 +88,15 @@ const LoginScreen: React.FC = () => {
           cent<Text style={{ color: theme.gold }}>fluence</Text>
         </Text>
         <Text style={[styles.heading, { color: theme.textPrimary }]}>
-          Your money, at a glance
+          Welcome back
         </Text>
         <Text style={[styles.body, { color: theme.textSecondary }]}>
-          Track spending, see where your money goes and follow your savings over
-          time.
+          Use the same Google account on your phone and the web.
         </Text>
         <View
           style={[
             styles.card,
-            { backgroundColor: theme.bgCard, borderColor: theme.border },
+            { backgroundColor: theme.bgGlass, borderColor: theme.border, borderTopColor: theme.cardBorderHighlight },
           ]}
         >
           <TouchableOpacity
@@ -103,12 +104,12 @@ const LoginScreen: React.FC = () => {
             accessibilityLabel="Continue with Google"
             disabled={busy}
             onPress={signIn}
-            style={[styles.cta, { backgroundColor: theme.accent }]}
+            style={[styles.cta, { backgroundColor: theme.textPrimary }]}
           >
             {busy ? (
               <ActivityIndicator color={theme.textInverse} />
             ) : (
-              <Text style={[Font.displayS, { color: theme.textInverse }]}>
+              <Text style={[Font.labelL, { color: theme.bg }]}>
                 Continue with Google
               </Text>
             )}
@@ -151,24 +152,24 @@ const styles = StyleSheet.create({
   heading: {
     ...Font.displayXL,
     textAlign: 'center',
-    marginTop: 44,
+    marginTop: 32,
     maxWidth: 340,
   },
-  body: { ...Font.bodyL, textAlign: 'center', marginTop: 14, maxWidth: 320 },
+  body: { ...Font.bodyL, textAlign: 'center', marginTop: 16, maxWidth: 320 },
   card: {
     width: '100%',
     maxWidth: 420,
-    padding: 20,
+    padding: 24,
     borderWidth: 1,
-    borderRadius: 30,
-    marginTop: 44,
+    borderRadius: 24,
+    marginTop: 48,
   },
   cta: {
     minHeight: 56,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 28,
-    padding: 12,
+    padding: 16,
   },
   note: { ...Font.bodyS, textAlign: 'center', marginTop: 16 },
 });

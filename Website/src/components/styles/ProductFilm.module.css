@@ -13,8 +13,8 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse 36% 64% at var(--focus, 75%) 48%,
-    #ffedc2 0%,
-    #e4edf6 45%,
+    var(--halo) 0%,
+    var(--haze) 45%,
     transparent 98%
   );
 }
@@ -40,7 +40,7 @@
   .stage {
     height: min(100svh, 138vw);
     top: max(0px, 50svh - 69vw);
-    background: radial-gradient(ellipse closest-side, #f5deb1, #e6eef5, transparent);
+    background: radial-gradient(ellipse closest-side, var(--halo), var(--haze), transparent);
   }
   .stage:before {
     background-image: url('/centfluence-still-mobile.webp');

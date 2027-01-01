@@ -1,3 +1,4 @@
+import { TypeSize } from '../theme/scale';
 import React from 'react';
 import {
   TouchableOpacity,
@@ -97,7 +98,7 @@ const createStyles = (Colors: ThemeColors) =>
       opacity: 0.45,
     },
     text: {
-      fontSize: 14,
+      fontSize: TypeSize.body,
       fontWeight: '600',
       letterSpacing: 0.2,
     },

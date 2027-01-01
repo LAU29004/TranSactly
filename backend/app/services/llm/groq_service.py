@@ -1,6 +1,6 @@
 """Single fail-closed gateway for all application Groq requests."""
 from functools import lru_cache
-from groq import Groq, GroqError, APITimeoutError
+from groq import Groq, GroqError, APITimeoutError, RateLimitError
 from app.utils import telemetry
 
 from app.config.settings import (
@@ -19,11 +19,20 @@ def _client():
 def complete(**kwargs):
     if not live_enabled():
         raise GroqError("Live inference is disabled")
+    if kwargs.get("model") == "openai/gpt-oss-120b":
+        # GPT-OSS counts reasoning against the completion budget, even for a single label.
+        if kwargs.get("max_tokens", 768) < 128:
+            kwargs["max_tokens"] = 256
+            kwargs.setdefault("reasoning_effort", "low")
+        kwargs.setdefault("max_tokens", 768)
     with telemetry.inference() as usage:
         try:
             response = _client().chat.completions.create(**kwargs)
         except (APITimeoutError, TimeoutError):
             telemetry.error("MODEL_TIMEOUT")
+            raise
+        except RateLimitError:
+            telemetry.error("RATE_LIMITED")
             raise
         except Exception:
             telemetry.error("MODEL_UNAVAILABLE")

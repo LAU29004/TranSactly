@@ -1,5 +1,5 @@
 from functools import lru_cache
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings
 from typing import Optional
 import os
@@ -29,7 +29,16 @@ class Settings(BaseSettings):
     API_VERSION: str
     MODEL_NAME: str
     GROQ_ENABLED: bool = False
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+
+    @field_validator("GROQ_MODEL")
+    @classmethod
+    def migrate_retired_model(cls, value: str) -> str:
+        # Existing deployments may still have the old model pinned in Render.
+        if value.strip() in ("", "llama-3.3-70b-versatile"):
+            return "openai/gpt-oss-120b"
+        return value.strip()
+
     CONFIDENCE_THRESHOLD: float
     RATE_LIMIT: str
     ENVIRONMENT: str

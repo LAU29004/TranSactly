@@ -171,10 +171,10 @@
   background: var(--ink);
   border-radius: 3px;
   margin: 0 auto 56px;
-}.testimonialsSection {background:radial-gradient(ellipse closest-side,#f4e6cd,transparent)}
+}.testimonialsSection {background:radial-gradient(ellipse closest-side,var(--warm-wash),transparent)}
 .tDotField,.tHeadingAccent:after,.tSectionRule {display:none}
 .tGrid {columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.tCard {margin:0;border:1px solid var(--line);background:linear-gradient(145deg,#fff,#fcfdff);border-radius:22px;box-shadow:none;display:flex;flex-direction:column;padding:28px}
+.tCard {margin:0;border:1px solid var(--line);background:linear-gradient(145deg,var(--bg-card),var(--surface));border-radius:22px;box-shadow:none;display:flex;flex-direction:column;padding:28px}
 .tCard:hover {box-shadow:0 22px 40px #0004;transform:translateY(-6px)}
 .tQuoteTitle {color:var(--ivory);font-size:18px;letter-spacing:-.025em}
 .tQuoteMark {line-height:.8}

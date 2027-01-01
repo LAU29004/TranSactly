@@ -60,66 +60,7 @@ export default function Hero() {
           </div>
         </section>
       </ProductFilm>
-      <div className={styles.heroRight}>
-        <div className={styles.imgWrap}>
-          <div className={styles.chip}>
-            <span className={styles.chipDot} />
-            Bank-grade Security
-          </div>
-
-          <div className={styles.chip}>
-            <span
-              className={styles.chipDot}
-              style={{ background: "#FFD166" }}
-            />
-            Instant Sync
-          </div>
-
-          <div className={styles.chip}>
-            <span className={styles.chipDot} />
-            Payment sent · Rs 340
-          </div>
-        </div>
-      </div>
-
       {showQR && <DownloadDialog onClose={() => setShowQR(false)} />}
-
-      {/* TICKER */}
-      <div className={styles.ticker}>
-        <div className={styles.tickerTrack}>
-          {[
-            "AI-Powered Financial Insights",
-            "Demo and Manual modes",
-            "Smart Expense Categorization",
-            "Subscription Monitoring",
-            "Advanced Spending Analytics",
-            "Merchant Intelligence Engine",
-            "Personal Finance Dashboard",
-            "Income & Expense Trends",
-            "Exportable Financial Reports",
-            "Google Secure Authentication",
-            "Real-Time Money Insights",
-            "Privacy-First Security",
-            "AI-Powered Financial Insights",
-            "Demo and Manual modes",
-            "Smart Expense Categorization",
-            "Subscription Monitoring",
-            "Advanced Spending Analytics",
-            "Merchant Intelligence Engine",
-            "Personal Finance Dashboard",
-            "Income & Expense Trends",
-            "Exportable Financial Reports",
-            "Google Secure Authentication",
-            "Real-Time Money Insights",
-            "Privacy-First Security",
-          ].map((item, i) => (
-            <span key={i} className={styles.tickItem}>
-
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
     </>
   );
 }

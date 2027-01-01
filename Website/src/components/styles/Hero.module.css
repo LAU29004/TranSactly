@@ -1,23 +1,17 @@
 .hero {position:absolute;inset:0 0 auto;z-index:2;min-height:100svh;display:flex;align-items:center;padding:108px var(--gutter) 50px;pointer-events:none}
 .heroLeft {width:54%;pointer-events:auto}
-.badge,.chip {display:flex;align-items:center;gap:10px;color:var(--champagne);font-size:13px;letter-spacing:.025em}
+.badge {display:flex;align-items:center;gap:10px;color:var(--champagne);font-size:13px;letter-spacing:.025em}
 .badgePip {width:6px;height:6px;border-radius:50%;background:var(--champagne);box-shadow:0 0 10px #ffce7a66}
-.headline {margin:26px 0 22px;font-size:clamp(46px,min(6vw,10.5svh),88px);line-height:1.055;letter-spacing:-.046em;font-weight:550;color:var(--ivory)}
+.headline {margin:26px 0 22px;font-size:clamp(46px,min(6vw,10.5svh),88px);line-height:1.055;letter-spacing:-.046em;font-weight:600;color:var(--ivory)}
 .hlAccent {color:var(--champagne);background:linear-gradient(115deg,#754718,#a86f1d 64%,#85571b);background-clip:text;-webkit-text-fill-color:transparent}
-.subtext {max-width:450px;font-size:clamp(16px,1.2vw,18px);line-height:1.65;color:var(--subtle)}
+:global(html[data-theme=dark]) .hlAccent {background-image:linear-gradient(115deg,#f9da99,#e4ac55 64%,#ffdf9e)}
+.subtext {max-width:450px;font-size:clamp(16px,1.32vw,19px);line-height:1.65;color:var(--subtle)}
 .ctaRow {display:flex;align-items:center;gap:12px;margin:32px 0 42px;flex-wrap:wrap}
 .stats {display:grid;grid-template-columns:1fr 1.28fr 1fr;max-width:526px;gap:16px}
 .stats>div:not(:first-child,.statRule) {border-left:1px solid var(--line);padding-left:18px}
-.statRule,.chipDot {display:none}
-.statVal {font-weight:500;font-size:21px;letter-spacing:-.02em}
+.statRule {display:none}
+.statVal {font-weight:600;font-size:21px;letter-spacing:-.02em}
 .statLbl {font-size:13px;color:var(--subtle);margin-top:4px}
-.imgWrap {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 36px;padding:26px var(--gutter)}
-.chip {color:var(--subtle);letter-spacing:0}
-.ticker {display:flex;overflow:hidden;background:var(--surface);border-block:1px solid var(--line);padding:18px 0}
-.tickerTrack {display:flex;width:max-content;white-space:nowrap;animation:tickerScroll 60s linear infinite}
-.ticker:hover .tickerTrack {animation-play-state:paused}
-.tickItem {padding:0 28px;font-size:11px;font-weight:550;letter-spacing:.12em;text-transform:uppercase;color:var(--champagne);border-right:1px solid var(--line)}
-@keyframes tickerScroll {to {transform:translateX(-50%)}}
 @media(max-width:1080px){.ctaRow {gap:8px}.ctaRow :global(.action){padding-inline:14px}}
 @media(max-width:900px),(max-height:640px){
  .hero {position:relative;padding:96px var(--gutter) 0;min-height:auto;text-align:center;justify-content:center}
@@ -36,7 +30,6 @@
  .stats {gap:6px;grid-template-columns:1fr 1.4fr 1fr}
  .stats>div:not(:first-child,.statRule) {padding-left:6px}
  .statLbl {font-size:clamp(10px,3vw,12px)}
- .imgWrap {gap:10px 18px}
 }
 @media(prefers-reduced-motion:no-preference){
  .heroLeft>* {animation:arrive .72s var(--smooth) backwards}
@@ -46,4 +39,3 @@
  .stats {animation-delay:200ms}
  @keyframes arrive {from {opacity:0;transform:translateY(14px)}}
 }
-@media(prefers-reduced-motion:reduce){.ticker {overflow-x:auto}}

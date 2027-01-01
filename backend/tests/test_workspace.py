@@ -6,6 +6,24 @@ from app.services.finance import today
 
 
 class FinanceTest(AssistantFixture):
+    def test_shared_threads(self):
+        tid = "441712aa-eec9-4519-9e5b-3e57078cf404"
+        self.request("finance", 3)
+        history = lambda: self.request("chat-history", 3).json()["messages"]
+        self.request("chat-insights", 3, body=dict(query="Top merchants", thread_id=tid))
+        self.request("ai/chat", 3, body=dict(message="Savings rate", thread_id=tid))
+        self.assertEqual([m["thread_id"] for m in history()], [tid]*4)
+        self.assertTrue(history()[1]["insight"])
+        self.request("chat-threads/"+tid, 2, method="DELETE", status=204)
+        self.switch("manual")
+        self.assertEqual(history(), [])
+        self.request("chat-threads/"+tid, 3, method="DELETE", status=204)
+        self.switch("demo")
+        self.assertEqual(len(history()), 4)
+        self.request("ai/chat", 3, body=dict(message="Savings rate"))
+        self.request("chat-threads/"+tid, 3, method="DELETE", status=204)
+        self.assertEqual([m["thread_id"] for m in history()], ["legacy"]*2)
+
     def test_external_scheduler(self):
         from app.services.budget_mail import enabled
         with patch.multiple(settings, BUDGET_EMAIL_EXTERNAL=True, BUDGET_EMAIL_ENABLED=False):

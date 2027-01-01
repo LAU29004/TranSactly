@@ -87,13 +87,14 @@ import asyncio
 from app.routes.finance import router as finance_router
 from app.services.budget_mail import worker, enabled, configure_mail
 from app.models.finance import TABLES
+from app.models.ai_chat import ChatThreadEntry
 from app.db.session import SessionLocal
 
 
 @asynccontextmanager
 async def lifespan(app):
     with SessionLocal() as db:
-        Base.metadata.create_all(db.get_bind(), tables=TABLES)
+        Base.metadata.create_all(db.get_bind(), tables=[*TABLES, ChatThreadEntry.__table__])
     configure_mail()
     task = asyncio.create_task(worker()) if enabled() else None
     try:

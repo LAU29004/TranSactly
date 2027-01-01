@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -48,13 +49,14 @@ function formatFullDate(): string {
 }
 
 interface HomeHeaderProps {
-  sourceLabel?:string;
+  sourceLabel?: string;
   dashboardStats: DashboardStats;
   homeData?: any;
   heroFade: Animated.Value;
   heroSlide: Animated.Value;
   onReports: () => void;
   onChat: () => void;
+  onMoney?: () => void;
   onProfile: () => void;
   onExportExcel: () => void;
   /** e.g. "in the last month" */
@@ -70,6 +72,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
   onExportExcel,
   onReports,
   onChat,
+  onMoney,
   onProfile,
   periodLabel = 'in the last month',
 }) => {
@@ -108,12 +111,12 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
     : `Saving ${savingsRate.toFixed(0)}%, below your ${SAVINGS_TARGET}% goal`;
 
   const healthDot = !hasIncome
-    ? theme.heroTextMuted
+    ? '#D6E3F0'
     : savings < 0
-    ? theme.heroAlert
+    ? '#FFB2BB'
     : healthy
-    ? theme.heroSaved
-    : theme.heroWarn;
+    ? '#89E6C5'
+    : '#FFDA8A';
 
   const initial = (user?.name?.charAt(0) || 'U').toUpperCase();
   const firstName = user?.name?.split(' ')[0];
@@ -155,7 +158,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         <TouchableOpacity
           style={[
             s.iconButton,
-            { backgroundColor: theme.bgCard, borderColor: theme.border },
+            { backgroundColor: theme.bgGlass, borderColor: theme.border },
           ]}
           onPress={toggleTheme}
           activeOpacity={0.7}
@@ -173,7 +176,6 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         </TouchableOpacity>
       </View>
 
-      {/* Hero: the one bold element on the screen */}
       <Animated.View
         style={[
           s.hero,
@@ -183,7 +185,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         ]}
       >
         <LinearGradient
-          colors={[theme.heroGradStart, theme.heroGradEnd]}
+          colors={['#10243C', '#19334F', '#284963']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -197,16 +199,19 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
                   70 - i * 3
                 } T220 ${20 + i * 4}`}
                 fill="none"
-                stroke={theme.heroText}
-                strokeOpacity={0.12}
+                stroke={'#FFD798'}
+                strokeOpacity={0.14}
               />
             ))}
           </Svg>
         </View>
         <View style={s.titleRow}>
-          <Text style={[s.heroLabel, { color: theme.heroText }]}>
+          <View style={{flex:1,gap:4}}>
+            <Text style={[Font.labelM,{color:'#FFDB96',letterSpacing:0.6}]}>{sourceLabel}</Text>
+          <Text style={[s.heroLabel, { color: '#FFFFFF' }]}>
             Spent {periodLabel}
           </Text>
+          </View>
           <TouchableOpacity
             style={s.eye}
             accessibilityRole="button"
@@ -217,7 +222,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
           >
             <MaterialCommunityIcons
               name={hidden ? 'eye-off-outline' : 'eye-outline'}
-              color={theme.heroText}
+              color={'#FFFFFF'}
               size={21}
             />
           </TouchableOpacity>
@@ -225,33 +230,33 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         <Text
           adjustsFontSizeToFit
           numberOfLines={1}
-          style={[s.amountInt, { color: theme.heroText }]}
+          style={[s.amountInt, { color: '#FFFFFF' }]}
         >
           {hidden ? (
             '₹ ••••'
           ) : (
             <>
               ₹{intFormatted}
-              <Text style={[s.amountDec, { color: theme.heroTextMuted }]}>
+              <Text style={[s.amountDec, { color: '#D6E3F0' }]}>
                 .{decPart}
               </Text>
             </>
           )}
         </Text>
-        <View style={[s.healthPill, { backgroundColor: theme.heroPill }]}>
+        <View
+          style={[s.healthPill, { backgroundColor: 'rgba(255,255,255,0.10)' }]}
+        >
           <View style={[s.healthDot, { backgroundColor: healthDot }]} />
-          <Text style={[s.healthText, { color: theme.heroText }]}>
-            {healthText}
-          </Text>
+          <Text style={[s.healthText, { color: '#FFFFFF' }]}>{healthText}</Text>
         </View>
 
         {hasIncome && (
           <View style={s.barBlock}>
-            <View style={[s.track, { backgroundColor: theme.heroTrack }]}>
+            <View style={[s.track, { backgroundColor: '#39536C' }]}>
               <View
                 style={[
                   s.segment,
-                  { width: `${spentPct}%`, backgroundColor: theme.heroText },
+                  { width: `${spentPct}%`, backgroundColor: '#F4CD89' },
                 ]}
               />
               {savedPct > 0 && (
@@ -260,8 +265,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
                     s.segment,
                     {
                       width: `${savedPct}%`,
-                      marginLeft: 2,
-                      backgroundColor: theme.heroSaved,
+                      backgroundColor: '#89E6C5',
                     },
                   ]}
                 />
@@ -270,21 +274,19 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
 
             <View style={s.barLegend}>
               <View>
-                <Text style={[s.legendLabel, { color: theme.heroTextMuted }]}>
+                <Text style={[s.legendLabel, { color: '#D6E3F0' }]}>
                   Income
                 </Text>
-                <Text style={[s.legendValue, { color: theme.heroText }]}>
+                <Text style={[s.legendValue, { color: '#FFFFFF' }]}>
                   {hidden ? '••••' : formatCompactINR(income)}
                 </Text>
               </View>
               <View style={s.legendRight}>
-                <Text style={[s.legendLabel, { color: theme.heroTextMuted }]}>
-                  Saved
-                </Text>
+                <Text style={[s.legendLabel, { color: '#D6E3F0' }]}>Saved</Text>
                 <Text
                   style={[
                     s.legendValue,
-                    { color: savings < 0 ? theme.heroAlert : theme.heroSaved },
+                    { color: savings < 0 ? '#FFB2BB' : '#89E6C5' },
                   ]}
                 >
                   {hidden ? '••••' : formatCompactINR(savings)}
@@ -295,29 +297,34 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
         )}
       </Animated.View>
 
-      <View style={s.shortcuts}>
+      <View
+        style={[
+          s.shortcuts,
+          {
+            backgroundColor: theme.bgGlass,
+            borderColor: theme.cardBorderHighlight,
+          },
+        ]}
+      >
         {[
           {
             label: 'Reports',
-            icon: 'chart-timeline-variant',
             press: onReports,
-            bg: theme.infoMuted,
             color: theme.info,
           },
           {
             label: 'Ask AI',
-            icon: 'message-processing-outline',
             press: onChat,
-            bg: theme.accentMuted,
             color: theme.accent,
           },
           {
             label: 'Export',
-            icon: 'file-download-outline',
             press: onExportExcel,
-            bg: theme.creditBg,
             color: theme.credit,
           },
+          ...(onMoney
+            ? [{ label: 'Money', press: onMoney, color: theme.textPrimary }]
+            : []),
         ].map(item => (
           <TouchableOpacity
             key={item.label}
@@ -326,22 +333,28 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({
             onPress={item.press}
             style={s.shortcut}
           >
-            <View style={[s.circle, { backgroundColor: item.bg }]}>
+            <View style={[s.circle, { backgroundColor: theme.bgElevated }]}>
               <MaterialCommunityIcons
-                name={item.icon}
-                size={25}
+                name={
+                  (
+                    {
+                      Reports: 'chart-bar',
+                      'Ask AI': 'chat-outline',
+                      Export: 'tray-arrow-down',
+                      Money: 'wallet-outline',
+                    } as Record<string, string>
+                  )[item.label]
+                }
+                size={20}
                 color={item.color}
               />
             </View>
-            <Text style={[Font.labelL, { color: theme.textPrimary }]}>
+            <Text style={[Font.labelM, { color: theme.textPrimary }]}>
               {item.label}
             </Text>
           </TouchableOpacity>
         ))}
       </View>
-      <Text style={[s.source, { color: theme.textMuted }]}>
-        {sourceLabel}
-      </Text>
     </>
   );
 };
@@ -372,8 +385,8 @@ const s = StyleSheet.create({
     overflow: 'hidden',
   },
   avatarImg: { width: '100%', height: '100%' },
-  avatarInitial: { fontSize: 17, fontWeight: '700' },
-  greetingCol: { flex: 1, gap: 2 },
+  avatarInitial: { fontSize: TypeSize.body, fontWeight: '700' },
+  greetingCol: { flex: 1, gap: 4 },
   date: { ...Font.caption },
   greeting: { ...Font.displayM },
   iconButton: {
@@ -388,8 +401,10 @@ const s = StyleSheet.create({
 
   hero: {
     marginHorizontal: Space.lg,
-    borderRadius: Radius.xxl,
-    padding: Space.xxl,
+    borderRadius: 24,
+    padding: 24,
+    borderWidth: 1,
+    borderColor: '#36516B',
     overflow: 'hidden',
   },
 
@@ -398,24 +413,24 @@ const s = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: -10,
+    marginBottom: 8,
   },
   eye: {
-    width: 46,
-    height: 46,
+    width: 48,
+    height: 48,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: -10,
+    marginRight: -8,
   },
-  heroLabel: { ...Font.bodyM, flex: 1, fontWeight: '600' },
+  heroLabel: { ...Font.bodyM, fontWeight: '500' },
   amountInt: {
     ...Font.tabular,
-    fontSize: 42,
+    fontSize: TypeSize.display,
     fontWeight: '600',
     letterSpacing: -1.3,
-    marginBottom: 14,
+    marginBottom: 16,
   },
-  amountDec: { fontSize: 22, fontWeight: '500', ...Font.tabular },
+  amountDec: { fontSize: TypeSize.heading, fontWeight: '500', ...Font.tabular },
 
   healthPill: {
     flexDirection: 'row',
@@ -423,15 +438,15 @@ const s = StyleSheet.create({
     alignSelf: 'flex-start',
     gap: 8,
     borderRadius: Radius.full,
-    paddingHorizontal: 12,
-    paddingVertical: 7,
+    paddingHorizontal: 8,
+    paddingVertical: 8,
   },
   healthDot: { width: 7, height: 7, borderRadius: 3.5 },
   healthText: { ...Font.caption, flexShrink: 1 },
 
-  barBlock: { marginTop: Space.xxl },
+  barBlock: { marginTop: 16 },
   track: {
-    height: 8,
+    height: 6,
     borderRadius: 4,
     flexDirection: 'row',
     overflow: 'hidden',
@@ -444,20 +459,29 @@ const s = StyleSheet.create({
   },
   legendRight: { alignItems: 'flex-end' },
   legendLabel: { ...Font.caption },
-  legendValue: { ...Font.displayS, ...Font.tabular, marginTop: 2 },
+  legendValue: { ...Font.numS, marginTop: 4 },
 
   shortcuts: {
     flexDirection: 'row',
+    gap: 8,
     marginHorizontal: Space.lg,
-    marginTop: Space.xl,
+    marginTop: 8,
+    borderRadius: 24,
+    padding: 8,
+    borderWidth: 1,
   },
-  shortcut: { flex: 1, alignItems: 'center', gap: 8 },
+  shortcut: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 8,
+  },
   circle: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  source: { ...Font.caption, textAlign: 'center', marginTop: 14 },
 });

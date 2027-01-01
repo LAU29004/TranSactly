@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
   },
   periodBtnText: {
     ...Font.labelS,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     color: Colors.textSecondary,
     fontWeight: '600',
   },

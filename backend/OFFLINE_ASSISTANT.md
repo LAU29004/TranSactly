@@ -26,3 +26,15 @@ The offline evaluation runner uses scripted completions. Its test suite also
 checks the actual local assistant against the synthetic questions with HTTP
 and the Groq client blocked. Run from the repository root with
 `python -B -m unittest discover -s eval/assistant/tests`.
+
+## Automatic Groq rate-limit fallback
+
+When Groq returns HTTP 429 during a chat turn, the backend discards partial
+tool results and answers the same question locally using the current user
+and ledger. Both routes keep their usual verification and history handling.
+No other provider is called. The application's own request limits still apply.
+
+Each backend worker remembers only a retry deadline. It skips Groq for chat
+until the numeric Retry-After interval expires (up to one day, default 60
+seconds). The next eligible question then tries Groq again. A restart clears
+the timer. Look for GROQ_RATE_LIMIT in fallback telemetry.

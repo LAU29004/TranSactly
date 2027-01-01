@@ -67,7 +67,7 @@ const ghostBtn: React.CSSProperties = {
 };
 
 const barColor = (pct: number) =>
-  pct >= 100 ? "#a12c42" : pct >= 80 ? "#88581a" : "#087457";
+  pct >= 100 ? "var(--expense-text)" : pct >= 80 ? "#88581a" : "var(--income-text,#076247)";
 
 // ─── Create modal ────────────────────────────────────────────────────────────
 
@@ -429,7 +429,7 @@ function BudgetDetail({ id, onBack }: { id: string; onBack: () => void }) {
                       marginBottom: 8,
                       fontSize: 12,
                       fontWeight: 700,
-                      color: c.percentUsed >= 100 ? "#a12c42" : "var(--champagne)",
+                      color: c.percentUsed >= 100 ? "var(--expense-text)" : "var(--champagne)",
                     }}
                   >
                     {c.percentUsed >= 100
@@ -642,9 +642,9 @@ export default function BudgetsTab() {
                   textTransform: "uppercase",
                   color:
                     b.status === "exceeded"
-                      ? "#a12c42"
+                      ? "var(--expense-text)"
                       : b.status === "completed"
-                        ? "#087457"
+                        ? "var(--income-text,#076247)"
                         : "var(--champagne)",
                 }}
               >

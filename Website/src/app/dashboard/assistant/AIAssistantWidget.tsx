@@ -1,18 +1,23 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
-import styles from "../Dashboard.module.css";
+import { useCallback, useState, useRef, useEffect } from "react";
+import styles from "./Chat.module.css";
 import { aiService } from "@/services/aiService";
 import { chatHistoryService } from "@/services/chatHistoryService";
 import AssistantReply from "./AssistantReply";
 
 interface ChatMessage {
+  source?: string;
+  matchCount?: number;
+  filters?: unknown;
   id: string;
   role: "user" | "assistant";
   text: string;
   timestamp: string;
 }
 interface HistoryMessage {
+  insight?: Pick<ChatMessage, "source" | "matchCount" | "filters"> | null;
   id: number;
+  thread_id: string;
   role: "user" | "assistant";
   content: string;
   created_at: string;
@@ -21,13 +26,6 @@ interface HistoryMessage {
 function formatTime(d: Date) {
   return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
 }
-
-const WELCOME_MSG: ChatMessage = {
-  id: "welcome",
-  role: "assistant",
-  text: "Hi! I'm your AI Financial Assistant. Ask me about your spending, savings, subscriptions, merchants, or financial trends.",
-  timestamp: formatTime(new Date()),
-};
 
 interface AIAssistantWidgetProps {
   initialPrompt?: string;
@@ -38,76 +36,84 @@ export default function AIAssistantWidget({
   initialPrompt = "",
   userName,
 }: AIAssistantWidgetProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MSG]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState(initialPrompt);
   const [isThinking, setIsThinking] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const historyBtnRef = useRef<HTMLButtonElement>(null);
 
-  const userInitials = userName
-    ? userName
-        .trim()
-        .split(/\s+/)
-        .map((word) => word[0])
-        .join("")
-        .slice(0, 2)
-        .toUpperCase()
-    : "U";
-
-  // ── Close dropdown on outside click ─────────────────────────────────────
-  useEffect(() => {
-    if (!historyOpen) return;
-    const handleClick = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node) &&
-        historyBtnRef.current &&
-        !historyBtnRef.current.contains(e.target as Node)
-      ) {
-        setHistoryOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [historyOpen]);
-
-  // ── Load history from backend on mount ──────────────────────────────────
-  useEffect(() => {
-    async function loadHistory() {
-      try {
-        const data = await chatHistoryService.getHistory();
-
-        if (data?.messages?.length) {
-          setMessages(
-            data.messages.map((m: HistoryMessage) => ({
-              id: String(m.id),
-              role: m.role,
-              text: m.content,
-              timestamp: new Date(m.created_at).toLocaleTimeString(),
-            })),
-          );
-        }
-      } catch (err) {
-      }
+  const editor = useRef<HTMLTextAreaElement>(null);
+  const [ready, setReady] = useState(false);
+  const autoScroll = useRef(true);
+  const [copied,setCopied] = useState("");
+  async function copy(msg:ChatMessage) {
+    try {
+      await navigator.clipboard.writeText(msg.text);
+      setCopied(msg.id);
+      setTimeout(()=>setCopied(""),1600);
+    } catch {
+      setError("Copy unavailable. Select the reply to copy it.");
     }
+  }
 
-    loadHistory();
+  const [threads, setThreads] = useState<Map<string,ChatMessage[]>>(new Map());
+  const [error,setError] = useState("");
+  const active = useRef<string | null>(initialPrompt ? "" : null);
+  const sequence = useRef(0);
+  const busy = useRef(false);
+  const refresh = useCallback(async () => {
+    const request = ++sequence.current;
+    try {
+      const {messages: rows} = await chatHistoryService.getHistory();
+      if (request !== sequence.current) return;
+      const groups = new Map<string, ChatMessage[]>();
+      for (const row of rows as HistoryMessage[]) {
+        const id = row.thread_id || "legacy";
+        const group = groups.get(id) || [];
+        group.push({id:String(row.id), role:row.role, text:row.content,
+          source:row.insight?.source, matchCount:row.insight?.matchCount, filters:row.insight?.filters,
+          timestamp:formatTime(new Date(row.created_at))});
+        groups.delete(id);
+        groups.set(id, group);
+      }
+      setThreads(groups);
+      active.current ??= Array.from(groups.keys()).pop() || "";
+      const saved = groups.get(active.current) || [];
+      setMessages(prev => prev.length === saved.length && prev.every((m,i)=>m.id===saved[i].id) ? prev : saved);
+      setError("");
+    } catch {
+      if (request === sequence.current) setError("Couldn’t load saved chats.");
+    } finally {
+      if (request === sequence.current) setReady(true);
+    }
   }, []);
-
-  // ── Auto-scroll ──────────────────────────────────────────────────────────
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages, isThinking]);
+    const reload = () => { if (!busy.current) void refresh() };
+    reload();
+    window.addEventListener("focus",reload);
+    return () => { sequence.current++; window.removeEventListener("focus",reload) };
+  }, [refresh]);
+  useEffect(() => {
+    const node = scrollRef.current;
+    if (node && autoScroll.current) node.scrollTop = node.scrollHeight;
+  }, [messages,isThinking]);
 
   const handleAsk = async (textToSend?: string) => {
     const targetText = textToSend || input;
     const trimmed = targetText.trim();
-    if (!trimmed || isThinking) return;
+    if (!trimmed || busy.current) return;
 
+    autoScroll.current = true;
+    setReady(true);
+    busy.current = true;
+    sequence.current++;
+    setHistoryOpen(false);
+    if (active.current === "legacy") {
+      setMessages([]);
+      active.current = "";
+    }
+    active.current ||= crypto.randomUUID?.() ?? "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c =>
+      (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> (+c / 4)).toString(16));
     const userMsg: ChatMessage = {
       id: `u-${Date.now()}`,
       role: "user",
@@ -119,14 +125,16 @@ export default function AIAssistantWidget({
     setIsThinking(true);
 
     try {
-      const response = await aiService.ask(trimmed);
+      const response = await aiService.ask(trimmed, active.current);
       const assistantMsg: ChatMessage = {
         id: `a-${Date.now()}`,
         role: "assistant",
         text: response.text,
+        source: response.source, matchCount: response.matchCount, filters: response.filters,
         timestamp: formatTime(new Date()),
       };
       setMessages((prev) => [...prev, assistantMsg]);
+      void refresh();
     } catch {
       const assistantMsg: ChatMessage = {
         id: `a-${Date.now()}`,
@@ -136,338 +144,81 @@ export default function AIAssistantWidget({
       };
       setMessages((prev) => [...prev, assistantMsg]);
     } finally {
+      busy.current = false;
       setIsThinking(false);
     }
   };
 
-  const handleClearHistory = () => {
-    setMessages([WELCOME_MSG]);
+  function select(id: string) {
+    autoScroll.current = true;
+    setReady(true);
+    active.current = id;
+    editor.current?.focus();
+    setMessages(threads.get(id) || []);
+    setInput("");
     setHistoryOpen(false);
-  };
+  }
 
-  const handleNewChat = () => {
-    setMessages([WELCOME_MSG]);
-    setHistoryOpen(false);
-  };
+  useEffect(() => {
+    const el = editor.current;
+    if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + "px"; }
+  }, [input]);
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleAsk();
-    }
-  };
-
+  const empty = !messages.length;
+  const name = userName.trim().split(/\s+/)[0];
   return (
-    <div className={styles["chart-card"]} style={{ position: "relative" }}>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <div
-          className={styles["chart-title"]}
-          style={{
-            margin: 0,
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-          }}
-        >
-          AI Assistant
-        </div>
+    <section className={styles.room} aria-label="Financial assistant">
+      <header className={styles.toolbar}>
+        <h1>Assistant</h1>
+        <button disabled={isThinking} aria-expanded={historyOpen} onClick={()=>{
+          if (!historyOpen) void refresh();
+          setHistoryOpen(!historyOpen);
+        }}>History</button>
+        <button disabled={isThinking} onClick={()=>select("")}>New chat</button>
+      </header>
+      {historyOpen && <nav className={styles.history} aria-label="Saved chats" onKeyDown={e=>{if(e.key==="Escape") setHistoryOpen(false)}}>
+        {Array.from(threads).reverse().map(([id,thread])=>
+          <button key={id} aria-pressed={id===active.current} onClick={()=>select(id)}>
+            {id==="legacy" ? "Earlier chats" : thread[0].text}
+          </button>)}
+        {!threads.size && ready && <p>No saved chats yet</p>}
+      </nav>}
+      {error && <p role="status">{error} <button disabled={isThinking} onClick={refresh}>Retry</button></p>}
+      <div className={styles.feed} ref={scrollRef} role="log" aria-label="Conversation"
+        onScroll={e=>{const n=e.currentTarget; autoScroll.current=n.scrollHeight-n.scrollTop-n.clientHeight<80}}>
+        {empty && ready && <div className={styles.intro}>
+          <h2>What would you like to explore{name ? ", "+name : ""}?</h2>
+          <div>{["Where did I spend most this month?", "Show recent transactions", "How much did I save?", "Daily budget remaining"].map(q=>
+            <button key={q} onClick={()=>handleAsk(q)}>{q}</button>)}</div>
+        </div>}
+        {messages.map((msg,i)=>msg.role==="user" ?
+          <div key={msg.id} className={styles.question} title={msg.timestamp}>{msg.text}</div> :
+          <article key={msg.id} className={styles.answer}>
+            <AssistantReply text={msg.text} question={messages[i-1]?.text}/>
+            <footer>
+              <span>{msg.source || "Assistant"}{msg.matchCount!=null ? " ("+msg.matchCount+")" : ""} &middot; {msg.timestamp}</span>
+              <button onClick={()=>copy(msg)}>{copied===msg.id?"Copied":"Copy"}</button>
+              {!!msg.filters && i===messages.length-1 && <button onClick={()=>handleAsk("What about last month?")}>Last month</button>}
+            </footer>
+          </article>)}
+        {!empty && !isThinking && <details className={styles.prompts}>
+          <summary>More questions</summary>
+          {["Top spending category", "Top merchants", "Savings rate", "My subscriptions", "Find payments related to commuting"].map(q=>
+            <button key={q} onClick={e=>{e.currentTarget.closest("details")?.removeAttribute("open");void handleAsk(q)}}>{q}</button>)}
+        </details>}
+        {isThinking && <p className={styles.pending}>Checking your account&hellip;</p>}
       </div>
-
-      {/* Chat messages */}
-      <div
-        ref={scrollRef}
-        className={styles["ai-chat-scroll"]}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 12,
-          maxHeight: 420,
-          minHeight: 200,
-          overflowY: "auto",
-          padding: "4px 4px 4px 0",
-          marginBottom: 14,
-        }}
-      >
-        {messages.map((msg, index) => (
-          <div
-            key={msg.id}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: msg.role === "user" ? "flex-end" : "flex-start",
-              gap: 4,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                flexDirection: msg.role === "user" ? "row-reverse" : "row",
-              }}
-            >
-              <div
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: 6,
-                  flexShrink: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 10,
-                  fontWeight: 800,
-                  background:
-                    msg.role === "user" ? "rgba(212,175,55,0.18)" : "#D4AF37",
-                  color: msg.role === "user" ? "var(--champagne)" : "#0A0E17",
-                  border:
-                    msg.role === "user"
-                      ? "1.5px solid rgba(212,175,55,0.3)"
-                      : "none",
-                }}
-              >
-                {msg.role === "user" ? userInitials : "AI"}
-              </div>
-              <span
-                style={{
-                  fontSize: 10,
-                  color: "var(--amber)",
-                  fontFamily: "'Outfit',sans-serif",
-                }}
-              >
-                {msg.timestamp}
-              </span>
-            </div>
-            <div
-              style={{
-                maxWidth: "82%",
-                fontSize: 12.5,
-                lineHeight: 1.55,
-                padding: "9px 13px",
-                borderRadius: 10,
-                fontFamily: "'Outfit',sans-serif",
-                background:
-                  msg.role === "user"
-                    ? "rgba(212,175,55,0.14)"
-                    : "rgba(255,252,240,0.04)",
-                border:
-                  msg.role === "user"
-                    ? "1.5px solid rgba(212,175,55,0.28)"
-                    : "1.5px solid rgba(212,175,55,0.1)",
-                color:
-                  msg.role === "user" ? "var(--ivory)" : "var(--subtle)",
-                borderTopRightRadius: msg.role === "user" ? 3 : 10,
-                borderTopLeftRadius: msg.role === "assistant" ? 3 : 10,
-              }}
-            >
-              {msg.role === "assistant" ? (
-                <AssistantReply text={msg.text} question={messages[index - 1]?.text} />
-              ) : msg.text}
-            </div>
-          </div>
-        ))}
-
-        {isThinking && (
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 4,
-            }}
-          >
-            <div
-              style={{
-                width: 22,
-                height: 22,
-                borderRadius: 6,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 10,
-                fontWeight: 800,
-                background: "#D4AF37",
-                color: "#0A0E17",
-              }}
-            >
-              AI
-            </div>
-            <div
-              style={{
-                display: "flex",
-                gap: 4,
-                padding: "10px 14px",
-                borderRadius: 10,
-                background: "rgba(255,252,240,0.04)",
-                border: "1.5px solid rgba(212,175,55,0.1)",
-                borderTopLeftRadius: 3,
-              }}
-            >
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className={styles["ai-typing-dot"]}
-                  style={{ animationDelay: `${i * 0.15}s` }}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Input section */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-        <div
-          style={{
-            padding: "12px",
-            borderRadius: 12,
-            background: "rgba(255,252,240,0.03)",
-            border: "1px solid rgba(212,175,55,0.08)",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 10,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "var(--amber)",
-              marginBottom: 10,
-              fontWeight: 700,
-            }}
-          >
-            Suggested Questions
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              gap: 8,
-              overflowX: "auto",
-              paddingBottom: 4,
-              scrollbarWidth: "none",
-            }}
-          >
-            {[
-              "Top spending category",
-              "Top merchants",
-              "Savings rate",
-              "My subscriptions",
-            ].map((question) => (
-              <button
-                key={question}
-                onClick={() => handleAsk(question)}
-                style={{
-                  flexShrink: 0,
-                  background: "rgba(212,175,55,0.08)",
-                  border: "1px solid rgba(212,175,55,0.12)",
-                  borderRadius: 999,
-                  padding: "7px 12px",
-                  color: "var(--subtle)",
-                  fontSize: 11,
-                  fontFamily: "'Outfit',sans-serif",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  transition: "all .2s ease",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(212,175,55,0.14)";
-                  e.currentTarget.style.borderColor = "rgba(212,175,55,0.28)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(212,175,55,0.08)";
-                  e.currentTarget.style.borderColor = "rgba(212,175,55,0.12)";
-                }}
-              >
-                {question}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", gap: 8 }}>
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Ask about your spending, income, or savings…"
-            style={{
-              flex: 1,
-              background: "rgba(212,175,55,0.06)",
-              border: "1.5px solid rgba(212,175,55,0.22)",
-              borderRadius: 8,
-              color: "var(--ivory)",
-              fontSize: 12.5,
-              fontFamily: "'Outfit',sans-serif",
-              padding: "10px 14px",
-              outline: "none",
-            }}
-            onFocus={(e) => {
-              e.currentTarget.style.borderColor = "rgba(212,175,55,0.5)";
-            }}
-            onBlur={(e) => {
-              e.currentTarget.style.borderColor = "rgba(212,175,55,0.22)";
-            }}
-          />
-          <button
-            onClick={() => handleAsk()}
-            disabled={!input.trim() || isThinking}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              background:
-                !input.trim() || isThinking
-                  ? "rgba(212,175,55,0.15)"
-                  : "#D4AF37",
-              color:
-                !input.trim() || isThinking ? "var(--subtle)" : "#0A0E17",
-              border: "none",
-              borderRadius: 8,
-              padding: "0 18px",
-              fontSize: 12.5,
-              fontWeight: 700,
-              fontFamily: "'Outfit',sans-serif",
-              cursor: !input.trim() || isThinking ? "default" : "pointer",
-              boxShadow:
-                !input.trim() || isThinking ? "none" : "0 4px 18px #edc47721",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Ask
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <path
-                d="M2 8h12M9 3l5 5-5 5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Dropdown fade-in keyframe */}
-      <style>{`
-        @keyframes dropdownFadeIn {
-          from { opacity: 0; transform: translateY(-6px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-      `}</style>
-    </div>
+      <form className={styles.composer} onSubmit={e=>{e.preventDefault();void handleAsk()}}>
+        <textarea ref={editor} rows={1} aria-label="Message Assistant" placeholder="Ask about your finances" value={input}
+          maxLength={500} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{
+            if(e.key==="Enter" && !e.shiftKey && !e.nativeEvent.isComposing){e.preventDefault();void handleAsk()}
+          }}/>
+        <button disabled={!input.trim() || isThinking} aria-label="Send message">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 20V4m-7 7 7-7 7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </section>
   );
 }

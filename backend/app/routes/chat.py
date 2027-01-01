@@ -20,7 +20,7 @@ from app.services.chat.chat_history_service import (
 # ─── New Imports for Database Interaction ───
 from sqlalchemy.orm import Session
 from app.db.session import SessionLocal  # Or your app's standard get_db dependency
-from app.models.ai_chat import AIChatMessage
+from app.models.ai_chat import AIChatMessage, ChatThreadEntry
 from fastapi import Request
 from app.middleware.rate_limiter import limiter
 
@@ -47,7 +47,7 @@ def chat_insights(
         get_current_user
     ),
 ):
-    return answer(current_user, payload.query, mobile=True)
+    return answer(current_user, payload.query, thread_id=payload.thread_id, mobile=True)
 
 
 @router.get("/chat-history")
@@ -90,3 +90,22 @@ def delete_specific_chat_message(
         db.rollback()
         raise e
 
+
+
+@router.delete("/chat-threads/{thread_id}", status_code=204)
+@limiter.limit("20/minute")
+def delete_thread(request: Request, thread_id: str, current_user: User = Depends(get_current_user),
+                  db: Session = Depends(get_db)):
+    # Select under the authenticated ledger scope before deleting by primary key.
+    rows = db.query(AIChatMessage, ChatThreadEntry).outerjoin(
+        ChatThreadEntry, ChatThreadEntry.message_id == AIChatMessage.id
+    ).filter(AIChatMessage.user_id == current_user.id,
+             ChatThreadEntry.message_id.is_(None) if thread_id == "legacy"
+             else ChatThreadEntry.thread_id == thread_id).all()
+    for _, entry in rows:
+        if entry:
+            db.delete(entry)
+    db.flush()
+    for message, _ in rows:
+        db.delete(message)
+    db.commit()

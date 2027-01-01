@@ -1,3 +1,6 @@
+import { useNotice } from '../components/Notice';
+import AmbientLight from '../components/AmbientLight';
+import { TypeSize } from '../theme/scale';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -6,7 +9,6 @@ import {
   StatusBar,
   ScrollView,
   TouchableOpacity,
-  Alert,
   Image,
   ActivityIndicator,
   Modal,
@@ -63,6 +65,7 @@ const MenuCard: React.FC<MenuCardProps> = ({
 const ProfileScreen: React.FC = () => {
   const [user, setUser] = useState<any>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const {show, notice} = useNotice();
   const { theme, isDark, mode, setMode } = useTheme();
 
   const navigation = useNavigation<any>();
@@ -75,31 +78,16 @@ const ProfileScreen: React.FC = () => {
     loadUser();
   }, []);
 
-  const handleLogout = () =>
-    Alert.alert(
-      'Logout',
-      'Are you sure you want to securely end your session?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Logout',
-          style: 'destructive',
-          onPress: async () => {
-            setIsLoggingOut(true);
-            try {
-              await logout();
-              navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
-            } catch (e) {
-              setIsLoggingOut(false);
-              Alert.alert(
-                'Error',
-                'Something went wrong while logging out. Please try again.',
-              );
-            }
-          },
-        },
-      ],
-    );
+  const handleLogout = () => show('Sign out of this device?', 'Sign out', async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      navigation.reset({ index: 0, routes: [{ name: 'Login' }] });
+    } catch {
+      setIsLoggingOut(false);
+      show('Could not sign out. Try again.');
+    }
+  });
 
   const initial = (user?.name?.charAt(0) || 'U').toUpperCase();
 
@@ -110,7 +98,8 @@ const ProfileScreen: React.FC = () => {
   ];
 
   return (
-    <SafeAreaView style={[s.safe, { backgroundColor: theme.bg }]}>
+    <SafeAreaView edges={['top','left','right']} style={[s.safe, { backgroundColor: theme.bg }]}>
+      <AmbientLight />
       <StatusBar barStyle={theme.statusBarStyle} backgroundColor={theme.bg} />
 
       <ScrollView
@@ -122,15 +111,15 @@ const ProfileScreen: React.FC = () => {
           <Text style={[Font.displayL, { color: theme.textPrimary }]}>
             Profile
           </Text>
-          <Text style={[Font.displayS, { color: theme.gold }]}>
-            centfluence
+          <Text style={[Font.labelM, { color: theme.gold, letterSpacing:1.4 }]}>
+            CENTFLUENCE
           </Text>
         </View>
 
         <View
           style={[
             s.profileHero,
-            { backgroundColor: theme.bgCard, borderColor: theme.border },
+            { backgroundColor: theme.bgGlass, borderColor: theme.border, borderTopColor: theme.cardBorderHighlight },
           ]}
         >
           <View style={s.heroContent}>
@@ -190,7 +179,7 @@ const ProfileScreen: React.FC = () => {
         <View
           style={[
             s.themeCard,
-            { backgroundColor: theme.bgCard, borderColor: theme.border },
+            { backgroundColor: theme.bgGlass, borderColor: theme.border },
           ]}
         >
           <View style={s.themeSelectorRow}>
@@ -242,7 +231,7 @@ const ProfileScreen: React.FC = () => {
         <View
           style={[
             s.listCard,
-            { backgroundColor: theme.bgCard, borderColor: theme.border },
+            { backgroundColor: theme.bgGlass, borderColor: theme.border },
           ]}
         >
           <MenuCard
@@ -314,6 +303,7 @@ const ProfileScreen: React.FC = () => {
           </View>
         </View>
       </Modal>
+      {notice}
     </SafeAreaView>
   );
 };
@@ -325,8 +315,8 @@ const s = StyleSheet.create({
     flex: 1,
   },
   scroll: {
-    paddingHorizontal: Space.xl,
-    paddingBottom: 48,
+    paddingHorizontal: Space.lg,
+    paddingBottom: 24,
   },
   topBar: {
     flexDirection: 'row',
@@ -338,7 +328,6 @@ const s = StyleSheet.create({
     borderRadius: Radius.xl,
     padding: Space.xl,
     borderWidth: 1,
-    ...Shadow.sm,
     marginBottom: Space.xl,
   },
   heroContent: {
@@ -352,7 +341,7 @@ const s = StyleSheet.create({
     height: 68,
     borderRadius: 34,
     borderWidth: 2,
-    padding: 2,
+    padding: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -369,7 +358,7 @@ const s = StyleSheet.create({
     height: '100%',
   },
   avatarInitials: {
-    fontSize: 24,
+    fontSize: TypeSize.heading,
     fontWeight: '800',
   },
   verifiedBadge: {
@@ -405,13 +394,13 @@ const s = StyleSheet.create({
     gap: Space.xs,
     alignSelf: 'flex-start',
     paddingHorizontal: Space.sm,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: Radius.sm,
     borderWidth: 1,
     marginTop: Space.xs,
   },
   tierText: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
@@ -427,7 +416,6 @@ const s = StyleSheet.create({
     padding: Space.sm,
     borderWidth: 1,
     marginBottom: Space.xl,
-    ...Shadow.xs,
   },
   themeSelectorRow: {
     flexDirection: 'row',
@@ -454,7 +442,6 @@ const s = StyleSheet.create({
     borderWidth: 1,
     overflow: 'hidden',
     marginBottom: Space.xl,
-    ...Shadow.xs,
   },
   menuRow: {
     flexDirection: 'row',
@@ -472,7 +459,7 @@ const s = StyleSheet.create({
   },
   menuContent: {
     flex: 1,
-    gap: 2,
+    gap: 4,
   },
   menuTitle: {
     ...Font.bodyL,

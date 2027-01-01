@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet, Dimensions } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -28,12 +29,12 @@ const styles = StyleSheet.create({
   },
   insightConfPill: {
     paddingHorizontal: Space.sm,
-    paddingVertical: 2,
+    paddingVertical: 4,
     borderRadius: Radius.full,
     borderWidth: 1,
   },
   insightConfText: {
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
@@ -44,7 +45,7 @@ const styles = StyleSheet.create({
   },
   insightCategory: {
     ...Font.labelS,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
   },
   insightMetaRow: {
@@ -55,12 +56,12 @@ const styles = StyleSheet.create({
   },
   insightMeta: {
     ...Font.labelS,
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     color: Colors.textMuted,
   },
   insightCta: {
     ...Font.labelS,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     letterSpacing: 0.5,
     color: Colors.gold,
   },

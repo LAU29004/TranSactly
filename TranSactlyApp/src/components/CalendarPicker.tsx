@@ -1,3 +1,4 @@
+import { TypeSize } from '../theme/scale';
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Modal } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
@@ -195,7 +196,7 @@ const createStyles = (Colors: ThemeColors) =>
     triggerValue: {
       ...Font.labelL,
       color: Colors.textPrimary,
-      fontSize: 15,
+      fontSize: TypeSize.body,
     },
     calIcon: {
       width: 34,
@@ -206,7 +207,7 @@ const createStyles = (Colors: ThemeColors) =>
       justifyContent: 'center',
     },
     calIconText: {
-      fontSize: 16,
+      fontSize: TypeSize.body,
       color: Colors.textSecondary,
     },
     overlay: {
@@ -240,13 +241,13 @@ const createStyles = (Colors: ThemeColors) =>
       justifyContent: 'center',
     },
     navIcon: {
-      fontSize: 20,
+      fontSize: TypeSize.heading,
       color: Colors.textPrimary,
-      lineHeight: 22,
+      lineHeight: 24,
     },
     monthYear: {
       ...Font.displayM,
-      fontSize: 16,
+      fontSize: TypeSize.body,
       color: Colors.textPrimary,
     },
     dayRow: {
@@ -272,7 +273,7 @@ const createStyles = (Colors: ThemeColors) =>
       borderRadius: Radius.sm,
       alignItems: 'center',
       justifyContent: 'center',
-      marginVertical: 2,
+      marginVertical: 4,
     },
     cellSelected: {
       backgroundColor: Colors.gold,
@@ -283,7 +284,7 @@ const createStyles = (Colors: ThemeColors) =>
     cellText: {
       ...Font.bodyM,
       color: Colors.textPrimary,
-      fontSize: 13,
+      fontSize: TypeSize.caption,
     },
     cellTextSelected: {
       color: Colors.textInverse,

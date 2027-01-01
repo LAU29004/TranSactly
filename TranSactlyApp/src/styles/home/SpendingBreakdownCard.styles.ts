@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -62,17 +63,17 @@ const styles = StyleSheet.create({
   legendCategoryName: {
     ...Font.bodyS,
     color: Colors.textPrimary,
-    fontSize: 13,
+    fontSize: TypeSize.caption,
   },
   legendAmount: {
     ...Font.labelS,
     color: Colors.textSecondary,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
   },
   legendPercentBox: {
     paddingHorizontal: Space.sm,
-    paddingVertical: 2,
+    paddingVertical: 4,
     borderRadius: Radius.xs,
     backgroundColor: Colors.bgElevated,
     borderWidth: 1,
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
   },
   legendPercent: {
     ...Font.labelS,
-    fontSize: 10,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
     color: Colors.gold,
   },
@@ -99,13 +100,13 @@ const styles = StyleSheet.create({
   totalAmountLabel: {
     ...Font.labelS,
     color: Colors.textMuted,
-    fontSize: 10,
-    marginBottom: 2,
+    fontSize: TypeSize.caption,
+    marginBottom: 4,
   },
   totalAmountValue: {
     ...Font.displayM,
     color: Colors.textPrimary,
-    fontSize: 24,
+    fontSize: TypeSize.heading,
     fontWeight: '700',
     letterSpacing: -0.5,
   },
@@ -133,24 +134,24 @@ const styles = StyleSheet.create({
   categoryDetailName: {
     ...Font.bodyS,
     color: Colors.textPrimary,
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '500',
   },
   categoryDetailRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    marginTop: 2,
+    marginTop: 4,
   },
   categoryDetailAmount: {
     ...Font.labelS,
     color: Colors.textSecondary,
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     fontWeight: '600',
   },
   categoryDetailPercentBadge: {
     paddingHorizontal: Space.xs,
-    paddingVertical: 1,
+    paddingVertical: 4,
     borderRadius: Radius.xs,
     backgroundColor: Colors.goldMuted,
     borderWidth: 1,
@@ -158,7 +159,7 @@ const styles = StyleSheet.create({
   },
   categoryDetailPercent: {
     ...Font.labelS,
-    fontSize: 9,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     color: Colors.gold,
   },

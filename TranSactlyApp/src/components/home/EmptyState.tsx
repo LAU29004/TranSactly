@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -54,14 +55,14 @@ const styles = StyleSheet.create({
   },
   title: {
     ...Font.displayS,
-    fontSize: 20,
+    fontSize: TypeSize.heading,
     fontWeight: '700',
     textAlign: 'center',
   },
   desc: {
     ...Font.bodyM,
     textAlign: 'center',
-    lineHeight: 22,
+    lineHeight: 24,
     maxWidth: 290,
   },
   btn: {
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
   },
   btnText: {
     ...Font.labelM,
-    fontSize: 11,
+    fontSize: TypeSize.caption,
     letterSpacing: 1.2,
   },
 });

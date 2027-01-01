@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -101,7 +102,7 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
   // ── Empty state ──────────────────────────────────────────────────────────
   if (data.length === 0) {
     return (
-      <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+      <View style={[s.card, { backgroundColor: theme.bgGlass, borderColor: theme.border }]}>
         <View style={s.header}>
           <View style={s.titleRow}>
             <View style={s.titleAccent} />
@@ -132,7 +133,7 @@ const EarningVsSpendingCard: React.FC<EarningVsSpendingCardProps> = ({ data }) =
 
   // ── Main render ──────────────────────────────────────────────────────────
   return (
-    <View style={[s.card, { backgroundColor: theme.bgCard, borderColor: theme.border }]}>
+    <View style={[s.card, { backgroundColor: theme.bgGlass, borderColor: theme.border }]}>
 
       {/* ── Header ── */}
       <View style={s.header}>
@@ -302,14 +303,14 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     borderRadius:    20,
     borderWidth:     1,
     borderColor:     C.border,
-    padding:         20,
+    padding:         24,
     marginHorizontal: 16,
-    marginVertical:  10,
+    marginVertical:  8,
     shadowColor:     C.gold,
     shadowOpacity:   0.06,
     shadowRadius:    20,
     shadowOffset:    { width: 0, height: 6 },
-    elevation:       5,
+    elevation: 0,
   },
 
   // ── Header ──
@@ -317,7 +318,7 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     flexDirection:  'row',
     justifyContent: 'space-between',
     alignItems:     'center',
-    marginBottom:   18,
+    marginBottom:   16,
   },
   titleRow: {
     flexDirection: 'row',
@@ -332,7 +333,7 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
   },
   headerTitle: {
     color:         C.gold,
-    fontSize:      11,
+    fontSize:      TypeSize.caption,
     fontWeight:    '700',
     letterSpacing: 2,
   },
@@ -343,7 +344,7 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     alignItems:     'center',
     justifyContent: 'space-between',
     gap:            8,
-    marginBottom:   12,
+    marginBottom:   16,
   },
   summaryPill: {
     flex:            1,
@@ -353,8 +354,8 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     backgroundColor: C.bgElevated,
     borderWidth:     1,
     borderRadius:    14,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
   },
   pillDot: {
     width:        8,
@@ -363,13 +364,13 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
   },
   pillLabel: {
     color:         C.textMuted,
-    fontSize:      9,
+    fontSize:      TypeSize.caption,
     fontWeight:    '700',
     letterSpacing: 1.5,
-    marginBottom:  2,
+    marginBottom:  4,
   },
   pillValue: {
-    fontSize:   15,
+    fontSize:   TypeSize.body,
     fontWeight: '800',
   },
 
@@ -378,19 +379,19 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     alignItems:      'center',
     justifyContent:  'center',
     paddingVertical: 8,
-    paddingHorizontal: 10,
+    paddingHorizontal: 8,
     borderRadius:    14,
     borderWidth:     1,
-    gap:             2,
+    gap:             4,
   },
   savingsRateLabel: {
     color:         C.textMuted,
-    fontSize:      8,
+    fontSize:      TypeSize.caption,
     fontWeight:    '700',
     letterSpacing: 1.5,
   },
   savingsRateValue: {
-    fontSize:   16,
+    fontSize:   TypeSize.body,
     fontWeight: '900',
   },
 
@@ -401,17 +402,17 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     justifyContent:  'space-between',
     borderRadius:    12,
     borderWidth:     1,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    marginBottom:    14,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    marginBottom:    16,
   },
   netLabel: {
     color:      C.textSecondary,
-    fontSize:   12,
+    fontSize:   TypeSize.caption,
     fontWeight: '500',
   },
   netValue: {
-    fontSize:   14,
+    fontSize:   TypeSize.body,
     fontWeight: '800',
     letterSpacing: -0.3,
   },
@@ -425,12 +426,12 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     borderWidth:     1,
     borderRadius:    12,
     paddingVertical: 8,
-    paddingHorizontal: 12,
-    marginBottom:    12,
+    paddingHorizontal: 16,
+    marginBottom:    16,
   },
   tooltipPlaceholder: {
     height:       36,
-    marginBottom: 12,
+    marginBottom: 16,
   },
   tooltipDot: {
     width:        8,
@@ -439,12 +440,12 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
   },
   tooltipLabel: {
     color:      C.textSecondary,
-    fontSize:   12,
+    fontSize:   TypeSize.caption,
     fontWeight: '600',
     flex:       1,
   },
   tooltipValue: {
-    fontSize:   14,
+    fontSize:   TypeSize.body,
     fontWeight: '800',
   },
 
@@ -452,11 +453,11 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
   chartWrapper: {
     alignItems:   'center',
     marginLeft:   -8,
-    marginBottom: 12,
+    marginBottom: 16,
   },
   axisText: {
     color:      C.textMuted,
-    fontSize:   9,
+    fontSize:   TypeSize.caption,
     fontWeight: '600',
   },
 
@@ -468,12 +469,12 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     gap:             16,
     borderTopWidth:  1,
     borderTopColor:  C.border,
-    paddingTop:      14,
+    paddingTop:      16,
   },
   legendItem: {
     flexDirection: 'row',
     alignItems:    'center',
-    gap:           6,
+    gap:           8,
   },
   legendSwatch: {
     width:        10,
@@ -482,7 +483,7 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
   },
   legendText: {
     color:      C.textSecondary,
-    fontSize:   12,
+    fontSize:   TypeSize.caption,
     fontWeight: '600',
   },
   legendDivider: {
@@ -525,21 +526,21 @@ const createStyles = (C: ThemeColors) => StyleSheet.create({
     backgroundColor: C.goldMuted,
     alignItems:      'center',
     justifyContent:  'center',
-    marginBottom:    18,
+    marginBottom:    16,
     zIndex:          1,
   },
   emptyTitle: {
     color:        C.textPrimary,
-    fontSize:     16,
+    fontSize:     TypeSize.body,
     fontWeight:   '700',
-    marginBottom: 6,
+    marginBottom: 8,
   },
   emptySubtitle: {
     color:             C.textSecondary,
-    fontSize:          13,
+    fontSize:          TypeSize.caption,
     fontWeight:        '400',
     textAlign:         'center',
-    lineHeight:        20,
-    paddingHorizontal: 12,
+    lineHeight:        24,
+    paddingHorizontal: 16,
   },
 });

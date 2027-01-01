@@ -3,7 +3,7 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(44px, 6vw, 88px) var(--gutter) 0;
-  background: radial-gradient(ellipse at bottom right, #ead7b0, transparent 68%),
+  background: radial-gradient(ellipse at bottom right, var(--warm-wash), transparent 68%),
     var(--canvas);
   border-top: 1px solid var(--line);
   font: 500 15px/1.6 var(--font-body), sans-serif;
@@ -44,7 +44,7 @@
   align-items: center;
   width: fit-content;
   min-height: 44px;
-  color: #273d54;
+  color: var(--ivory);
   transition: color 0.25s;
 }
 .grid nav a:hover,

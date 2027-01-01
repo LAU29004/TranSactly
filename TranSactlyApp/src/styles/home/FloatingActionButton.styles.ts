@@ -1,3 +1,4 @@
+import { TypeSize } from '../../theme/scale';
 import { StyleSheet } from 'react-native';
 import { Colors, Space, Radius, Font } from '../../theme';
 
@@ -8,7 +9,7 @@ const styles = StyleSheet.create({
     right: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 8,
     backgroundColor: Colors.gold,
     paddingVertical: Space.sm + 2,
     paddingHorizontal: Space.lg,
@@ -20,7 +21,7 @@ const styles = StyleSheet.create({
     elevation: 6,
   },
   fabText: {
-    fontSize: 12,
+    fontSize: TypeSize.caption,
     fontWeight: '700',
     letterSpacing: 0.8,
     color: Colors.textInverse,

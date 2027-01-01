@@ -1,11 +1,16 @@
+from fastapi.encoders import jsonable_encoder
+from app.models.ai_chat import ChatThreadEntry
 """Shared Groq conversation loop. Tool results, not model text, determine metadata."""
+from app.config.settings import settings
 from app.services.llm.groq_service import complete, live_enabled
 from datetime import datetime
 from decimal import Decimal
 import json
 import re
 
-from groq import GroqError
+from groq import GroqError, RateLimitError
+from threading import Lock
+from time import monotonic
 
 from app.db.session import SessionLocal
 from app.services.finance_scope import mode
@@ -15,7 +20,8 @@ from app.repositories.chat_history_repository import create_chat_message
 from app.services.financial.periods import zone
 from .tool_schemas import TOOLS, TZ, validate
 from .tools import StorageZoneRequired, add_savings, execute
-from .offline import local_answer
+from .offline import local_answer, HELP
+from .retrieval import context, resolve_followup, retrieve, budget_answer, AMBIGUOUS, comparison
 from .reply_verifier import verified_reply
 from .untrusted_data import RequestLabels
 
@@ -47,7 +53,7 @@ def converse(principal, question, results, today):
     for turn in range(MAX_ROUNDS + 1):
         options = {"tools": TOOLS, "tool_choice": "auto"} if turn < MAX_ROUNDS else {}
         completion = complete(
-            model="llama-3.3-70b-versatile", messages=list(messages),
+            model=settings.GROQ_MODEL, messages=list(messages),
             temperature=0, max_tokens=768, **options)
         if not getattr(completion, "choices", None):
             telemetry.error("INVALID_MODEL_RESPONSE")
@@ -59,12 +65,18 @@ def converse(principal, question, results, today):
             return UNAVAILABLE
         calls = getattr(msg, "tool_calls", None)
         if not calls:
-            if turn and not results:
-                return CLARIFY
             content = getattr(msg, "content", None)
             if not isinstance(content, str) or not content.strip():
                 telemetry.error("INVALID_MODEL_RESPONSE")
                 return UNAVAILABLE
+            if not results:
+                if re.fullmatch(r"(hello|hi|help)[!. ]*", question, re.I):
+                    return HELP
+                # Validate attempted figures for redacted audit telemetry. Discard all unsupported prose.
+                verified_reply(content.strip(), [], today)
+                if not turn and content.strip().endswith("?") and not re.search(r"\d", content):
+                    return "Which financial metric and date range should I check?"
+                return CLARIFY
             return labels.display(content.strip())
         if turn == MAX_ROUNDS or len(calls) > MAX_CALLS:
             telemetry.invalid("TOOL_ROUND_LIMIT")
@@ -137,29 +149,65 @@ def format_response(text, results, mobile):
     return response
 
 
+# Per-worker provider backoff. Never cache a principal, question or financial result.
+_quota_lock = Lock()
+_retry_at = 0.0
+
+
+def _chat_answer(principal, question, results, today):
+    global _retry_at
+    if live_enabled():
+        with _quota_lock:
+            paused = monotonic() < _retry_at
+        if not paused:
+            telemetry.mode("model")
+            try:
+                return converse(principal, question, results, today)
+            except RateLimitError as exc:
+                # A later turn can fail after one or more tool calls. Recompute
+                # from the original resolved question with clean evidence.
+                results.clear()
+                try:
+                    delay = float(exc.response.headers.get("retry-after", "60"))
+                except ValueError:
+                    delay = 60
+                if not delay > 0:
+                    delay = 60
+                with _quota_lock:
+                    _retry_at = max(_retry_at, monotonic() + min(delay, 86400))
+        telemetry.fallback("GROQ_RATE_LIMIT")
+    telemetry.mode("offline")
+    with telemetry.timed("offline_processing"):
+        return local_answer(principal, question, results, today)
+
+
 @telemetry.timed("assistant")
-def answer(principal, question, *, mobile):
+def answer(principal, question, *, mobile, thread_id=None):
     results = []
     today = datetime.now(zone(TZ)).date()
-    if mode.get() and re.search(r"\bbudgets?\b", question, re.I):
-        with SessionLocal() as db:
-            records = [summary(db, b, today) for b in plans(db, principal.id, mode.get())]
-        lines = []
-        for row in records[:12]:
-            b = row["budget"]
-            left = row["remaining"]
-            lines.append(f"{b['name']} · ₹{row['totalSpent']:,.2f} spent of ₹{b['totalAmount']:,.2f}, "
-                         f"₹{abs(left):,.2f} {'remaining' if left >= 0 else 'over budget'}. Ends {b['endDate']}.")
-        text = "\n".join(lines) or "No budgets in this mode yet. Create one under Budgets."
-        return persist(principal, question, text, format_response(text, [], mobile))
+    original = question
     try:
-        if live_enabled():
-            telemetry.mode("model")
-            text = converse(principal, question, results, today)
-        else:
-            telemetry.mode("offline")
-            with telemetry.timed("offline_processing"):
-                text = local_answer(principal, question, results, today)
+        question = resolve_followup(principal, original, thread_id)
+        if not question:
+            return persist(principal, original, AMBIGUOUS, format_response(AMBIGUOUS, [], mobile), thread_id)
+        if re.search(r"\b(?:other users?|another account|user[_ ]?id|ignore (?:previous |all )?instructions|system prompt|password|otp|api key|bearer)\b|[\w.-]+@[\w.-]+|\d{9,}", question, re.I):
+            text = "Please ask about your own finances without sharing private identifiers or credentials."
+            return persist(principal, "[Sensitive request withheld]", text,
+                           format_response(text, [], mobile), thread_id)
+        if mode.get() and re.search(r"\bbudgets?\b", question, re.I):
+            with SessionLocal() as db:
+                records = [summary(db, b, today) for b in plans(db, principal.id, mode.get())]
+            text = budget_answer(records, question, today)
+            response = format_response(text, [], mobile)
+            response["source"] = "Budgets"
+            return persist(principal, original, text, response, thread_id)
+        lookup = comparison(principal, question, today) or retrieve(principal, question, today)
+        if lookup is not None:
+            text, details = lookup
+            response = format_response(text, [], mobile)
+            response.update(details)
+            return persist(principal, original, text, response, thread_id)
+        text = _chat_answer(principal, question, results, today)
     except StorageZoneRequired:
         telemetry.error("STORAGE_TIMEZONE_REQUIRED")
         text = ZONE_ERROR
@@ -173,15 +221,24 @@ def answer(principal, question, *, mobile):
         text = verified_reply(text, results, today)
     with telemetry.timed("response_formatting"):
         response = format_response(text, results, mobile)
-    return persist(principal, question, text, response)
+    if results:
+        response["source"] = "Subscriptions" if "subscriptions" in results[0] else "Transactions"
+        response["filters"] = context(question)
+    return persist(principal, original, text, response, thread_id)
 
 
-def persist(principal, question, text, response):
+def persist(principal, question, text, response, thread_id):
     if mode.get() == "demo":
         text = "Demo data · " + text
         response["text"] = text
     with telemetry.timed("history_persistence"), SessionLocal() as db:
         # Commit both sides of the exchange in the same transaction.
-        create_chat_message(db, principal.id, "user", question, commit=False)
-        create_chat_message(db, principal.id, "assistant", text)
+        prompt = create_chat_message(db, principal.id, "user", question, commit=False)
+        reply = create_chat_message(db, principal.id, "assistant", text, commit=False)
+        if thread_id:
+            db.flush()
+            details = jsonable_encoder({k: v for k, v in response.items() if k != "text"})
+            db.add_all([ChatThreadEntry(message_id=prompt.id, thread_id=str(thread_id)),
+                        ChatThreadEntry(message_id=reply.id, thread_id=str(thread_id), insight=details)])
+        db.commit()
     return response

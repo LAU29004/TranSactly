@@ -9,7 +9,7 @@ import {
   ReactNode,
   FormEvent,
 } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, usePathname } from 'next/navigation'
 import api from '@/services/Api.client'
 import { Ledger, setLedger } from '@/services/budgetService'
 import { accountId } from '@/utils/auth'
@@ -27,6 +27,7 @@ export function LedgerProvider({ children }: { children: ReactNode }) {
   const [failed, fail] = useState(false)
   const seq = useRef(0)
   const router = useRouter()
+  const assistant = usePathname() === '/dashboard/assistant'
   const refresh = useCallback(async () => {
     if (!localStorage.getItem('auth_token')) {
       router.replace('/login')
@@ -89,7 +90,7 @@ export function LedgerProvider({ children }: { children: ReactNode }) {
           Data may be outdated. Retry sync
         </button>
       )}
-      <div className={styles.contents} key={state.mode + state.revision}>
+      <div className={styles.contents} key={assistant ? state.mode : state.mode + state.revision}>
         {children}
       </div>
     </Finance.Provider>

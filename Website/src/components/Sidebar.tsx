@@ -1,4 +1,5 @@
 "use client";
+import ThemeButton from './ThemeButton'
 import styles from "../app/dashboard/Dashboard.module.css";
 import { useEffect, useState, useRef } from "react";
 export type Tab =
@@ -99,11 +100,12 @@ export default function Sidebar({
           </button>
         ))}
       </nav>
+      <ThemeButton/>
       <div className={styles.profile}>
         {user?.picture && !imageError ?
-          <img src={user.picture} alt="" onError={()=>setImageError(true)} /> :
+          <img src={user.picture} referrerPolicy="no-referrer" width={36} height={36} alt="Google profile" onError={()=>setImageError(true)} /> :
           <span>{initials}</span>}
-        <div>{loadingUser?"Loading...":user?.name}<small>{user?.email}</small></div>
+        <div>{loadingUser?"":user?.name}<small>{user?.email}</small></div>
       </div>
       <button className={styles.logout} onClick={onLogout}>Log out</button>
     </aside>
