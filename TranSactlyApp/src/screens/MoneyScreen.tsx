@@ -1,3 +1,5 @@
+import { useNotifications } from '../components/Notifications';
+import { useRoute } from '@react-navigation/native';
 import { useNotice } from '../components/Notice';
 import AmbientLight from '../components/AmbientLight';
 import { TypeSize } from '../theme/scale';
@@ -47,6 +49,15 @@ const valid = (n: string) => /^\d+(\.\d{1,2})?$/.test(n) && Number(n) > 0;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 export default function MoneyScreen() {
+  const notifications = useNotifications();
+  const route = useRoute<any>();
+  const focusBudget = route.params?.budgetId;
+  const scroll = useRef<ScrollView>(null);
+  const positions = useRef<Record<string, number>>({});
+  useEffect(()=>{
+    const y = positions.current[focusBudget];
+    if (y != null) scroll.current?.scrollTo({y});
+  },[focusBudget,route.params?.eventId]);
   const { show: toast, notice } = useNotice();
   const { theme: t } = useTheme();
   const { state, refresh } = useLedger();
@@ -240,7 +251,7 @@ export default function MoneyScreen() {
       style={{ flex: 1, backgroundColor: t.bg }}
     >
       <AmbientLight />
-      <ScrollView
+      <ScrollView ref={scroll}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={s.page}
         refreshControl={
@@ -385,7 +396,14 @@ export default function MoneyScreen() {
         )}
         {summaries.map(
           ({ budget: b, totalSpent, remaining, percentUsed, categories }) => (
-            <View key={b.id} style={card}>
+            <View key={b.id} style={card} onLayout={e=>{
+              const y=e.nativeEvent.layout.y;
+              positions.current[b.id]=y;
+              if(b.id===focusBudget)scroll.current?.scrollTo({y});
+            }}>
+              <Pressable onPress={()=>notifications.open(b.id)} style={{alignSelf:'flex-start',paddingVertical:8}}>
+                <Text style={{color:t.gold,fontWeight:'600'}}>Customize alerts</Text>
+              </Pressable>
               <Text style={[Font.displayS, text]}>{b.name}</Text>
               <Text style={[Font.bodyS, muted]}>
                 {b.startDate} – {b.endDate}

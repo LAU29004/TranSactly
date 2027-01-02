@@ -41,8 +41,15 @@ the timer. Look for GROQ_RATE_LIMIT in fallback telemetry.
 
 ## Savings goals
 
-The mobile and web chat routes handle supported goal questions before
-model inference. Try "Can I save INR 10,000 next month?", "What about
+With Groq enabled, both routes send the model scoped category aggregates,
+spending totals, income when recorded, dates, normalized goal parameters and
+a comparable previous period when available. Coaching excludes raw user
+questions, transaction descriptions, merchant names, identifiers and chat
+history. Groq selects concrete actions and proposes percentages for reviewable
+categories. The server checks the structured response and calculates all figures.
+A 429 shares the assistant cooldown. Disabled or unavailable inference and
+invalid responses use local guidance. Missing records and impossible targets
+can be handled locally without an inference request. Try "Can I save INR 10,000 next month?", "What about
 over 3 months?", "Save 20% of my income", or "How do I stop overspending?".
 
 The baseline uses last calendar month's recorded income and spending.
@@ -52,7 +59,7 @@ No forecasts or estimates of future income are fetched.
 
 A fixed total over 1 to 60 months is divided by the number of months and
 rounded up to the next paise. Each monthly spending ceiling is income
-minus the monthly goal. The example reviews up to 20% of each eligible
+minus the monthly goal. The offline example reviews up to 20% of each eligible
 category, largest first, stopping at the gap. This is an illustration.
 It cannot identify which individual purchases are necessary.
 

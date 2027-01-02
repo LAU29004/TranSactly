@@ -85,6 +85,8 @@ from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager, suppress
 import asyncio
 from app.routes.finance import router as finance_router
+from app.routes.notifications import router as notifications_router
+from app.models.notifications import TABLES as PUSH_TABLES
 from app.services.budget_mail import worker, enabled, configure_mail
 from app.models.finance import TABLES
 from app.models.ai_chat import ChatThreadEntry
@@ -94,7 +96,7 @@ from app.db.session import SessionLocal
 @asynccontextmanager
 async def lifespan(app):
     with SessionLocal() as db:
-        Base.metadata.create_all(db.get_bind(), tables=[*TABLES, ChatThreadEntry.__table__])
+        Base.metadata.create_all(db.get_bind(), tables=[*TABLES, *PUSH_TABLES, ChatThreadEntry.__table__])
     configure_mail()
     task = asyncio.create_task(worker()) if enabled() else None
     try:
@@ -108,6 +110,7 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(finance_router)
+app.include_router(notifications_router)
 
 
 @app.exception_handler(RequestValidationError)

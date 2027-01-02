@@ -172,5 +172,5 @@ def local_answer(principal, question, results, today):
         groups = sorted(row["categories"].items(), key=lambda pair: -Decimal(pair[1]))
         text += "\n" + "\n".join(f"{k}: ₹{v}" for k, v in groups)
         if "reduce" in q or "cut" in q:
-            text += f"\nStart with {groups[0][0]}, your largest category. Review its recurring costs first."
+            text += "\nKeep essentials covered. Which expenses would you be comfortable changing?"
     return text

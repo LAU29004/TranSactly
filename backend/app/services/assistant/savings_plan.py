@@ -14,13 +14,16 @@ GUIDANCE = re.compile(
     r"|sav(?:e|ing) (?:more|extra|better)|(?:how|ways|tips|help|want|need)\b.{0,36}\bsave(?: money)?"
     r"|(?:saving|savings|money saving) (?:plan|tips|advice|strategy|ideas)"
     r"|(?:reduce|cut(?: down)?|lower|decrease|trim) (?:my |our )?(?:monthly )?(?:spending|expenses|costs)"
-    r"|spend less|where can i cut back)\b"
+    r"|(?:save on|cut back on|reduce|lower) (?:my )?(?:groceries|grocery bills?|food costs?)"
+    r"|(?:analy[sz]e|review|understand|explain) (?:my )?(?:spending|expenses|finances)"
+    r"|spending (?:patterns?|habits)|(?:financial|budgeting|saving) (?:advice|coaching)|where (?:can|could) i save"
+    r"|spend less|where can i cut back|what (?:expenses |costs )?can i cut)\b"
 )
 REVIEW = {"dining", "restaurant", "entertainment", "shopping", "subscriptions"}
 CENT = Decimal("0.01")
 
 
-def savings_plan(principal, question, today):
+def savings_plan(principal, question, today, coach=None):
     q = " ".join(question.casefold().split())
     if mode.get() not in ("manual", "demo") or not GUIDANCE.search(q):
         return None
@@ -32,6 +35,9 @@ def savings_plan(principal, question, today):
     if re.search(r"(?:\u20b9|\binr\b|\brs\.? |%|\bsave \d)", q):
         return "I can illustrate a spending change from your records. For a specific target, please ask for your current savings and category totals first.", {}
     categories = set(re.findall("[a-z]+", q)) & SPENDING
+    if "grocery" in categories:
+        categories.discard("grocery")
+        categories.add("groceries")
     if len(categories) > 1:
         return "Which one spending category would you like to review first?", {}
     focus = next(iter(categories), None)
@@ -56,13 +62,18 @@ def savings_plan(principal, question, today):
 
     spend = read("get_spend", 1)
     using_previous = False
-    if window and not explicit and not spend["count"]:
+    no_current_expenses = not spend["count"]
+    # A few essentials early in the month are not evidence of avoidable spending.
+    def has_reviewable(row):
+        return any(k.casefold() in REVIEW and Decimal(v) > 0 for k, v in row["categories"].items())
+
+    if window and not explicit and (no_current_expenses or (not focus and not has_reviewable(spend))):
         # When a new month has just begun, prefer a real prior period over an empty example.
         a, b = bounds("last month", today)
         prior = dict(start_date=a.isoformat(), end_date=b.isoformat())
         with telemetry.tool("get_spend"):
             previous = execute(principal, "get_spend", Spend(**prior))
-        if previous["count"]:
+        if previous["count"] and (no_current_expenses or has_reviewable(previous)):
             start, end = a, b
             args = (Dates(**prior), Spend(**prior))
             spend = previous
@@ -73,7 +84,8 @@ def savings_plan(principal, question, today):
         meta["filters"] = {"metric": metric}
     lines = [f"{start} to {end}" if window else "All recorded dates"]
     if using_previous:
-        lines.append("No expenses recorded this month yet. This example uses last month.")
+        lines.append("No expenses recorded this month yet. This example uses last month." if no_current_expenses else
+                     "I found no clear spending to trim this month. This example uses last month only.")
     if not spend["count"]:
         lines.append("No expenses recorded for this period. Add expenses or try another period so I can show where you could save.")
         return "\n".join(lines), meta
@@ -88,21 +100,41 @@ def savings_plan(principal, question, today):
     else:
         lines.append(f"Spending: \u20b9{spent:,.2f}")
         lines.append("No income recorded. Add your income to calculate savings.")
-    amounts = {k.casefold(): Decimal(v) for k,v in spend["categories"].items()
-               if k.casefold() in SPENDING and Decimal(v) > 0}
+    if coach:
+        intent = "patterns" if re.search(r"pattern|habit|review|analy[sz]e", q) else "save"
+        advice = coach(spend, income, focus=focus, intent=intent)
+        if advice:
+            return "\n".join(lines + [advice]), meta
+    amounts = {}
+    for key, value in spend["categories"].items():
+        label = key.casefold()
+        if label == "grocery":
+            label = "groceries"
+        if label in SPENDING and Decimal(value) > 0:
+            amounts[label] = amounts.get(label, Decimal(0)) + Decimal(value)
     candidates = sorted((k for k in amounts if k in REVIEW and (not focus or focus == k)),
                         key=lambda k: (-amounts[k], k))[:2]
     if not candidates:
         if focus and focus not in amounts:
             lines.append(f"No {focus} expenses found for this period.")
-        elif amounts:
-            label = focus or max(amounts, key=amounts.get)
-            lines.append(f"Review {label} (\u20b9{amounts[label]:,.2f}) for optional purchases. "
-                         "Keep essential costs separate before setting a lower limit.")
-        else:
-            lines.append("Categorize your purchases so I can identify spending to review.")
+        elif focus == "groceries" or (not focus and "groceries" in amounts):
+            lines.append(f"I've kept \u20b9{amounts['groceries']:,.2f} for groceries in full. Food is an essential expense.")
+            if focus:
+                lines.append("If you want to lower the bill, compare unit prices for the same staples and plan meals around what you already have.")
+        elif focus:
+            lines.append(f"I've kept your {focus} spending unchanged. The category alone can't tell me what you can do without.")
+        elif not amounts:
+            lines.append("The purchases aren't categorized clearly enough to suggest a cut.")
+        if not focus:
+            lines.append("I don't see a clear expense to cut in these records.")
+            if net is not None and net > 0:
+                lines.append(f"Of the \u20b9{net:,.2f} left so far, how much is already committed to upcoming bills?")
+            elif net is not None and net < 0:
+                lines.append("Check whether all income is recorded before adjusting your savings target.")
+            else:
+                lines.append("Try 'Show my subscriptions' to check for unused services, or ask about a longer period.")
         return "\n".join(lines), meta
-    lines.append("What if you spent 10% less on these categories over a similar period?")
+    lines.append("If these purchases include extras you can skip, here's what spending 10% less would look like:")
     delta = Decimal(0)
     for label in candidates:
         amount = amounts[label]
@@ -115,6 +147,9 @@ def savings_plan(principal, question, today):
                      f"{'savings' if projected >= 0 else 'shortfall'} would be \u20b9{abs(projected):,.2f}.")
     else:
         lines.append(f"Potential spending reduction: \u20b9{delta:,.2f}")
-    lines.append("Review recurring charges and keep only the services you use." if candidates[0] == "subscriptions"
-                 else f"Review your {candidates[0]} purchases and set a category limit for the next period.")
+    lines.append({
+        "subscriptions": "Check which renewals you still use before changing any service.",
+        "shopping": "Separate household necessities from purchases you could postpone before choosing a limit.",
+        "entertainment": "Check for unused passes or overlapping memberships before setting a limit.",
+    }.get(candidates[0], "Consider only dining purchases you could comfortably skip. Keep your regular meals covered."))
     return "\n".join(lines), meta

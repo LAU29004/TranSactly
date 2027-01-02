@@ -87,7 +87,7 @@ def parse(q, saved):
     return {"kind":kind, "value":str(amount), "months":months}
 
 
-def goal_answer(user, question, today, thread):
+def goal_answer(user, question, today, thread, coach=None):
     if mode.get() not in ("manual", "demo"):
         return None
     q = " ".join(question.lower().strip(" ?.").split())
@@ -162,6 +162,14 @@ def goal_answer(user, question, today, thread):
         lines.append(f"The target exceeds income by {cash(-cap)} even before expenses. Try a longer timeline or lower target.")
         return "\n".join(lines), meta
     lines.append(f"Monthly spending limit: {cash(cap)}")
+    if coach:
+        advice = coach(spend, income, goal=target, gap=gap, target=monthly, intent="plan")
+        if advice:
+            if gap > 0:
+                lines.append(f"Monthly improvement needed: {cash(gap)}")
+            elif kind != "review":
+                lines.append(f"Recorded cash flow covers the goal with {cash(-gap)} to spare.")
+            return "\n".join(lines + [advice]), meta
     if gap <= 0 and kind != "review":
         lines.append(f"Recorded cash flow covers the goal with {cash(-gap)} to spare. "
                      "Set aside the target when income arrives and check spending halfway through the month.")
@@ -188,5 +196,5 @@ def goal_answer(user, question, today, thread):
     elif remaining < 0:
         lines.append(f"With these changes, potential monthly savings would be {cash(net-remaining)}.")
     else:
-        lines.append("Keep essential bills covered. Review optional purchases before choosing a higher target.")
+        lines.append("I found no clear expense to trim. Keep essential costs covered and check upcoming bills before raising the target.")
     return "\n".join(lines), meta

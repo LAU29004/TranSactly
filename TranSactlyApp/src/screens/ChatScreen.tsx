@@ -24,7 +24,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import uuid from 'react-native-uuid';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect,useRoute} from '@react-navigation/native';
 import { fetchAIInsight, getHistory, deleteThread } from '../services/api/chatApi';
 import {
   SafeAreaView,
@@ -469,6 +469,11 @@ const ChatScreen: React.FC = () => {
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputText, setInputText] = useState('');
+  const route=useRoute<any>();
+  useEffect(()=>{
+    if(route.params?.eventId && route.params?.prompt)
+      setInputText(old=>old || route.params.prompt);
+  },[route.params]);
   const [isTyping, setIsTyping] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [isLoading, setIsLoading] = useState(true);

@@ -1,3 +1,4 @@
+import { useNotifications } from '../components/Notifications';
 import { useNotice } from '../components/Notice';
 import AmbientLight from '../components/AmbientLight';
 import { TypeSize } from '../theme/scale';
@@ -63,6 +64,7 @@ const MenuCard: React.FC<MenuCardProps> = ({
 );
 
 const ProfileScreen: React.FC = () => {
+  const notifications=useNotifications();
   const [user, setUser] = useState<any>(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const {show, notice} = useNotice();
@@ -223,6 +225,11 @@ const ProfileScreen: React.FC = () => {
         </View>
 
         {/* ── Security & Privacy Ledger ── */}
+        <View style={[s.listCard,{backgroundColor:theme.bgGlass,borderColor:theme.border}]}>
+          <MenuCard icon="bell-outline" color={theme.gold} colorBg={theme.goldMuted}
+            title={notifications.count ? "Notifications ("+notifications.count+")" : "Notifications"}
+            sub="Inbox, reminders and savings goals" theme={theme} onPress={()=>notifications.open()}/>
+        </View>
         <View style={s.sectionHeader}>
           <Text style={[s.sectionTitle, { color: theme.textMuted }]}>
             Privacy and security

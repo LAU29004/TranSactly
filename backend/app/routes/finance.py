@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import SessionLocal
 from app.models.finance import Budget, Workspace
+from app.models.notifications import Event, Preferences
 from app.models.transaction import Transaction
 from app.models.user import User
 from app.services.auth.dependencies import get_current_user
@@ -203,6 +204,12 @@ def remove_budget(budget_id: str, mode: Mode, db: DB, user: Owner):
     b = db.scalar(select(Budget).filter_by(id=budget_id, user_id=user.id, mode=mode))
     if not b:
         raise HTTPException(404, "Budget not found")
+    db.query(Event).filter_by(user_id=user.id, mode=mode, budget=b.id).delete()
+    opts = db.get(Preferences, (user.id, mode), with_for_update=True)
+    if opts:
+        rules = dict(opts.options.get("rules", {}))
+        rules.pop(b.id, None)
+        opts.options = {**opts.options, "rules": rules}
     db.delete(b)
     ws.revision += 1
     db.commit()

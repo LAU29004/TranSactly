@@ -122,7 +122,8 @@ class AccountRetrieval(fx.AssistantFixture):
                        merchant="Synthetic", amount=amount, category=category, intent=intent,
                        source="confirmed", type=direction, confidence=1))
             db.commit()
-        with patch.object(service, "complete", side_effect=AssertionError("must be local")):
+        with patch.object(service, "live_enabled", return_value=False), \
+             patch.object(service, "complete", side_effect=AssertionError("must be local")):
             for query in ("How can i increase savings?", "Help me save more", "How can I reduce my expenses?",
                           "Give me a savings plan", "How do I save money?"):
                 plan = self.ask(query, route=1)
@@ -155,3 +156,37 @@ class AccountRetrieval(fx.AssistantFixture):
         self.assertIn("uses last month", prior["text"])
         self.assertIn("17.00", prior["text"])
         self.assertIn("No expenses recorded", self.ask("How can I save more this month?")["text"])
+
+    def test_protect_groceries_and_review_only_flexible_spending(self):
+        from datetime import datetime, timezone, timedelta
+        with fx.SessionLocal() as db:
+            row = db.query(fx.Transaction).filter_by(user_id=1).one()
+            row.category, row.amount = "Groceries", 224
+            db.commit()
+        with patch.object(service, "live_enabled", return_value=False), \
+             patch.object(service, "complete", side_effect=AssertionError("must be local")):
+            for route in (0, 1):
+                text = self.ask("How can i increase savings?", route=route)["text"]
+                self.assertIn("\u20b9224.00 for groceries in full", text)
+                self.assertNotIn("optional", text)
+                self.assertNotIn("10%", text)
+            focused = self.ask("How can I save on groceries?")["text"]
+            self.assertIn("unit prices", focused)
+            with fx.SessionLocal() as db:
+                now = datetime.now(timezone.utc)
+                entry = fx.Transaction(user_id=1, merchant="Cinema", amount=80, category="Entertainment",
+                    type="debit", intent="generic", source="confirmed", confidence=1,
+                    transaction_date=now.replace(day=1) - timedelta(days=7))
+                db.add(entry)
+                db.commit()
+                prior = self.ask("How can I save more?")["text"]
+                self.assertIn("last month only", prior)
+                self.assertIn("Entertainment: \u20b980.00", prior)
+                self.assertNotIn("224.00", prior)
+                explicit = self.ask("How can I save more this month?")["text"]
+                self.assertNotIn("Entertainment", explicit)
+                entry.transaction_date = now
+                db.commit()
+            mixed = self.ask("How can I increase my savings?")["text"]
+            self.assertIn("Entertainment: \u20b980.00 to \u20b972.00", mixed)
+            self.assertNotIn("Groceries:", mixed)

@@ -68,3 +68,9 @@ yarn-error.log*
 Thumbs.db
 
 config.bat
+
+# Local Firebase configuration and service credentials
+google-services.json
+GoogleService-Info.plist
+*firebase-adminsdk*.json
+*service-account*.json

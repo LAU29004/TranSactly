@@ -1,3 +1,4 @@
+import { NotificationProvider } from '../components/Notifications';
 import { TypeSize } from '../theme/scale';
 import React from 'react';
 import { View, Text, Pressable, StyleSheet, Keyboard } from 'react-native';
@@ -154,7 +155,7 @@ function MainTabs() {
 const AccountTabs = () => (
   <TransactionProvider>
     <LedgerProvider>
-      <MainTabs />
+      <NotificationProvider><MainTabs /></NotificationProvider>
     </LedgerProvider>
   </TransactionProvider>
 );

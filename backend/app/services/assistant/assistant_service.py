@@ -22,6 +22,7 @@ from .tool_schemas import TOOLS, TZ, validate
 from .tools import StorageZoneRequired, add_savings, execute
 from .offline import local_answer, HELP
 from .goals import goal_answer
+from .coaching import recommend
 from .savings_plan import savings_plan
 from .retrieval import context, resolve_followup, retrieve, budget_answer, AMBIGUOUS, comparison
 from .reply_verifier import verified_reply
@@ -44,6 +45,8 @@ Use inclusive YYYY-MM-DD dates in {TZ}. Default to month-to-date if no period is
 Use complete prior calendar periods for last month or year. State the actual period in the answer.
 For spending, category breakdowns or unusual spending use get_spend. For savings request
 both income and unfiltered spend for the same dates and use the returned savings.
+Protect essentials including groceries, rent and healthcare. Never infer that a purchase
+is optional from its size. If flexibility is unclear, ask what the user can change.
 Subscriptions cover all available history. Use only supplied figures, never invent records.
 If data is missing or a tool fails, clarify or explain the limitation. Be concise."""
 
@@ -156,7 +159,7 @@ _quota_lock = Lock()
 _retry_at = 0.0
 
 
-def _chat_answer(principal, question, results, today):
+def _model_or_local(model_call, local_call):
     global _retry_at
     if live_enabled():
         with _quota_lock:
@@ -164,11 +167,8 @@ def _chat_answer(principal, question, results, today):
         if not paused:
             telemetry.mode("model")
             try:
-                return converse(principal, question, results, today)
+                return model_call()
             except RateLimitError as exc:
-                # A later turn can fail after one or more tool calls. Recompute
-                # from the original resolved question with clean evidence.
-                results.clear()
                 try:
                     delay = float(exc.response.headers.get("retry-after", "60"))
                 except ValueError:
@@ -180,7 +180,24 @@ def _chat_answer(principal, question, results, today):
         telemetry.fallback("GROQ_RATE_LIMIT")
     telemetry.mode("offline")
     with telemetry.timed("offline_processing"):
+        return local_call()
+
+
+def _chat_answer(principal, question, results, today):
+    def local():
+        results.clear()
         return local_answer(principal, question, results, today)
+    return _model_or_local(lambda: converse(principal, question, results, today), local)
+
+
+def _coach(principal, spend, income, **context):
+    try:
+        return _model_or_local(
+            lambda: recommend(complete, principal, spend, income, **context), lambda: None)
+    except (GroqError, TimeoutError, ValueError, OverflowError, RecursionError):
+        telemetry.fallback("COACHING_UNAVAILABLE")
+        telemetry.mode("offline")
+        return None
 
 
 @telemetry.timed("assistant")
@@ -196,7 +213,11 @@ def answer(principal, question, *, mobile, thread_id=None):
             text = "Please ask about your own finances without sharing private identifiers or credentials."
             return persist(principal, "[Sensitive request withheld]", text,
                            format_response(text, [], mobile), thread_id)
-        plan = goal_answer(principal, question, today, thread_id) or savings_plan(principal, question, today)
+        def coach(spend, income, **context):
+            return _coach(principal, spend, income, **context)
+
+        plan = goal_answer(principal, question, today, thread_id, coach) or savings_plan(
+            principal, question, today, coach)
         if plan is not None:
             text, details = plan
             response = format_response(text, [], mobile)
